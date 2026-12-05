@@ -84,11 +84,13 @@ android {
     }
 
     if (!playBuild) {
+        sourceSets.main.manifest.srcFile 'src/github/AndroidManifest.xml'
         sourceSets.main.java.srcDir 'src/github/java'
         sourceSets.main.res.srcDir 'src/github/res'
         sourceSets.test.java.srcDir 'src/github/test'
+        // Lint reads the foreground service declarations from the build type's manifest.
         buildTypes.each { type ->
-            sourceSets.getByName(type.name).manifest.srcFile 'src/github/AndroidManifest.xml'
+            sourceSets.getByName(type.name).manifest.srcFile 'src/main/AndroidManifest.xml'
         }
     }
 
