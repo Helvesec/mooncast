@@ -17,6 +17,7 @@ import tv.mooncast.receiver.airplay.ReceiverLog;
 import tv.mooncast.receiver.airplay.SessionInfo;
 import tv.mooncast.receiver.airplay.TestSessions;
 import tv.mooncast.receiver.airplay.TrackInfo;
+import tv.mooncast.receiver.bubble.BubblePlacementRequests;
 import tv.mooncast.receiver.media.FailureCause;
 import tv.mooncast.receiver.media.HudFocus;
 import tv.mooncast.receiver.media.HudRemote;
@@ -58,6 +59,9 @@ public final class SessionScreensRig {
     private final SharedFocus shared;
     final SessionDesk desk;
     final SessionMediaBridge media;
+    private final BubblePlacementHub placement;
+    BubbleWindow musicBubble;
+    BubbleWindow soundBubble;
 
     SessionScreensRig() {
         // The presenter needs a part of the focus, which needs the thread the bridge runs.
@@ -69,6 +73,16 @@ public final class SessionScreensRig {
         SharedFocus.Part ofSession = shared.part();
         media = new SessionMediaBridge(new MediaHost(), shared.part());
         main.run = media.main;
+        placement = new BubblePlacementHub(new BubblePlacementHub.Home() {
+            @Override public String packageName() { return null; }
+            @Override public boolean owns(int uid, String name) { return false; }
+            @Override public boolean isCurrentHome(int uid, String name) { return false; }
+        }, "own.app", new BubblePlacementRequests.Queue() {
+            @Override public void postDelayed(Runnable task, long ms) {
+                main.postDelayed(task, ms);
+            }
+            @Override public void remove(Runnable task) { main.removeCallbacks(task); }
+        }, main::nowMs);
         VolumeBoard volumes = new VolumeBoard(new WhileInFront.Timer() {
             @Override public void after(long delay, Runnable task) {
                 media.main.postDelayed(task, delay);
@@ -80,10 +94,14 @@ public final class SessionScreensRig {
             @Override public void openMirror() { happened.add("mirror asked"); }
             @Override public void openMusic() { requestMusicScreen(); }
             @Override public NowPlaying.Screen layMusicCard() {
+                BubbleWindow window = musicBubble = new BubbleWindow();
                 happened.add("bubble");
                 return new NowPlaying.Screen() {
                     @Override public void onTrackChanged() {}
-                    @Override public void onMusicEnded() { happened.add("bubble gone"); }
+                    @Override public void onMusicEnded() {
+                        window.remove();
+                        happened.add("bubble gone");
+                    }
                 };
             }
         }, new SessionDesk.Host() {
@@ -101,6 +119,23 @@ public final class SessionScreensRig {
             }
         });
         bound();
+    }
+
+    /** Records the physical window independently of the card's owner. */
+    final class BubbleWindow {
+        private final BubblePlacementRequests.Sink position = region -> {};
+        boolean shown = true;
+
+        BubbleWindow() {
+            placement.attach(position);
+            placement.shown(position, this::remove);
+        }
+
+        void remove() {
+            shown = false;
+            placement.detach(position);
+            placement.gone(position);
+        }
     }
 
     /** startActivity queues the old window's pause before onMediaEnded posts its Back. */
@@ -186,6 +221,9 @@ public final class SessionScreensRig {
         }
         @Override public boolean hasSenderSession() { return desk.inSession(); }
         @Override public void onShowing(boolean showing) { desk.onMediaShowing(showing); }
+        @Override public void onSoundCardShowing(boolean showing) {
+            desk.music().onSoundCardShowing(showing);
+        }
         @Override public void onMediaSeen(String device) { desk.onMediaSeen(device); }
         @Override public void onScreenTakenByDevice(boolean taken) {
             desk.onMediaScreenTaken(taken);
@@ -195,10 +233,14 @@ public final class SessionScreensRig {
         @Override public void onClipEndedAsleep() { desk.onClipEndedAsleep(); }
         @Override public boolean mayLaySoundCards() { return true; }
         @Override public SoundCard laySoundCard() {
+            BubbleWindow window = soundBubble = new BubbleWindow();
             happened.add("bubble");
             return new SoundCard() {
                 @Override public void show(Overlay shown) {}
-                @Override public void lift() { happened.add("bubble gone"); }
+                @Override public void lift() {
+                    window.remove();
+                    happened.add("bubble gone");
+                }
             };
         }
     }

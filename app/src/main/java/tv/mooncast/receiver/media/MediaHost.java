@@ -64,6 +64,9 @@ public interface MediaHost {
      */
     default SoundCard laySoundCard() { return null; }
 
+    /** An address sound takes the bubble, or gives it back to the music session. */
+    default void onSoundCardShowing(boolean showing) {}
+
     /** Whether a card may be laid over the other apps now: {@link #laySoundCard}. */
     default boolean mayLaySoundCards() { return false; }
 

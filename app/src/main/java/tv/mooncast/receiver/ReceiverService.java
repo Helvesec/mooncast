@@ -395,10 +395,9 @@ public final class ReceiverService extends Service
     }
 
     @Override public void onMediaSeen(String device) { desk.onMediaSeen(device); }
-
-    /** The device took the media screen from a paused video that stays, or gave it back. */
-    @Override public void onScreenTakenByDevice(boolean taken) {
-        desk.onMediaScreenTaken(taken);
+    @Override public void onScreenTakenByDevice(boolean taken) { desk.onMediaScreenTaken(taken); }
+    @Override public void onSoundCardShowing(boolean showing) {
+        desk.music().onSoundCardShowing(showing);
     }
 
     /** A video failed: a card says why over what its screen covered. */

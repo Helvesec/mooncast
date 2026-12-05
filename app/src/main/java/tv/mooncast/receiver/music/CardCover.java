@@ -15,6 +15,7 @@ import java.util.function.BooleanSupplier;
  *       screen at a time, as the design shows (states 15, 16, 41 to 48). Laid over them,
  *       the card of the music hid the sentence of the code and the button of the failure.
  *   <li>What the player shows, a video or a photo of any sender.
+ *   <li>The bubble of a sound playing from its address.
  *   <li>The video or the photo the sender of the session handed over, which has the screen
  *       of the session until it gives it back.
  * </ul>
@@ -60,6 +61,7 @@ final class CardCover {
     private final BooleanSupplier lapsed;
     private boolean home;
     private boolean otherCard;
+    private boolean soundCard;
     private boolean media;
     private boolean lent;
     /** The video of the sender plays on for its sound, unseen, and the card stands for it. */
@@ -99,6 +101,8 @@ final class CardCover {
     void otherCard(boolean up) { otherCard = up; }
 
     boolean otherCard() { return otherCard; }
+
+    void soundCard(boolean up) { soundCard = up; }
 
     void media(boolean showing) {
         media = showing;
@@ -255,7 +259,7 @@ final class CardCover {
 
     /** Nothing stands in front of the card. */
     boolean clear() {
-        return !hidden && !home && !otherCard && (unseen || (!media && !lent));
+        return !hidden && !home && !otherCard && !soundCard && (unseen || (!media && !lent));
     }
 
     /**
@@ -264,6 +268,6 @@ final class CardCover {
      * music on its own screen, nor for a card the viewer hid.
      */
     boolean cardComesBack() {
-        return !hidden && (otherCard || media || lent);
+        return !hidden && (otherCard || soundCard || media || lent);
     }
 }

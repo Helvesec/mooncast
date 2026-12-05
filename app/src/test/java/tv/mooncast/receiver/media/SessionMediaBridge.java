@@ -86,6 +86,11 @@ public final class SessionMediaBridge {
 
     public void loaded() { last().reports.onLoaded(45_000, 1280, 720); }
 
+    public void loadedSound() {
+        last().reports.onLoaded(45_000, 0, 0);
+        pass(0);
+    }
+
     /** The last player fails as the platform would report it. */
     public void fail() {
         last().reports.onError(FailureCause.REFUSED, "its link has expired");

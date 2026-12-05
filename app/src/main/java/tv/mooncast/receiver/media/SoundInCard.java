@@ -280,6 +280,7 @@ final class SoundInCard {
     private boolean lay() {
         lift();
         inCard = otherCardUp || layCard();
+        if (inCard) host.onSoundCardShowing(true);
         return inCard;
     }
 
@@ -312,10 +313,13 @@ final class SoundInCard {
         if (up) {
             log.info("Player: another card of the app is up: the card of the sound goes under it");
             takeCard();
-        } else if (!layCard() && source != null && !clipCard) {
-            inCard = false;
-            source.shownElsewhere(false);
-            askScreen();
+        } else if (!layCard()) {
+            if (source != null && !clipCard) {
+                inCard = false;
+                source.shownElsewhere(false);
+                askScreen();
+            }
+            host.onSoundCardShowing(false);
         }
     }
 
@@ -419,6 +423,7 @@ final class SoundInCard {
         if (!inCard) return false;
         inCard = false;
         takeCard();
+        host.onSoundCardShowing(false);
         return true;
     }
 

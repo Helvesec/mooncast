@@ -196,10 +196,7 @@ public final class NowPlaying<A> {
         if (screen.attached == null || screen.hidden) screen.request(host, false);
     }
 
-    /**
-     * What shows a video or a photo has something on screen, or nothing any more. The card,
-     * a window over every other, goes under it meanwhile, and comes back after it.
-     */
+    /** A video or photo covers the music card until its screen goes away. */
     public void onMediaShowing(boolean showing) {
         cover.media(showing);
         // A photo lends nothing: the screen that waited under it is back by itself, not one left.
@@ -211,11 +208,12 @@ public final class NowPlaying<A> {
         }
     }
 
-    /**
-     * The sender's video or photo is seen on its screen, or is no longer seen because its
-     * viewer left or the device took the screen. Only a seen end brings music back in front.
-     * A video merely playing elsewhere must not bring music over the viewer's chosen app.
-     */
+    public void onSoundCardShowing(boolean showing) {
+        cover.soundCard(showing);
+        settleCard();
+    }
+
+    /** Only media still seen at its end brings the music screen back. */
     public void onMediaSeen(boolean onItsScreen) { cover.seen(onItsScreen); }
 
     /** Its viewer is leaving that screen, or stays: told before Android stops it, 0.5 s after. */

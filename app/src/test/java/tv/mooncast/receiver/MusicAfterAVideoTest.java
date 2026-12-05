@@ -29,6 +29,35 @@ public class MusicAfterAVideoTest {
 
     @Before public void newRig() { rig = new SessionScreensRig(); }
 
+    @Test public void homeWhileAnAddressLoadsReturnsTheMusicBubbleWhenTheSoundStops()
+            throws Exception {
+        SessionScreensRig.Music music = rig.musicPlays("Sender");
+        music.call("onPause");
+        music.stopped();
+        asked();
+        SessionScreensRig.Media loading = rig.new Media();
+        assertTrue(loading.attached());
+        loading.home();
+        rig.media.pass(0);
+        assertTrue("Home leaves the music in its bubble while the address loads",
+                rig.musicBubble != null && rig.musicBubble.shown);
+
+        rig.media.loadedSound();
+        assertTrue("the URL sound takes over the visible bubble",
+                rig.soundBubble != null && rig.soundBubble.shown);
+        assertFalse(rig.musicBubble.shown);
+
+        rig.media.presenter.onStop();
+        rig.media.pass(0);
+        rig.desk.onSessionUncovered(cover);
+        rig.media.pass(0);
+        assertFalse(rig.soundBubble.shown);
+        assertTrue("the original music bubble returns after the URL sound stops",
+                rig.musicBubble.shown);
+        assertEquals("both card owners released their original windows", 2,
+                rig.count("bubble gone"));
+    }
+
     /** Music left with Home, in its bubble over the launcher: playing, or in a held pause. */
     private void inItsBubble(boolean paused) throws Exception {
         newRig();
