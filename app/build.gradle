@@ -86,6 +86,7 @@ android {
     if (!playBuild) {
         sourceSets.main.java.srcDir 'src/github/java'
         sourceSets.main.res.srcDir 'src/github/res'
+        sourceSets.test.java.srcDir 'src/github/test'
         buildTypes.each { type ->
             sourceSets.getByName(type.name).manifest.srcFile 'src/github/AndroidManifest.xml'
         }

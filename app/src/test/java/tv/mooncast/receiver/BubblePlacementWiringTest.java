@@ -54,7 +54,7 @@ public class BubblePlacementWiringTest {
     @Test public void onlyExternalWindowEventsEndTheLauncherPreference() throws Exception {
         String service = source("ReceiverService");
         assertFalse(service.contains(".bubblePlacement().revoke()"));
-        String events = source("CardRemoteService");
+        String events = read("src/github/java/tv/mooncast/receiver/CardRemoteService.java");
         assertTrue(events.contains("if (event.getEventType() == "
                 + "AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) { ((ReceiverApp) getApplication())"
                 + ".bubblePlacement() .windowSeen(of == null ? null : of.toString()); }"));

@@ -88,8 +88,7 @@ public class SettingScreensTest {
     /**
      * The flavor of the settings is read of their resources, by the name they give it,
      * without opening any screen; once for the process, and written to the log with what was
-     * read and how long it took. Neither the device nor the
-     * build writes it in.
+     * read and how long it took, when the accessibility settings are offered by the build.
      */
     @Test public void theFlavorIsReadOfTheResourcesOfTheSettingsOnce() throws Exception {
         String screens = source("SettingScreens");
@@ -100,6 +99,7 @@ public class SettingScreensTest {
                 + "\"config_tvSettingsFlavor\";"));
         assertTrue(screens.contains("@SuppressLint(\"DiscouragedApi\")"));
         assertTrue(flavor, flavor.startsWith("static SettingsFlavor flavor(Context context) { "
+                + "if (!BuildConfig.CARD_REMOTE_AVAILABLE) return SettingsFlavor.UNKNOWN; "
                 + "if (flavor != null) return flavor;"));
         assertTrue(flavor, flavor.contains("context.getPackageManager().getResourcesForApplication("
                 + " RemoteScreens.TV_SETTINGS);"));

@@ -112,7 +112,10 @@ public class RemoteReturnTest {
                 > open.indexOf("home.startActivity(setting);"));
         assertTrue(body(setting, "private void judgeBack(").contains("returns().over();"));
         assertTrue(body(setting, "private void neverLeft(").contains("returns().over();"));
-        String service = body(source("CardRemoteService.java"),
+        String cardRemoteService = new String(Files.readAllBytes(new File(
+                "src/github/java/tv/mooncast/receiver/CardRemoteService.java").toPath()),
+                StandardCharsets.UTF_8);
+        String service = body(cardRemoteService,
                 "protected void onServiceConnected(").replaceAll("\\s+", " ");
         int linked = service.indexOf("link.connected(this);");
         int asked = service.indexOf("if (((ReceiverApp) getApplication()).remoteReturn()"
