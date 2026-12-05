@@ -65,12 +65,13 @@ public class ScreenLaunchTest {
             screens++;
             boolean home = screen.group().contains("android:name=\".MainActivity\"");
             boolean music = screen.group().contains("android:name=\".MusicActivity\"");
+            boolean privacy = screen.group().contains("android:name=\".PrivacyPolicyActivity\"");
             media |= screen.group().contains("android:name=\".MediaActivity\"")
                     && screen.group().contains("android:turnScreenOn=\"true\"");
-            assertEquals(screen.group(), !home && !music,
+            assertEquals(screen.group(), !home && !music && !privacy,
                     screen.group().contains("android:turnScreenOn=\"true\""));
         }
-        assertEquals("the screens of the app", 6, screens);
+        assertEquals("the screens of the app", 7, screens);
         assertTrue("the media screen wakes the device", media);
         assertFalse(manifest.contains("TURN_SCREEN_ON"));
         try (Stream<Path> sources = Files.walk(new File("src/main/java").toPath())) {
