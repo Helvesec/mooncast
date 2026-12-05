@@ -333,7 +333,7 @@ public class VolumeLayoutTest {
         assertTrue(window.indexOf("if (!window.show()) {")
                 < window.indexOf("volumes.read(card);"));
         assertTrue(window.matches("(?s).*public void onMusicEnded\\(\\) \\{[^}]*"
-                + "volumes\\.leave\\(card\\);[^}]*window\\.leave\\(.*"));
+                + "volumes\\.leave\\(card\\);[^}]*corner\\.leave\\(\\);.*"));
         assertTrue(source("java/tv/mooncast/receiver/SessionCards.java").contains(
                 "musicCard = new MusicCardWindow(context, main, music, soundPlaying, volumes,"));
         assertTrue(source("java/tv/mooncast/receiver/card/MusicCard.java")
@@ -352,7 +352,7 @@ public class VolumeLayoutTest {
         int laid = window.indexOf("if (!window.show()) {");
         assertTrue(laid >= 0 && laid < window.indexOf("volumes.read(card);"));
         assertTrue(window.matches("(?s).*public void lift\\(\\) \\{[^}]*"
-                + "volumes\\.leave\\(card\\);[^}]*window\\.leave\\(.*"));
+                + "volumes\\.leave\\(card\\);[^}]*corner\\.leave\\(\\);.*"));
         // The service makes the cards through SessionCards (ReceiverServiceSurfaceTest).
         assertTrue(source("java/tv/mooncast/receiver/SessionCards.java")
                 .replaceAll("\\s+", " ").contains(
