@@ -18,6 +18,7 @@ public final class MusicCardGlassDrawable extends Drawable {
     private int alpha = 255;
     private float scale = 1;
     private boolean blurred;
+    private boolean showcase;
 
     public MusicCardGlassDrawable(Resources resources) {
         this.resources = resources;
@@ -38,8 +39,13 @@ public final class MusicCardGlassDrawable extends Drawable {
             box = new MusicScreenDrawing.Box(bounds.left, bounds.top, bounds.right, bounds.bottom);
         }
         if (alpha != 255) pen.pushAlpha(alpha / 255f);
-        drawGlass(pen, box, corner() * scale,
-                MusicGlassRecipe.RIM_DP * resources.getDisplayMetrics().density * scale, blurred);
+        if (showcase) {
+            ShowcaseGlass.draw(pen, box, corner() * scale,
+                    resources.getDisplayMetrics().density * scale, blurred);
+        } else {
+            drawGlass(pen, box, corner() * scale,
+                    MusicGlassRecipe.RIM_DP * resources.getDisplayMetrics().density * scale, blurred);
+        }
         if (alpha != 255) pen.popAlpha();
         pen.unbind();
     }
@@ -71,6 +77,13 @@ public final class MusicCardGlassDrawable extends Drawable {
     public void blurred(boolean blurred) {
         if (this.blurred == blurred) return;
         this.blurred = blurred;
+        invalidateSelf();
+    }
+
+    /** The card and bubble use the same window and compositor blur. */
+    void showcase(boolean showcase) {
+        if (this.showcase == showcase) return;
+        this.showcase = showcase;
         invalidateSelf();
     }
 

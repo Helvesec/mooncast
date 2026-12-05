@@ -57,7 +57,6 @@ final class MusicThumbnail {
         MusicThumbnailLayout at = layout;
         float u = at.unit();
         pen.bind(canvas);
-        pen.gradient(at.frame(), 0xFF475865, 0xFF33434F, corner);
         pen.gradient(at.panel(), 0xFF122531, 0xFF19242C, 16 * u);
         pen.gradient(at.hero(), 0xFF152C38, 0xFF0D1D26, 16 * u);
         pen.fill(new Box(at.hero().left(), at.hero().bottom() - 17 * u,

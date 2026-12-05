@@ -165,6 +165,7 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
     public void thumbnailHeight(int height) {
         if (thumbnailHeight == height) return;
         thumbnailHeight = height;
+        if (bubbleGlass != null) bubbleGlass.showcase(height > 0);
         setImportantForAccessibility(height > 0 ? IMPORTANT_FOR_ACCESSIBILITY_YES
                 : IMPORTANT_FOR_ACCESSIBILITY_AUTO);
         requestLayout();
