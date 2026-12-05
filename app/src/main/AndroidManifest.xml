@@ -101,6 +101,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".PrivacyPolicyActivity"
+            android:exported="false"
+            android:label="@string/privacy_policy"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
         <!-- The media, mirror and message screens turn the display on when they open, and show
              over the lock screen and over the screensaver: a sender that starts while the
              device sleeps is seen. Nothing of it outlasts the screen: once it has closed, the

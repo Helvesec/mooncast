@@ -70,7 +70,8 @@ final class HomeCardViews {
      * button pressed is told {@code pressed}, and Back goes to {@code screen}.
      */
     @SuppressLint("InflateParams") // The card root is attached to its own CardWindow.
-    HomeCardViews(Activity screen, CardShade shade, Consumer<HomeCard.Action> pressed) {
+    HomeCardViews(Activity screen, CardShade shade, Consumer<HomeCard.Action> pressed,
+            Runnable openPrivacyPolicy) {
         resources = screen.getResources();
         View texts = screen.getLayoutInflater().inflate(R.layout.home_card, null);
         window = CardWindow.inActivity(screen, texts, shade, new CardWindow.Look(
@@ -91,6 +92,9 @@ final class HomeCardViews {
         commandView = texts.findViewById(R.id.overlay_command);
         lifetimeView = texts.findViewById(R.id.lifetime_note);
         actionsRow = texts.findViewById(R.id.home_actions);
+        CardButton privacyPolicy = texts.findViewById(R.id.home_privacy_policy);
+        privacyPolicy.setQuiet(true);
+        privacyPolicy.setOnClickListener(view -> openPrivacyPolicy.run());
         buttons.put(HomeCard.Action.CLOSE, texts.findViewById(R.id.home_close));
         buttons.put(HomeCard.Action.LATER, texts.findViewById(R.id.home_later));
         buttons.put(HomeCard.Action.CONNECTION, texts.findViewById(R.id.home_connection));

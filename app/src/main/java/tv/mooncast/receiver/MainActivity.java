@@ -276,7 +276,10 @@ public final class MainActivity extends Activity
     private void buildCard() {
         root = findViewById(R.id.home_root);
         scene = findViewById(R.id.home_scene);
-        views = new HomeCardViews(this, findViewById(R.id.home_shade), this::press);
+        views = new HomeCardViews(this, findViewById(R.id.home_shade), this::press, () -> {
+            startActivity(new Intent(this, PrivacyPolicyActivity.class));
+            answers.cardOpened();
+        });
         root.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop,
                 oldRight, oldBottom) -> {
             if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {

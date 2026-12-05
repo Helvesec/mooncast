@@ -243,9 +243,11 @@ public class HomeLayoutTest {
             assertEquals("wrap_content",
                     ((Element) above).getAttributeNS(ANDROID, "layout_height"));
         }
-        // The buttons come last, the command just over them (design, states 9 to 13).
+        // The card actions and privacy link follow the command and notes.
         List<Element> lines = children(card);
         assertEquals("@+id/home_actions",
+                lines.get(lines.size() - 2).getAttributeNS(ANDROID, "id"));
+        assertEquals("@+id/home_privacy_policy",
                 lines.get(lines.size() - 1).getAttributeNS(ANDROID, "id"));
         for (Element line : lines) {
             assertEquals(line.getAttributeNS(ANDROID, "id"), "",
@@ -263,7 +265,8 @@ public class HomeLayoutTest {
         Element row = view("LinearLayout", "home_actions");
         List<Element> buttons = children(row);
         assertEquals(7, buttons.size());
-        // No button of the screen anywhere else, none of Android's own.
+        buttons.add(view("tv.mooncast.receiver.card.CardButton", "home_privacy_policy"));
+        // Every button uses the card's focus halo.
         assertTrue(views("Button").isEmpty());
         assertEquals(buttons, views("tv.mooncast.receiver.card.CardButton"));
         for (Element button : buttons) {
