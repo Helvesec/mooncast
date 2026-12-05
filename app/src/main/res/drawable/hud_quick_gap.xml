@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The space between the quality, audio and subtitle choices: 16 dp in a row,
+     or hud_fit_quick_gap_height when their measured words need a stack. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size
+        android:width="@dimen/hud_quick_row_spacing"
+        android:height="@dimen/hud_fit_quick_gap_height" />
+    <solid android:color="@android:color/transparent" />
+</shape>

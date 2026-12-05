@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark of the row chosen in the side panel of the HUD: the reference glyph on its grid of 24, with its stroke, 1.6 with round ends.
+     White; a view with the focus may tint it black. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4,12 L10,18 L21,5"
+        android:strokeColor="@color/hud_icon"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

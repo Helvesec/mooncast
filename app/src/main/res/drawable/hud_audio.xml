@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sound: the reference glyph.AUDIO, the reference layout, on its grid of 24 and with its
+     stroke. A loudspeaker, and an arc of the oval 12,4 10 by 16 from
+     -50 to 50 degrees: its ends are 17 + 5 cos 50 and 12 ± 8 sin 50. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="17dp"
+    android:height="17dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M3,9 L7,9 L13,4 L13,20 L7,15 L3,15 Z"
+        android:strokeColor="@color/hud_icon"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M20.2139,5.8716 A5,8 0 0,1 20.2139,18.1284"
+        android:strokeColor="@color/hud_icon"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

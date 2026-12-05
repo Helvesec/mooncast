@@ -1,0 +1,11 @@
+The landscape of the lake under the cards of MoonCast
+assets/landscapes/lake.webp
+
+Photograph: a boathouse on a mountain lake, by Luca Bravo.
+Source: https://unsplash.com/photos/zAjdgNXsMeg
+Licence: CC0 1.0 Universal (Creative Commons Zero, public domain dedication),
+as recorded on Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:Boathouse_on_a_mountain_lake_(Unsplash).jpg
+The original is a JPEG of 4513 by 3009 pixels. This file is cropped from it to
+16:9 and scaled to 2560 by 1440 pixels, as WebP.
+SHA-256 1d71a8b686c86abb2216fbbcd816b3179b0b975a81859b6c31cf8f90791dbdc4.

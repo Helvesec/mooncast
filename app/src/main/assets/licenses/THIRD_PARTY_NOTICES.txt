@@ -1,0 +1,74 @@
+MoonCast third-party notices
+============================
+
+The following components are distributed with MoonCast or used to build and test it.
+Their respective licenses apply to those components. The license files named
+below are in app/src/main/assets/licenses/ in the source, and in
+assets/licenses/ inside the Android application.
+
+Runtime libraries
+-----------------
+
+- AndroidX libraries: Media3 1.9.4, ExifInterface 1.4.2, Core 1.8.0,
+  Collection 1.2.0, Lifecycle 2.3.1, Arch Core 2.1.0, Concurrent Futures 1.0.0,
+  VersionedParcelable 1.1.1, Annotation 1.8.1 and Annotation Experimental 1.3.1:
+  Apache License 2.0.
+  https://source.android.com/docs/setup/about/licenses
+- Bouncy Castle 1.86: MIT License. The complete notice is in
+  BouncyCastle-LICENSE.txt.
+  https://www.bouncycastle.org/
+- Guava 33.8.0-android, FailureAccess 1.0.3 and ListenableFuture: Apache License
+  2.0.
+  https://github.com/google/guava
+- JSpecify 1.0.1: Apache License 2.0.
+  https://jspecify.dev/
+- Kotlin standard library 2.0.20 (with its jdk7 and jdk8 parts, 1.9.10) and
+  JetBrains annotations 13.0: Apache License 2.0.
+  https://kotlinlang.org/
+- OkHttp 4.12.0 and Okio 3.6.0: Apache License 2.0.
+  https://square.github.io/okhttp/
+- The Public Suffix List, compiled into OkHttp 4.12.0 as
+  okhttp3/internal/publicsuffix/publicsuffixes.gz and into Guava 33.8.0-android
+  as com.google.thirdparty.publicsuffix.PublicSuffixPatterns: Mozilla Public
+  License 2.0. Its source is https://publicsuffix.org/list/public_suffix_list.dat
+  and its history https://github.com/publicsuffix/list
+  See MPL-2.0.txt.
+
+Fonts and images
+----------------
+
+- Bebas Neue Regular 2.000 by Ryoichi Tsunekawa (Dharma Type): SIL Open Font
+  License 1.1. See BebasNeue-OFL.txt, and BebasNeue-SOURCE.txt for where the
+  font comes from.
+- Instrument Sans 1.000 by the Instrument Sans Project Authors: SIL Open Font
+  License 1.1. See InstrumentSans-OFL.txt, and InstrumentSans-SOURCE.txt for
+  where the font comes from.
+- Boathouse on a mountain lake by Luca Bravo: CC0 1.0 Universal public-domain
+  dedication. Packaged as assets/landscapes/lake.webp. See CC0-1.0.txt and
+  LakeLandscape-CREDIT.txt.
+- Peaceful waterfall by Jeffrey Workman: CC0 1.0 Universal public-domain
+  dedication. Packaged as assets/landscapes/waterfall.webp. See CC0-1.0.txt and
+  WaterfallLandscape-CREDIT.txt.
+- The coast by Marcreation and the aurora by Francesco Ungaro: Unsplash
+  License, https://unsplash.com/license.
+  Packaged as assets/landscapes/coast.webp and aurora.webp.
+  It is not a free licence: it forbids selling an image without significant
+  modification and compiling Unsplash images to replicate a similar or
+  competing service. These photographs keep their own terms; the GPL does
+  not cover them. See OtherLandscapes-CREDITS.txt and Unsplash-NOTICE.txt.
+
+Build and test tools
+--------------------
+
+- Android Gradle Plugin 8.10.1 and Gradle Wrapper 8.14.3: Apache License 2.0.
+  https://www.apache.org/licenses/LICENSE-2.0
+- JUnit 4.13.2: Eclipse Public License 1.0.
+  https://www.eclipse.org/legal/epl-v10.html
+- Hamcrest Core 1.3: BSD 3-Clause License.
+  https://github.com/hamcrest/JavaHamcrest
+
+The complete Apache License 2.0 text is in Apache-2.0.txt. MoonCast itself is
+Copyright (C) 2026 Sidney Sissaoui, licensed under the GNU General Public
+License, version 3 or any later version; its text is in LICENSE at the root of
+the source and in MoonCast-LICENSE.txt.
+This notice is packaged with the Android application as THIRD_PARTY_NOTICES.txt.

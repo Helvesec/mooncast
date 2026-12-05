@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colours, sizes and timings shared by MoonCast cards. Each measurable value records
+     its design notation in brackets; CardValuesTest converts that notation and compares it
+     with the Android resource.
+
+     Source sizes are in cqw, a hundredth of the width of the screen. On a television
+     of 1920 by 1080 at 2 px a dp, 1 cqw is 9.6 dp, and a px of the style sheet half a dp. A
+     size here is that, to the tenth. A text is never under 12 sp, and the figures of a code
+     are 68 sp: the minimum text-size rule. A colour of CSS, #rrggbbaa, is #aarrggbb here.
+
+     Video controls and captions use the media HUD. Cards reuse the HUD focus halo.
+     Android draws notifications itself. Television cards have no hover state. Android's
+     cross-window blur has no equivalent of CSS saturation, so the glass changes blur only. -->
+<resources>
+    <!-- The scene: the ground MoonCast draws under its cards when it cannot lay them over
+         the other apps (the full-screen card rule). -->
+    <!--  [#080c12]: under the landscape until it is drawn. -->
+    <color name="card_scene">#080C12</color>
+    <!--  [#060d1950]: the darkening of the landscape, at its top. -->
+    <color name="card_scene_top">#50060D19</color>
+    <!--  [transparent]: none at 30 %. CSS fades in premultiplied colours,
+         Android does not: the clear stop takes the colour of the stop above it… -->
+    <color name="card_scene_clear_above">#00060D19</color>
+    <!--  [transparent]: …and, at the same place, that of the stop below. -->
+    <color name="card_scene_clear_below">#00061021</color>
+    <!--  [30%]. -->
+    <fraction name="card_scene_clear_at">30%</fraction>
+    <!--  [#06102135]. -->
+    <color name="card_scene_lower">#35061021</color>
+    <!--  [70%]. -->
+    <fraction name="card_scene_lower_at">70%</fraction>
+    <!--  [#03091280]: at its bottom. -->
+    <color name="card_scene_bottom">#80030912</color>
+    <!--  [#02081430]: the veil over the whole scene. -->
+    <color name="card_scene_veil">#30020814</color>
+    <!--  [#02081755]: the veil under the card of a code, in both cases. -->
+    <color name="card_code_veil">#55020817</color>
+
+    <!-- The official wordmark in the corner, top left, with its colour in the vector. -->
+    <!--  [4.5%]: from the left, of the width. -->
+    <fraction name="card_logo_left">4.5%</fraction>
+    <!--  [5.4%]: from the top, of the height. -->
+    <fraction name="card_logo_top">5.4%</fraction>
+    <!--  [26dp]: the entire wordmark, with the same scale on both axes. -->
+    <dimen name="card_logo_height">26dp</dimen>
+
+    <!-- The clock, top right. -->
+    <!--  [white]: the clock and every text a card does not colour. -->
+    <color name="card_text">#FFFFFF</color>
+    <!--  [4.5%]: from the right, of the width. -->
+    <fraction name="card_clock_right">4.5%</fraction>
+    <!--  [5.3%]: from the top, of the height. -->
+    <fraction name="card_clock_top">5.3%</fraction>
+    <!--  [2.45cqw]. -->
+    <dimen name="card_clock_size">23.5sp</dimen>
+    <!--  [#0005]: the shadow under the clock… -->
+    <color name="card_clock_shadow">#55000000</color>
+    <!--  [2px]: …so far down… -->
+    <dimen name="card_clock_shadow_y">1dp</dimen>
+    <!--  [12px]: …blurred so far, as CSS counts a blur. -->
+    <dimen name="card_clock_shadow_blur">6dp</dimen>
+
+    <!-- Photograph attribution: [#D9DFE8]. -->
+    <color name="card_credit_text">#D9DFE8</color>
+    <!-- The credit has its own dark ground: [#121A25B3]. -->
+    <color name="card_credit_ground">#B3121A25</color>
+    <!-- Small attribution, at the minimum text size; explicit [12sp]. -->
+    <dimen name="card_credit_size">12sp</dimen>
+    <!-- Space from the screen edge: [18dp]. -->
+    <dimen name="card_credit_margin">18dp</dimen>
+    <!-- Horizontal space within the credit; half as much vertically: [8dp]. -->
+    <dimen name="card_credit_inset">8dp</dimen>
+    <!-- Rounded background: [8dp]. -->
+    <dimen name="card_credit_radius">8dp</dimen>
+
+    <!-- The glass of a card (.glass). -->
+    <!--  [#263a4fc4]: where Android blurs what is behind, top left. -->
+    <color name="card_glass_start_blurred">#C4263A4F</color>
+    <!--  [#101e2bde]: where Android blurs what is behind, bottom right. -->
+    <color name="card_glass_end_blurred">#DE101E2B</color>
+    <!--  [#263a4f] at [92%], the focus and fallback-fill rule: with no blur. -->
+    <color name="card_glass_start">#EB263A4F</color>
+    <!--  [#101e2b] at [96%], the focus and fallback-fill rule: with no blur. -->
+    <color name="card_glass_end">#F5101E2B</color>
+    <!--  [135deg]: the way the glass darkens, towards the bottom right. -->
+    <integer name="card_glass_angle">135</integer>
+    <!--  [70%]: where it is darkest, of its diagonal. -->
+    <fraction name="card_glass_end_at">70%</fraction>
+    <!--  [26px]: how far what is behind is blurred. -->
+    <dimen name="card_glass_blur">13dp</dimen>
+    <!--  [#d6e8ff23]: the rim. -->
+    <color name="card_glass_rim">#23D6E8FF</color>
+    <!--  [1px]. -->
+    <dimen name="card_glass_rim_width">0.5dp</dimen>
+    <!--  [#e9f6ff1a]: the gleam along the top, inside. -->
+    <color name="card_glass_gleam">#1AE9F6FF</color>
+    <!--  [1px]. -->
+    <dimen name="card_glass_gleam_width">0.5dp</dimen>
+    <!--  [#0005]: the shadow under the glass… -->
+    <color name="card_glass_shadow">#55000000</color>
+    <!--  [2.4cqw]: …so far down… -->
+    <dimen name="card_glass_shadow_y">23dp</dimen>
+    <!--  [5cqw]: …blurred so far, as CSS counts a blur. -->
+    <dimen name="card_glass_shadow_blur">48dp</dimen>
+    <!--  [2cqw]. -->
+    <dimen name="card_corner">19.2dp</dimen>
+
+    <!-- The card in the middle (.card). -->
+    <!--  [40cqw]. -->
+    <dimen name="card_width">384dp</dimen>
+    <!--  [47cqw]. -->
+    <dimen name="card_width_wide">451.2dp</dimen>
+    <!--  [3cqw]: above and on both sides. -->
+    <dimen name="card_padding">28.8dp</dimen>
+    <!--  [2.7cqw]: below. -->
+    <dimen name="card_padding_bottom">25.9dp</dimen>
+    <!--  [#edf6ff]: the pictograms. -->
+    <color name="card_icon">#EDF6FF</color>
+    <!--  [3.8cqw]: the pictogram at the top of a card. -->
+    <dimen name="card_icon_size">36.5dp</dimen>
+    <!--  [1.9cqw]: under it. -->
+    <dimen name="card_icon_below">18.2dp</dimen>
+    <!--  [2.65cqw]: the title. -->
+    <dimen name="card_title_size">25.4sp</dimen>
+    <!--  [1.12]. -->
+    <item name="card_title_line" format="float" type="dimen">1.12</item>
+    <!--  [-.065cqw] of [2.65cqw], in em. -->
+    <item name="card_title_tracking" format="float" type="dimen">-0.025</item>
+    <!--  [1.37cqw]: the sentence. -->
+    <dimen name="card_sentence_size">13.2sp</dimen>
+    <!--  [1.55]. -->
+    <item name="card_sentence_line" format="float" type="dimen">1.55</item>
+    <!--  [1.15cqw]: above it. -->
+    <dimen name="card_sentence_above">11dp</dimen>
+    <!--  [#c3cfdc]. -->
+    <color name="card_sentence">#C3CFDC</color>
+    <!--  [34cqw]: the widest it is. -->
+    <dimen name="card_sentence_width">326.4dp</dimen>
+    <!--  [3.35cqw]: the name of the receiver. -->
+    <dimen name="card_name_size">32.2sp</dimen>
+    <!--  [-.1cqw] of [3.35cqw], in em. -->
+    <item name="card_name_tracking" format="float" type="dimen">-0.030</item>
+    <!--  [1.1cqw]: the line of the state, floored at 12 sp. -->
+    <dimen name="card_status_size">12sp</dimen>
+    <!--  [#bdcbd9]. -->
+    <color name="card_status">#BDCBD9</color>
+    <!--  [.55cqw]: between the dot and the words. -->
+    <dimen name="card_status_gap">5.3dp</dimen>
+    <!--  [1.4cqw]: above the line. -->
+    <dimen name="card_status_above">13.4dp</dimen>
+    <!--  [#82c7a7]: the dot of a receiver that is ready. -->
+    <color name="card_ready">#82C7A7</color>
+    <!--  [.5cqw]. -->
+    <dimen name="card_ready_size">4.8dp</dimen>
+    <!--  [1.15cqw]: a small line for the adb command,
+         floored at 12 sp. -->
+    <dimen name="card_helper_size">12sp</dimen>
+    <!--  [#a5b5c7]. -->
+    <color name="card_helper">#A5B5C7</color>
+
+    <!-- The code. -->
+    <!--  [1.45cqw]: "Code AirPlay". -->
+    <dimen name="card_code_label_size">13.9sp</dimen>
+    <!--  [#cfdae7]. -->
+    <color name="card_code_label">#CFDAE7</color>
+    <!--  [.7cqw]: between its pictogram and the words. -->
+    <dimen name="card_code_label_gap">6.7dp</dimen>
+    <!--  [2cqw]: its pictogram. -->
+    <dimen name="card_code_label_icon">19.2dp</dimen>
+    <!--  [7.1cqw], the figures, explicitly set to [68sp] by the minimum text-size rule. -->
+    <dimen name="card_code_digits_size">68sp</dimen>
+    <!--  [1]. -->
+    <item name="card_code_digits_line" format="float" type="dimen">1</item>
+    <!--  [-.12cqw] of [7.1cqw], in em. -->
+    <item name="card_code_digits_tracking" format="float" type="dimen">-0.017</item>
+    <!--  [2.15cqw]: between two figures. -->
+    <dimen name="card_code_digits_gap">20.6dp</dimen>
+    <!--  [2.3cqw]: above them. -->
+    <dimen name="card_code_digits_above">22.1dp</dimen>
+    <!--  [1.9cqw]: under them. -->
+    <dimen name="card_code_digits_below">18.2dp</dimen>
+
+    <!-- The buttons of a card. -->
+    <!--  [.85cqw]: between two buttons. -->
+    <dimen name="card_buttons_gap">8.2dp</dimen>
+    <!--  [2cqw]: above them. -->
+    <dimen name="card_buttons_above">19.2dp</dimen>
+    <!--  [1.18cqw]: the words of a button, floored at 12 sp. -->
+    <dimen name="card_button_size">12sp</dimen>
+    <!--  [1.1]. -->
+    <item name="card_button_line" format="float" type="dimen">1.1</item>
+    <!--  [3.2cqw]: the least a button is high. -->
+    <dimen name="card_button_height">30.7dp</dimen>
+    <!--  [7.5cqw]: the least it is wide. -->
+    <dimen name="card_button_width">72dp</dimen>
+    <!--  [.9cqw]. -->
+    <dimen name="card_button_corner">8.6dp</dimen>
+    <!--  [.85cqw]: above and under its words. -->
+    <dimen name="card_button_padding_vertical">8.2dp</dimen>
+    <!--  [1.3cqw]: on both sides of them. -->
+    <dimen name="card_button_padding_horizontal">12.5dp</dimen>
+    <!--  [#d8e9fae8]: the button that does what the card is for. -->
+    <color name="card_button">#E8D8E9FA</color>
+    <!--  [#102033]. -->
+    <color name="card_button_text">#102033</color>
+    <!--  [#ffffff09]: the other one. -->
+    <color name="card_button_quiet">#09FFFFFF</color>
+    <!--  [#c1cedd]. -->
+    <color name="card_button_quiet_text">#C1CEDD</color>
+
+    <!-- The ring of a wait (.loader). -->
+    <!--  [2.6cqw]: across, with its stroke. -->
+    <dimen name="card_ring_size">25dp</dimen>
+    <!--  [2px]. -->
+    <dimen name="card_ring_stroke">1dp</dimen>
+    <!--  [#ffffff25]: the whole ring. -->
+    <color name="card_ring_track">#25FFFFFF</color>
+    <!--  [#d9e8f8]: the quarter that turns. -->
+    <color name="card_ring_arc">#D9E8F8</color>
+    <!--  [1s]: a turn. -->
+    <integer name="card_ring_turn_millis">1000</integer>
+    <!--  [#ffffff30]: the whole ring, when Android moves nothing. -->
+    <color name="card_ring_track_still">#30FFFFFF</color>
+    <!--  [#e5effc]: the quarter, then still. -->
+    <color name="card_ring_arc_still">#E5EFFC</color>
+    <!--  [2cqw]: above a ring in a card. -->
+    <dimen name="card_ring_above">19.2dp</dimen>
+    <!--  [.2cqw]: under it. -->
+    <dimen name="card_ring_below">1.9dp</dimen>
+    <!--  [1.8cqw]: the small ring. -->
+    <dimen name="card_ring_small_size">17.3dp</dimen>
+    <!--  [1.5px]. -->
+    <dimen name="card_ring_small_stroke">0.75dp</dimen>
+    <!--  [1.4cqw]: the words beside a small ring in a pill. -->
+    <dimen name="card_wait_size">13.4sp</dimen>
+    <!--  [#d2deec]. -->
+    <color name="card_wait_text">#D2DEEC</color>
+    <!--  [1cqw]: between the ring and the words. -->
+    <dimen name="card_wait_gap">9.6dp</dimen>
+    <!--  [1.5cqw]: above and under, in the pill. -->
+    <dimen name="card_wait_padding_vertical">14.4dp</dimen>
+    <!--  [2cqw]: on both sides. -->
+    <dimen name="card_wait_padding_horizontal">19.2dp</dimen>
+    <!--  [#07111a70]: the dark disc of a wait during a video. -->
+    <color name="card_wait_disc">#7007111A</color>
+    <!--  [.9cqw]: around the ring in it. -->
+    <dimen name="card_wait_disc_padding">8.6dp</dimen>
+    <!--  [5%]: from the left, of the width. -->
+    <fraction name="card_wait_disc_left">5%</fraction>
+    <!--  [9%]: from the bottom, of the height. -->
+    <fraction name="card_wait_disc_bottom">9%</fraction>
+
+    <!-- The message of the network (.network-message). -->
+    <!--  [9%]: from the bottom, of the height. -->
+    <fraction name="card_network_bottom">9%</fraction>
+    <!--  [1.1cqw]: between the pictogram and the words. -->
+    <dimen name="card_network_gap">10.6dp</dimen>
+    <!--  [1.35cqw]: above and under. -->
+    <dimen name="card_network_padding_vertical">13dp</dimen>
+    <!--  [1.9cqw]: on both sides. -->
+    <dimen name="card_network_padding_horizontal">18.2dp</dimen>
+    <!--  [1.3cqw]. -->
+    <dimen name="card_network_corner">12.5dp</dimen>
+    <!--  [2.1cqw]: the pictogram. -->
+    <dimen name="card_network_icon_size">20.2dp</dimen>
+    <!--  [#d2e1f2]. -->
+    <color name="card_network_icon">#D2E1F2</color>
+    <!--  [1.4cqw]: the title. -->
+    <dimen name="card_network_size">13.4sp</dimen>
+    <!--  [1.1cqw]: the sentence, floored at 12 sp. -->
+    <dimen name="card_network_sentence_size">12sp</dimen>
+    <!--  [.35cqw]: above it. -->
+    <dimen name="card_network_sentence_above">3.4dp</dimen>
+    <!--  [#bac8d9]. -->
+    <color name="card_network_sentence">#BAC8D9</color>
+
+    <!-- The card of a sound (.audio-card). -->
+    <!--  [5%]: from the left, of the width. -->
+    <fraction name="card_audio_left">5%</fraction>
+    <!--  [12%]: from the bottom, of the height. -->
+    <fraction name="card_audio_bottom">12%</fraction>
+    <!--  [47cqw]. -->
+    <dimen name="card_audio_width">451.2dp</dimen>
+    <!--  [1.7cqw]. -->
+    <dimen name="card_audio_padding">16.3dp</dimen>
+    <!--  [1.8cqw]. -->
+    <dimen name="card_audio_corner">17.3dp</dimen>
+    <!--  [1.5cqw]: between the cover, the words and the sign. -->
+    <dimen name="card_audio_gap">14.4dp</dimen>
+    <!--  [8.5cqw]: the cover. -->
+    <dimen name="card_artwork_size">81.6dp</dimen>
+    <!--  [.85cqw]. -->
+    <dimen name="card_artwork_corner">8.2dp</dimen>
+    <!--  [#152332]: where there is no cover. -->
+    <color name="card_artwork_empty">#152332</color>
+    <!--  [#48617c80]: its gleam, top left, an ellipse… -->
+    <color name="card_artwork_gleam">#8048617C</color>
+    <!--  [30%]: …its middle so far from the left of the cover… -->
+    <fraction name="card_artwork_gleam_x">30%</fraction>
+    <!--  [25%]: …so far from its top… -->
+    <fraction name="card_artwork_gleam_y">25%</fraction>
+    <!--  [75%]: …faded to nothing at so much of the way from there to
+         the farthest corner. -->
+    <fraction name="card_artwork_gleam_end">75%</fraction>
+    <!--  [#b5c6d8]: the note on it. -->
+    <color name="card_artwork_note">#B5C6D8</color>
+    <!--  [3.3cqw]. -->
+    <dimen name="card_artwork_note_size">31.7dp</dimen>
+    <!--  [.85cqw]: "AirPlay · …", floored at 12 sp. -->
+    <dimen name="card_origin_size">12sp</dimen>
+    <!--  [.02cqw] of [.85cqw], in em. -->
+    <item name="card_origin_tracking" format="float" type="dimen">0.024</item>
+    <!--  [#9fb1c6]. -->
+    <color name="card_origin">#9FB1C6</color>
+    <!--  [.6cqw]: under it. -->
+    <dimen name="card_origin_below">5.8dp</dimen>
+    <!--  [1.85cqw]: the title of the track. -->
+    <dimen name="card_track_size">17.8sp</dimen>
+    <!--  [-.025cqw] of [1.85cqw], in em. -->
+    <item name="card_track_tracking" format="float" type="dimen">-0.014</item>
+    <!--  [1.15cqw]: the artist, floored at 12 sp. -->
+    <dimen name="card_artist_size">12sp</dimen>
+    <!--  [#bfccdc]. -->
+    <color name="card_artist">#BFCCDC</color>
+    <!--  [.48cqw]: above it. -->
+    <dimen name="card_artist_above">4.6dp</dimen>
+    <!--  [1.3cqw]: under it. -->
+    <dimen name="card_artist_below">12.5dp</dimen>
+    <!--  [1.05cqw]: the state, "En pause", floored at 12 sp. -->
+    <dimen name="card_state_size">12sp</dimen>
+    <!--  [#afc3d9]. -->
+    <color name="card_state">#AFC3D9</color>
+    <!--  [.8cqw]: above it. -->
+    <dimen name="card_state_above">7.7dp</dimen>
+    <!--  [3.2cqw]: the round sign of the card of a sound. -->
+    <dimen name="card_round_size">30.7dp</dimen>
+    <!--  [1.5cqw]: the pictogram in it. -->
+    <dimen name="card_round_sign_size">14.4dp</dimen>
+    <!--  [#ffffff0c]. -->
+    <color name="card_round">#0CFFFFFF</color>
+    <!--  [#f6faff]. -->
+    <color name="card_round_sign">#F6FAFF</color>
+    <!--  [.22cqw]: the line of progress… -->
+    <dimen name="card_progress_height">2.1dp</dimen>
+    <!--  [2px]: …never thinner, on a smaller screen. -->
+    <dimen name="card_progress_least_height">1dp</dimen>
+    <!--  [#dfebf8]: what is played. -->
+    <color name="card_played">#DFEBF8</color>
+    <!--  [#ffffff26]: what is not. -->
+    <color name="card_unplayed">#26FFFFFF</color>
+    <!--  [.75cqw]: the dot where it is. -->
+    <dimen name="card_thumb_size">7.2dp</dimen>
+    <!--  [#edf5ff]. -->
+    <color name="card_thumb">#EDF5FF</color>
+    <!--  [.95cqw]: the two times, floored at 12 sp. -->
+    <dimen name="card_times_size">12sp</dimen>
+    <!--  [#b8c8d9]. -->
+    <color name="card_times">#B8C8D9</color>
+    <!--  [.85cqw]: above them. -->
+    <dimen name="card_times_above">8.2dp</dimen>
+
+    <!-- Times. -->
+    <!--  [180ms]: a card comes in so long… -->
+    <integer name="card_enter_millis">180</integer>
+    <!--  [.45cqw]: …rising from so low. -->
+    <dimen name="card_enter_rise">4.3dp</dimen>
+    <!--  [180ms]: a card goes so long… -->
+    <integer name="card_leave_millis">180</integer>
+    <!--  [.35cqw]: …sinking so low. -->
+    <dimen name="card_leave_fall">3.4dp</dimen>
+    <!--  [500ms]: a wait shows nothing so long… -->
+    <integer name="card_wait_delay_millis">500</integer>
+    <!--  [200ms]: …then fades in so long. -->
+    <integer name="card_wait_fade_millis">200</integer>
+</resources>

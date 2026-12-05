@@ -1,0 +1,62 @@
+plugins {
+    id 'application'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    implementation project(':core')
+    testImplementation 'junit:junit:4.13.2'
+}
+
+test {
+    // The end-to-end tests exchange real packets on loopback; one JVM, no parallel forks.
+    maxParallelForks = 1
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+    }
+}
+
+// Tests of the harness read files of the project from the disk: MatrixRecordingTest runs the
+// script of the bench that writes the synthetic session of the test matrix, and
+// FilesReadByTestsTest reads the tests themselves. The script is not compiled, and a test
+// task stayed up to date when it changed alone, without running the test. They are inputs
+// of the test task, named by their place from the module so that the cache holds from one
+// tree to another. FilesReadByTestsTest holds that every path a test writes as a literal to
+// new File, Paths.get or Path.of is under one of them; a file a test reads another way is to
+// be added here by hand.
+def readByTests = ['../bench/matrix/make_recording.py', 'src/test/java']
+tasks.withType(Test).configureEach {
+    inputs.files(readByTests).withPathSensitivity(PathSensitivity.RELATIVE)
+            .withPropertyName('readByTests')
+    doFirst { tellTestsTheirInputs(it) }
+}
+
+// Tells the tests the files the task really has as inputs, beside the classes it runs: what
+// Gradle declares, not the list above, so that FilesReadByTestsTest fails when the
+// declaration goes. Told as the task starts, once Gradle has judged it out of date, the
+// property is not part of what Gradle compares from one run to the next. A file of the project
+// is named from the module, any other by its absolute path; a declared place that does not
+// exist is left out.
+def tellTestsTheirInputs(Test test) {
+    def run = test.classpath.files + test.testClassesDirs.asFileTree.files
+    def inputs = (test.inputs.files.files - run).findAll { it.exists() }.collect { File file ->
+        def path = file.toPath()
+        path.startsWith(rootDir.toPath()) ? projectDir.toPath().relativize(path).toString()
+                : file.absolutePath
+    }
+    test.systemProperty 'mooncast.readByTests', inputs.sort().join(',')
+}
+
+application {
+    mainClass = 'tv.mooncast.receiver.harness.HarnessMain'
+}

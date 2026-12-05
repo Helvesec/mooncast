@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mirror_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true">
+
+    <SurfaceView
+        android:id="@+id/mirror_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <!-- Until the first picture of the sender is drawn: the thin ring and its words in a
+         pill of glass, in the middle, after half a second (state 17 of the design,
+         .loader-wrap, the design). The screen lays the glass and the ring. -->
+    <tv.mooncast.receiver.card.GlassPill
+        android:id="@+id/mirror_connecting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/card_wait_padding_horizontal"
+        android:paddingTop="@dimen/card_wait_padding_vertical"
+        android:paddingEnd="@dimen/card_wait_padding_horizontal"
+        android:paddingBottom="@dimen/card_wait_padding_vertical">
+
+        <ImageView
+            android:id="@+id/mirror_connecting_ring"
+            android:layout_width="@dimen/card_ring_small_size"
+            android:layout_height="@dimen/card_ring_small_size"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/mirror_connecting_words"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/card_wait_gap"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/mirror_connecting"
+            android:textColor="@color/card_wait_text"
+            android:textSize="@dimen/card_wait_size" />
+    </tv.mooncast.receiver.card.GlassPill>
+
+    <!-- The volume its sender sets, for a moment after each change, over the picture. -->
+    <include layout="@layout/volume_view" />
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the HUD of a video needs on a telephone, where it is touched: the reference layout, which has
+     a remote only, has nothing of the kind. -->
+<resources>
+    <!-- The least a finger needs: a control of the HUD smaller than this, the arrow of
+         34 dp, the bar of 27 dp, is touched within so much around it (media/HudTouch).
+         The size Android asks of anything touched. -->
+    <dimen name="hud_touch_least">48dp</dimen>
+</resources>

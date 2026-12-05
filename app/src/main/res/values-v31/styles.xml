@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- From Android 12, the window of a card blurs what is behind it, within its rounded box,
+         by 13 dp, as the design says. A style said again here takes the place of
+         the whole style of res/values: what both share is in CardWindowBase. -->
+    <style name="CardWindowTheme" parent="CardWindowBase">
+        <item name="android:windowBackgroundBlurRadius">@dimen/card_glass_blur</item>
+    </style>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The service of accessibility that gives the card of the music the remote (CardRemoteService).
+     At rest it hears only that a window came in front, and which app it is of. It may ask for
+     the keys of the remote, which it does only while a card of the music is laid. It asks for
+     no content of the screens. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRequestFilterKeyEvents="true"
+    android:description="@string/card_remote_description"
+    android:notificationTimeout="0" />

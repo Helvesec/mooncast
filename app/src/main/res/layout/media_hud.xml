@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The HUD of a video, as the reference layout lays its own over a film (the reference layout): a veil over the whole picture; at the top on the left the arrow that hides the
+     HUD; at the bottom on the left the title the video carries; at the bottom the band of
+     the round play button, the time played, the line of progress and the length, and under
+     it the choices of quality, audio and subtitles, in a row or a stack. The sizes
+     and the colours are those of res/values/hud.xml, which says where in the reference layout each
+     comes from. The bottom band rises and fades in, then sinks and fades out
+     (MediaHud); the title, top and veil fade in place. On a screen narrower than 600 dp, a telephone
+     held upright, some sizes differ: the hud_fit values. The arrow, the button and the bar show the focus the screen
+     keeps among them (hud/FocusFrame): what holds them clips neither them nor their
+     padding, for their halo is drawn outside them. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/media_hud"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- The veil of hud/HudShade, given by the screen: a drawable of code. -->
+    <View
+        android:id="@+id/media_hud_shade"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/media_hud_controls"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <!-- The band of the top, the reference layout. -->
+        <FrameLayout
+            android:id="@+id/media_hud_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:background="@drawable/hud_top_band"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/hud_fit_top_padding_horizontal"
+            android:paddingTop="@dimen/hud_top_padding_vertical"
+            android:paddingEnd="@dimen/hud_fit_top_padding_horizontal"
+            android:paddingBottom="@dimen/hud_top_padding_vertical">
+
+            <!-- The arrow that hides the HUD, the reference layout: a tile, and in it the disc
+                 that turns white with the focus, its drawing black. Its name is that of
+                 the reference layout. -->
+            <tv.mooncast.receiver.hud.FocusFrame
+                android:id="@+id/media_hud_hide_tile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/hud_hide">
+
+                <ImageView
+                    android:id="@+id/media_hud_hide"
+                    android:layout_width="@dimen/hud_icon_box"
+                    android:layout_height="@dimen/hud_icon_box"
+                    android:importantForAccessibility="no"
+                    android:scaleType="center"
+                    android:src="@drawable/hud_back" />
+            </tv.mooncast.receiver.hud.FocusFrame>
+        </FrameLayout>
+
+        <!-- The channel line below the title keeps its height when empty. The screen sets
+             the column width and raises it above captions. -->
+        <LinearLayout
+            android:id="@+id/media_hud_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/hud_fit_title_start"
+            android:layout_marginBottom="@dimen/hud_fit_title_bottom"
+            android:orientation="vertical">
+
+            <!-- Its size, from 28 to 58 sp, is chosen by the screen to hold it on its lines. -->
+            <TextView
+                android:id="@+id/media_hud_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/bebas_neue"
+                android:includeFontPadding="false"
+                android:maxLines="@integer/hud_title_lines"
+                android:shadowColor="@color/hud_title_shadow"
+                android:shadowRadius="7"
+                android:textColor="@color/hud_text"
+                android:textSize="@dimen/hud_title_size_max"
+                android:textStyle="italic"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/media_hud_title_line"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/hud_title_spacing"
+                android:ellipsize="end"
+                android:importantForAccessibility="yes"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/hud_text"
+                android:textSize="@dimen/hud_title_line_size"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+        <!-- The band of the bottom, the reference layout. -->
+        <LinearLayout
+            android:id="@+id/media_hud_band"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/hud_bottom_band"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/hud_fit_band_padding_horizontal"
+            android:paddingTop="@dimen/hud_band_padding_vertical"
+            android:paddingEnd="@dimen/hud_fit_band_padding_horizontal"
+            android:paddingBottom="@dimen/hud_band_padding_vertical">
+
+            <!-- From left to right in both directions of writing, as time goes on the bar:
+                 a touch of the bar counts from its left (HudTouch.along), Right takes the
+                 focus from the button to the bar (HudFocus) and Left and Right jump back and
+                 on. Written from right to left, the row turned over would have none of it. -->
+            <LinearLayout
+                android:id="@+id/media_hud_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:gravity="center_vertical"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal">
+
+                <!-- The round play button: the sign of a pause while the video plays, the
+                     arrow of play while it is paused. Cut round by the screen. -->
+                <tv.mooncast.receiver.hud.FocusFrame
+                    android:id="@+id/media_hud_play"
+                    android:layout_width="@dimen/hud_play_size"
+                    android:layout_height="@dimen/hud_play_size"
+                    android:background="@drawable/hud_play_ground">
+
+                    <ImageView
+                        android:id="@+id/media_hud_play_sign"
+                        android:layout_width="@dimen/hud_play_sign_size"
+                        android:layout_height="@dimen/hud_play_sign_size"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/hud_pause" />
+                </tv.mooncast.receiver.hud.FocusFrame>
+
+                <TextView
+                    android:id="@+id/media_times_played"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/hud_band_row_spacing"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="@dimen/hud_time_letter_spacing"
+                    android:maxLines="1"
+                    android:textColor="@color/hud_text"
+                    android:textSize="@dimen/hud_time_size" />
+
+                <!-- The bar, as high as the place it takes the focus over; the line in its
+                     middle, a little in from its ends. For a stream without end the line
+                     stays, with nothing of it played. Its name is that of the reference layout
+. -->
+                <tv.mooncast.receiver.hud.FocusFrame
+                    android:id="@+id/media_hud_bar"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/hud_bar_height"
+                    android:contentDescription="@string/hud_progress"
+                    android:layout_marginStart="@dimen/hud_band_row_spacing"
+                    android:layout_marginEnd="@dimen/hud_band_row_spacing"
+                    android:layout_weight="1">
+
+                    <ProgressBar
+                        android:id="@+id/media_times_progress"
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/hud_track_height"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginStart="@dimen/hud_track_inset"
+                        android:layout_marginEnd="@dimen/hud_track_inset"
+                        android:importantForAccessibility="no"
+                        android:max="1000"
+                        android:maxHeight="@dimen/hud_track_height"
+                        android:minHeight="@dimen/hud_track_height"
+                        android:progressDrawable="@drawable/hud_track" />
+                </tv.mooncast.receiver.hud.FocusFrame>
+
+                <TextView
+                    android:id="@+id/media_times_length"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="@dimen/hud_time_letter_spacing"
+                    android:maxLines="1"
+                    android:textColor="@color/hud_text"
+                    android:textSize="@dimen/hud_time_size" />
+            </LinearLayout>
+
+            <!-- One TV row when its full-sized words fit, otherwise a vertical stack. -->
+            <tv.mooncast.receiver.hud.HudQuickRow
+                android:id="@+id/media_hud_quick"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layoutDirection="ltr"
+                android:minHeight="@dimen/hud_fit_quick_row_height"
+                android:layout_marginTop="@dimen/hud_band_spacing"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center"
+                android:orientation="@integer/hud_fit_quick_orientation"
+                android:divider="@drawable/hud_quick_gap"
+                android:showDividers="middle">
+                <tv.mooncast.receiver.hud.FocusFrame
+                    android:id="@+id/media_hud_quality"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/hud_quick_height"
+                    android:background="@drawable/hud_quick_ground">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/hud_quick_padding_horizontal"
+                        android:paddingEnd="@dimen/hud_quick_padding_horizontal"
+                        android:paddingTop="@dimen/hud_quick_padding_vertical"
+                        android:paddingBottom="@dimen/hud_quick_padding_vertical">
+                        <ImageView
+                            android:layout_width="@dimen/hud_quick_glyph"
+                            android:layout_height="@dimen/hud_quick_glyph"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/hud_quality" />
+                        <TextView
+                            android:id="@+id/media_hud_quality_words"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/hud_quick_spacing"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="@dimen/hud_quick_letter_spacing"
+                            android:textColor="@color/hud_text"
+                            android:textSize="@dimen/hud_quick_text_size" />
+                    </LinearLayout>
+                </tv.mooncast.receiver.hud.FocusFrame>
+                <tv.mooncast.receiver.hud.FocusFrame
+                    android:id="@+id/media_hud_sound"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/hud_quick_height"
+                    android:background="@drawable/hud_quick_ground">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/hud_quick_padding_horizontal"
+                        android:paddingEnd="@dimen/hud_quick_padding_horizontal"
+                        android:paddingTop="@dimen/hud_quick_padding_vertical"
+                        android:paddingBottom="@dimen/hud_quick_padding_vertical">
+                        <ImageView
+                            android:layout_width="@dimen/hud_quick_glyph"
+                            android:layout_height="@dimen/hud_quick_glyph"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/hud_audio" />
+                        <TextView
+                            android:id="@+id/media_hud_sound_words"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/hud_quick_spacing"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="@dimen/hud_quick_letter_spacing"
+                            android:textColor="@color/hud_text"
+                            android:textSize="@dimen/hud_quick_text_size" />
+                    </LinearLayout>
+                </tv.mooncast.receiver.hud.FocusFrame>
+                <tv.mooncast.receiver.hud.FocusFrame
+                    android:id="@+id/media_hud_captions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/hud_quick_height"
+                    android:background="@drawable/hud_quick_ground">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/hud_quick_padding_horizontal"
+                        android:paddingEnd="@dimen/hud_quick_padding_horizontal"
+                        android:paddingTop="@dimen/hud_quick_padding_vertical"
+                        android:paddingBottom="@dimen/hud_quick_padding_vertical">
+                        <ImageView
+                            android:layout_width="@dimen/hud_quick_glyph"
+                            android:layout_height="@dimen/hud_quick_glyph"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/hud_subtitles" />
+                        <TextView
+                            android:id="@+id/media_hud_captions_words"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/hud_quick_spacing"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="@dimen/hud_quick_letter_spacing"
+                            android:textColor="@color/hud_text"
+                            android:textSize="@dimen/hud_quick_text_size" />
+                    </LinearLayout>
+                </tv.mooncast.receiver.hud.FocusFrame>
+                <tv.mooncast.receiver.hud.FocusFrame
+                    android:id="@+id/media_hud_speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/hud_quick_height"
+                    android:background="@drawable/hud_quick_ground"
+                    android:visibility="gone">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/hud_quick_padding_horizontal"
+                        android:paddingEnd="@dimen/hud_quick_padding_horizontal"
+                        android:paddingTop="@dimen/hud_quick_padding_vertical"
+                        android:paddingBottom="@dimen/hud_quick_padding_vertical">
+                        <ImageView
+                            android:layout_width="@dimen/hud_quick_glyph"
+                            android:layout_height="@dimen/hud_quick_glyph"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/hud_speed" />
+                        <TextView
+                            android:id="@+id/media_hud_speed_words"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/hud_quick_spacing"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="@dimen/hud_quick_letter_spacing"
+                            android:textColor="@color/hud_text"
+                            android:textSize="@dimen/hud_quick_text_size" />
+                    </LinearLayout>
+                </tv.mooncast.receiver.hud.FocusFrame>
+            </tv.mooncast.receiver.hud.HudQuickRow>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- The minimal HUD, the reference layout: at the bottom, the round button
+         and the line of progress, no words, no times. It lays no veil of its own: it shares
+         media_hud_shade with the full HUD through MediaHud. It shows when
+         the video starts and after a move with the HUD hidden, and moves with the full HUD
+         (MediaHud). Its button has the focus, as in the reference layout. From
+         left to right in both directions of writing, as the row of the full HUD.
+         Its button is that of the full HUD, where the full HUD has it: in the reference layout it is
+         smaller and lower (48 dp, 50 dp from the bottom), and it jumped 21.5 dp, 2.7 cm on
+         a Philips television, each time the full HUD came over it (the design rule of
+         20 November 2026). The line starts as far from it as the times of the full HUD. -->
+    <LinearLayout
+        android:id="@+id/media_hud_minimal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/hud_fit_minimal_padding_horizontal"
+        android:paddingTop="@dimen/hud_minimal_padding_vertical"
+        android:paddingEnd="@dimen/hud_fit_minimal_padding_horizontal"
+        android:paddingBottom="@dimen/hud_fit_minimal_padding_bottom"
+        android:visibility="gone">
+
+        <!-- The button of the full HUD, its sign the same: cut round by the screen. -->
+        <tv.mooncast.receiver.hud.FocusFrame
+            android:id="@+id/media_hud_minimal_play"
+            android:layout_width="@dimen/hud_play_size"
+            android:layout_height="@dimen/hud_play_size"
+            android:background="@drawable/hud_play_ground">
+
+            <ImageView
+                android:id="@+id/media_hud_minimal_play_sign"
+                android:layout_width="@dimen/hud_play_sign_size"
+                android:layout_height="@dimen/hud_play_sign_size"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/hud_pause" />
+        </tv.mooncast.receiver.hud.FocusFrame>
+
+        <!-- The line alone, without the place of the focus of the bar of the full HUD: it
+             takes all that the button leaves. -->
+        <ProgressBar
+            android:id="@+id/media_hud_minimal_progress"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/hud_track_height"
+            android:layout_marginStart="@dimen/hud_band_row_spacing"
+            android:layout_weight="1"
+            android:importantForAccessibility="no"
+            android:max="1000"
+            android:maxHeight="@dimen/hud_track_height"
+            android:minHeight="@dimen/hud_track_height"
+            android:progressDrawable="@drawable/hud_track" />
+    </LinearLayout>
+</FrameLayout>

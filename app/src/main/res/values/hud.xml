@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colours and sizes of the video HUD. The sizes target a television surface of
+     960 by 540 dp. An alpha is written as a byte: round(alpha × 255), as Compose turns it
+     into a colour. -->
+<resources>
+    <!-- Colours. -->
+    <!-- the reference layout, Palette.Red: what of the bar is played. -->
+    <color name="hud_red">#E50920</color>
+    <!-- the reference layout, white at 30 %: the bar under what is played. -->
+    <color name="hud_track">#4DFFFFFF</color>
+    <!-- the reference layout, a prominent tile at rest: the round play button. -->
+    <color name="hud_play">#E5E5E5</color>
+    <!-- the reference layout, a prominent tile with the focus. -->
+    <color name="hud_play_focused">#FFFFFF</color>
+    <!-- the reference layout: the sign in the play button. -->
+    <color name="hud_play_sign">#000000</color>
+    <!-- the reference layout: the times; :234, the words of a button. -->
+    <color name="hud_text">#FFFFFF</color>
+    <!-- the reference layout: a pictogram of the top with the focus is black on a white disc. -->
+    <color name="hud_icon_focused_ground">#FFFFFF</color>
+    <color name="hud_icon_focused">#000000</color>
+    <!-- the reference layout: a pictogram of the top at rest. -->
+    <color name="hud_icon">#FFFFFF</color>
+    <!-- the reference layout: the ground of a tile with the focus, the bar among them. -->
+    <color name="hud_focus_ground">#24228CFF</color>
+    <!-- the reference layout: the ground of the buttons of the sound and the captions,
+         white at 8 %. -->
+    <color name="hud_quick">#14FFFFFF</color>
+    <!-- the reference layout: the band of the top, black at 65 % down to nothing. -->
+    <color name="hud_top_band">#A6000000</color>
+    <!-- the reference layout: the band of the bottom, nothing down to black at 94 %. -->
+    <color name="hud_bottom_band">#F0000000</color>
+    <!-- the reference layout: the shadow under the title. -->
+    <color name="hud_title_shadow">#000000</color>
+    <!-- the reference layout: the blue of the halo of the focus. -->
+    <color name="focus_halo">#3A8DFF</color>
+    <!-- the reference layout: its rim, the light core of that blue. -->
+    <color name="focus_halo_rim">#C4E2FF</color>
+
+    <!-- The band of the top: the arrow that hides the HUD. -->
+    <!-- the reference layout. -->
+    <dimen name="hud_top_padding_horizontal">33dp</dimen>
+    <dimen name="hud_top_padding_vertical">21dp</dimen>
+    <!-- the reference layout: the disc a pictogram of the top is drawn on. -->
+    <dimen name="hud_icon_box">34dp</dimen>
+
+    <!-- The title. -->
+    <!-- the reference layout: the column of the title, from the left and above the
+         bottom with no captions. Its bottom is that of the
+         line under the title, "year · genres", which MoonCast leaves empty:
+         empty, it still takes the height of a line, and the title stands above it and the
+         space between them. On a television the ink of a short title ends at y = 666 of
+         1080 px: 1080 − 2 × (165 + 8) − 33 for that line − 35 for the descent of the
+         title. -->
+    <dimen name="hud_title_start">40dp</dimen>
+    <dimen name="hud_title_bottom">165dp</dimen>
+    <!-- the reference layout: between the title and the line under it. -->
+    <dimen name="hud_title_spacing">8dp</dimen>
+    <!-- the reference layout: the size of the line under the title, in the font of
+         the system. -->
+    <dimen name="hud_title_line_size">14sp</dimen>
+    <!-- the reference layout: of the width of the screen less hud_title_start, the
+         padding coming before the width: 0.55 × (960 − 40) = 506 dp on a television. -->
+    <fraction name="hud_title_width">55%</fraction>
+    <!-- the reference layout: the most a large title is high. -->
+    <dimen name="hud_title_height_max">88dp</dimen>
+    <!-- the reference layout: the largest size between these that fits. -->
+    <dimen name="hud_title_size_min">28sp</dimen>
+    <dimen name="hud_title_size_max">58sp</dimen>
+    <!-- the reference layout: on as many lines at the most. -->
+    <integer name="hud_title_lines">2</integer>
+    <!-- the reference layout: how far the column of the title stands above captions,
+         counted from its bottom: from the bottom of the empty line under the title, that line
+         and the space above it included, not from the title itself. -->
+    <dimen name="hud_title_above_captions">12dp</dimen>
+
+    <!-- The band of the bottom. -->
+    <!-- the reference layout. -->
+    <dimen name="hud_band_padding_horizontal">39dp</dimen>
+    <dimen name="hud_band_padding_vertical">30dp</dimen>
+    <dimen name="hud_band_spacing">11dp</dimen>
+    <!-- the reference layout: between the button, the times and the bar. -->
+    <dimen name="hud_band_row_spacing">18dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_play_size">51dp</dimen>
+    <!-- the reference layout writes "Ⅱ" at 25 sp in bold draws the play
+         arrow of Material at 31 dp. hud_pause and hud_play are traced in a box of 24 dp to
+         the size these were measured at on a television, 2 px a dp. -->
+    <dimen name="hud_play_sign_size">24dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_time_size">15sp</dimen>
+    <!-- the reference layout write the times in the text style the theme of
+         tv-material gives, its bodyLarge, which spaces letters by
+         0.5 sp: 0.5 / 15 of the size. The plate shows it: the line starts at 338 px, 5 px
+         further than without it. -->
+    <item name="hud_time_letter_spacing" format="float" type="dimen">0.0333</item>
+    <!-- the reference layout: the bar takes the focus over this height. -->
+    <dimen name="hud_bar_height">27dp</dimen>
+    <!-- the reference layout: the line inside it, so far from its ends. -->
+    <dimen name="hud_track_inset">3dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_track_height">3dp</dimen>
+    <dimen name="hud_track_corner">4dp</dimen>
+    <!-- Minimum HUD travel before measurement; resting captions use the play row plus 14 dp. -->
+    <dimen name="hud_captions_bottom">135dp</dimen>
+    <dimen name="hud_captions_above_play">14dp</dimen>
+
+    <!-- The choices of quality, sound and captions. -->
+    <!-- the reference layout. -->
+    <dimen name="hud_quick_row_spacing">16dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_quick_height">29dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_quick_corner">6dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_quick_padding_horizontal">13dp</dimen>
+    <dimen name="hud_quick_padding_vertical">6dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_quick_spacing">8dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_quick_glyph">17dp</dimen>
+    <!-- the reference layout. -->
+    <dimen name="hud_quick_text_size">12sp</dimen>
+    <!-- the reference layout writes them in the text style of the theme, as the
+         times (hud_time_letter_spacing): 0.5 sp between letters, 0.5 / 12 of the size. -->
+    <item name="hud_quick_letter_spacing" format="float" type="dimen">0.0417</item>
+
+    <!-- The minimal HUD. -->
+    <!-- the reference layout. -->
+    <dimen name="hud_minimal_padding_horizontal">39dp</dimen>
+    <dimen name="hud_minimal_padding_vertical">50dp</dimen>
+    <!-- Its button, the line after it and captions over it take the sizes of the full HUD
+         (media_hud.xml), which leaves the reference layout on that point: the button jumped as the full
+         HUD came over the minimal one (20 November 2026). -->
+
+    <!-- The focus. -->
+    <!-- the reference layout: the corners a tile is cut to. -->
+    <dimen name="hud_tile_corner">5dp</dimen>
+    <!-- the reference layout: the corners the halo follows. -->
+    <dimen name="focus_halo_corner">6dp</dimen>
+    <!-- the reference layout: the round play button with the focus grows so much, on a
+         spring; the arrow, the bar and the buttons under it
+         do not (the reference layout, the reference layout). -->
+    <item name="hud_focus_scale" format="float" type="dimen">1.025</item>
+    <!-- the reference layout: the stroke of the halo. -->
+    <dimen name="focus_halo_width">6dp</dimen>
+    <!-- the reference layout: its blur, twice its stroke. -->
+    <dimen name="focus_halo_blur">12dp</dimen>
+    <!-- the reference layout: the rim. -->
+    <dimen name="focus_halo_rim_width">1.5dp</dimen>
+    <!-- Times. -->
+    <!-- the reference layout: the title moves above captions in so long. -->
+    <integer name="hud_title_rise_millis">180</integer>
+    <!-- A complete measured band travels beyond the screen, plus caption clearance. -->
+    <dimen name="hud_motion_caption_gap">12dp</dimen>
+    <integer name="hud_enter_millis">300</integer>
+    <integer name="hud_leave_millis">250</integer>
+</resources>

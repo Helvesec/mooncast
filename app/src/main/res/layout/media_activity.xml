@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing here keeps the screen on: the activity does, and stops when a video is left
+     paused for long. A view that asked for it would keep the device awake all the same. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/media_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Gone until a video is shown: a surface that exists is black above the photo's window. -->
+    <SurfaceView
+        android:id="@+id/media_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <!-- Sized to the frame of the photo; the photo fills it whole. -->
+    <ImageView
+        android:id="@+id/media_photo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:visibility="gone" />
+
+    <!-- Black over the last picture a video left on the surface, while its screen is kept
+         for what its sender hands over next, until the next draws its own first picture: a
+         picture left in sight would be stretched to the shape of the next as it comes. -->
+    <View
+        android:id="@+id/media_curtain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <!-- For a sound handed over without pictures, when its card cannot be laid over the
+         other apps, or would lie over the home screen of the app: the scene of MoonCast,
+         and in its middle the card of the sound, as the screen of the music has it. It
+         covers the whole surface under it: the
+         surface keeps the last picture of a video that the sound replaced. -->
+    <FrameLayout
+        android:id="@+id/media_sound"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <tv.mooncast.receiver.card.CardScene
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <include
+            android:id="@+id/media_sound_card"
+            layout="@layout/music_card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+    <!-- The HUD of a video: veil, arrow, title, button, times and line. Under the
+         captions, as in the reference layout, which draws its captions over its veil. -->
+    <include layout="@layout/media_hud" />
+
+    <!-- The captions of the video, drawn over its picture and its HUD; clear of the band of
+         the HUD when it is up, and of the message of a lost network. -->
+    <tv.mooncast.receiver.CaptionView
+        android:id="@+id/media_captions"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <!-- Over a video that loads or waits for data before it ever played, and over nothing
+         else: the thin ring in a pill of glass, in the middle (state 21 of the design,
+         .loader-wrap, the design). The screen lays the glass and the ring; the
+         padding is that of the ring in the glass. -->
+    <tv.mooncast.receiver.card.GlassPill
+        android:id="@+id/media_waiting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:paddingStart="@dimen/card_wait_padding_horizontal"
+        android:paddingTop="@dimen/card_wait_padding_vertical"
+        android:paddingEnd="@dimen/card_wait_padding_horizontal"
+        android:paddingBottom="@dimen/card_wait_padding_vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/media_waiting_ring"
+            android:layout_width="@dimen/card_ring_small_size"
+            android:layout_height="@dimen/card_ring_small_size"
+            android:importantForAccessibility="no" />
+    </tv.mooncast.receiver.card.GlassPill>
+
+    <!-- Over a video that played and waits for data: the small thin ring in a dark disc,
+         5 % of the width from the left and 9 % of the height above the bottom, where the
+         screen moves it (state 26 of the design, .quiet-loader, the design).
+         The picture is not covered in its middle. At the left in both directions of writing,
+         as the screen moves it to the right: set at the start, it would leave the screen
+         written from right to left. -->
+    <FrameLayout
+        android:id="@+id/media_wait_disc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|left"
+        android:background="@drawable/media_wait_disc"
+        android:padding="@dimen/card_wait_disc_padding"
+        tools:ignore="RtlHardcoded"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/media_wait_disc_ring"
+            android:layout_width="@dimen/card_ring_small_size"
+            android:layout_height="@dimen/card_ring_small_size"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <!-- While the network of the video is lost and waited for: the picture is still, and
+         this says why, in place of the ring (state 27, .network-message,
+         the design). In glass at the bottom, its glass 9 % of the height above
+         the bottom of the screen, where the screen moves it. -->
+    <tv.mooncast.receiver.card.GlassPill
+        android:id="@+id/media_network"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/card_network_padding_horizontal"
+        android:paddingTop="@dimen/card_network_padding_vertical"
+        android:paddingEnd="@dimen/card_network_padding_horizontal"
+        android:paddingBottom="@dimen/card_network_padding_vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="@dimen/card_network_icon_size"
+            android:layout_height="@dimen/card_network_icon_size"
+            android:importantForAccessibility="no"
+            android:src="@drawable/card_wifi"
+            android:tint="@color/card_network_icon" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/card_network_gap"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/media_network_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/media_network_title"
+                android:textColor="@color/card_text"
+                android:textSize="@dimen/card_network_size" />
+
+            <TextView
+                android:id="@+id/media_network_sentence"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_network_sentence_above"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/media_network_sentence"
+                android:textColor="@color/card_network_sentence"
+                android:textSize="@dimen/card_network_sentence_size" />
+        </LinearLayout>
+    </tv.mooncast.receiver.card.GlassPill>
+
+    <!-- The volume its sender sets, for a moment after each change: last, over all the
+         rest, the HUD included, of which it is no part. -->
+    <include layout="@layout/volume_view" />
+</FrameLayout>

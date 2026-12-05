@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A bell: a dome of 6 at 12,8 flaring to 3,17 and 21,17, and its clapper from 9,21 to
+     15,21. Retraced from the design,
+     on its grid of 24, with its stroke of 1.5 and its round ends. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M18,8 A6,6 0 0,0 6,8 C6,15 3,15 3,17 L21,17 C21,15 18,15 18,8 M9,21 L15,21"
+        android:strokeColor="@color/card_icon"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

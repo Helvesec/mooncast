@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The line of progress of the HUD, ProgressTrack of the reference layout: white at
+     30 % with rounded ends, and over it, from its start, the red of what is played, cut by
+     the same rounded ends. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="@dimen/hud_track_corner" />
+            <solid android:color="@color/hud_track" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape>
+                <corners android:radius="@dimen/hud_track_corner" />
+                <solid android:color="@color/hud_red" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card of a sound (.audio-card, the design): the cover or a note on
+     the left, what the sender says of the track in the middle, the round sign on the right.
+     Its glass, the room of its shadow and its fonts are set by MusicCard, which also tells
+     the width of its view; in a window of its own (the middle of the screen of the music,
+     the card laid over the other apps) the window is its glass (MusicCard.dressForWindow).
+     Nothing in it takes the focus. What it draws may reach into its padding, as the line of
+     the volume does. -->
+<tv.mooncast.receiver.card.MusicCard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/music_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:clipToPadding="false"
+    android:focusable="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/music_cover"
+        android:layout_width="@dimen/card_artwork_size"
+        android:layout_height="@dimen/card_artwork_size">
+
+        <!-- A note for a track without a cover, or a question for unidentified audio. -->
+        <ImageView
+            android:id="@+id/music_note"
+            android:layout_width="@dimen/card_artwork_note_size"
+            android:layout_height="@dimen/card_artwork_note_size"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/card_music"
+            android:tint="@color/card_artwork_note" />
+
+        <ImageView
+            android:id="@+id/music_artwork"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/card_audio_gap"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/music_origin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/card_origin"
+            android:textSize="@dimen/card_origin_size" />
+
+        <TextView
+            android:id="@+id/music_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_origin_below"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/card_text"
+            android:textSize="@dimen/card_track_size" />
+
+        <TextView
+            android:id="@+id/music_artist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_artist_above"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/card_artist"
+            android:textSize="@dimen/card_artist_size" />
+
+        <!-- On the screen of the music only. -->
+        <TextView
+            android:id="@+id/music_album"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_artist_above"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/card_state"
+            android:textSize="@dimen/card_artist_size"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/music_progress_block"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_artist_below"
+            android:orientation="vertical">
+
+            <tv.mooncast.receiver.card.CardProgress
+                android:id="@+id/music_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_times_above"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/music_position"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="@color/card_times"
+                    android:textSize="@dimen/card_times_size" />
+
+                <TextView
+                    android:id="@+id/music_duration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="@color/card_times"
+                    android:textSize="@dimen/card_times_size" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/music_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_state_above"
+            android:includeFontPadding="false"
+            android:textColor="@color/card_state"
+            android:textSize="@dimen/card_state_size" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/music_round"
+        android:layout_width="@dimen/card_round_size"
+        android:layout_height="@dimen/card_round_size"
+        android:layout_marginStart="@dimen/card_audio_gap">
+
+        <ImageView
+            android:id="@+id/music_sign"
+            android:layout_width="@dimen/card_round_sign_size"
+            android:layout_height="@dimen/card_round_sign_size"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:tint="@color/card_round_sign" />
+
+        <!-- The small thin ring of a sound that waits, in place of the sign. -->
+        <ImageView
+            android:id="@+id/music_wait"
+            android:layout_width="@dimen/card_ring_small_size"
+            android:layout_height="@dimen/card_ring_small_size"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- The line of the volume its sender sets, beside the round that then shows the
+         loudspeaker (CardVolume): in the card laid over the other apps only, for a moment
+         after each change. Gone otherwise. It stands in the room the card keeps after its
+         round, card_audio_padding, and takes none in the row: MusicCard gives it an end
+         margin as long as the rest of it, so that neither the words nor the round move when
+         it comes or goes. -->
+    <View
+        android:id="@+id/music_volume"
+        android:layout_width="@dimen/volume_card_track_width"
+        android:layout_height="@dimen/volume_card_track_height"
+        android:layout_marginStart="@dimen/volume_card_spacing"
+        android:background="@drawable/volume_card_track"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+</tv.mooncast.receiver.card.MusicCard>

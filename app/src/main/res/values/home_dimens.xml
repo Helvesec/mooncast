@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card of the home screen on a screen that is not tall: a telephone held on its side,
+     360 dp high, where the card with the note of the lifetime must be seen whole. The card
+     keeps the sizes of its texts (card.xml) and gives up room around them: its margins and
+     its pictogram are smaller. A taller screen, a television or a telephone held upright,
+     has the sizes of the design (values-h480dp). -->
+<resources>
+    <!-- Kept free on each side of the card on a screen narrower than the card. -->
+    <dimen name="home_gutter">16dp</dimen>
+    <dimen name="home_card_padding">16dp</dimen>
+    <dimen name="home_card_padding_bottom">14dp</dimen>
+    <dimen name="home_icon_size">24dp</dimen>
+    <dimen name="home_icon_below">8dp</dimen>
+    <!-- Between the line that names the permission command and the command itself. -->
+    <dimen name="home_command_above">4dp</dimen>
+    <!-- The numbered steps of the card that offers the remote of the card (RemoteWords): larger
+         than the sentence, to be read from a sofa; the block as wide as the wide card holds
+         between its margins (451.2 dp less twice 28.8 dp, card_padding): at 380 dp the step
+         of 57 letters "4. Choisissez « Activer », puis répondez OK à la question" left its
+         last word alone on a second line (bench, 20 November 2026). -->
+    <dimen name="home_steps_size">15sp</dimen>
+    <item name="home_steps_line" format="float" type="dimen">1.45</item>
+    <dimen name="home_steps_width">393dp</dimen>
+    <dimen name="home_steps_above">12dp</dimen>
+    <!-- Above the small line under the steps (HomeCard.warning): closer to them than the steps
+         are to the sentence, the line being theirs, and short, so that the card of four steps
+         of a Philips keeps its buttons on a screen of 1080 px. -->
+    <dimen name="home_warning_above">8dp</dimen>
+    <!-- The row of the name and the clock of the scene, as high as its taller line, the clock
+         (card_clock_size): the card on the scene stays under it, a gutter below. -->
+    <dimen name="home_scene_row">32dp</dimen>
+</resources>

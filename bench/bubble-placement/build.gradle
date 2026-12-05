@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'tv.mooncast.bench.bubble'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'tv.mooncast.bench.bubble'
+        minSdk 30
+        targetSdk 35
+        versionCode 1
+        versionName '1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// This launcher is an emulator fixture, not a publishable receiver variant.
+androidComponents {
+    beforeVariants(selector().withBuildType('release')) { variant ->
+        variant.enable = false
+    }
+}

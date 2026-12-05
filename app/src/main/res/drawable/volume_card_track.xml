@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The line of the volume in the card of the music: hud_volume_track at the size of the
+     card, white at 30 % with round ends and, from its bottom, the red of the steps the
+     sender set. The level of the drawable says how much is red. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="@dimen/volume_card_track_corner" />
+            <solid android:color="@color/hud_track" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip
+            android:clipOrientation="vertical"
+            android:gravity="bottom">
+            <shape>
+                <corners android:radius="@dimen/volume_card_track_corner" />
+                <solid android:color="@color/hud_red" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

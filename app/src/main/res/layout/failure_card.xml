@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card that says why a video failed: the sign of
+     the cause, a title, one sentence, a second line for a refusal by the server, and its
+     buttons. Its glass, its width and its padding are given by the screen, which knows
+     whether the card is a window of its own or lies on the scene of MoonCast. The halo of
+     a focused button is drawn outside it: nothing here clips it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/failure_card"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/failure_icon"
+        android:layout_width="@dimen/card_icon_size"
+        android:layout_height="@dimen/card_icon_size"
+        android:layout_marginBottom="@dimen/card_icon_below"
+        android:importantForAccessibility="no"
+        android:tint="@color/card_icon" />
+
+    <TextView
+        android:id="@+id/failure_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="@color/card_text"
+        android:textSize="@dimen/card_title_size" />
+
+    <TextView
+        android:id="@+id/failure_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/card_sentence_above"
+        android:gravity="center"
+        android:maxWidth="@dimen/card_sentence_width"
+        android:textColor="@color/card_sentence"
+        android:textSize="@dimen/card_sentence_size" />
+
+    <!-- What most often causes a refusal by the server (the failure-card wording). -->
+    <TextView
+        android:id="@+id/failure_more"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/card_status_gap"
+        android:gravity="center"
+        android:maxWidth="@dimen/card_sentence_width"
+        android:textColor="@color/card_helper"
+        android:textSize="@dimen/card_helper_size"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/failure_buttons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/card_buttons_above"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="horizontal">
+
+        <tv.mooncast.receiver.card.CardButton
+            android:id="@+id/failure_close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/card_close" />
+
+        <tv.mooncast.receiver.card.CardButton
+            android:id="@+id/failure_remedy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/card_buttons_gap"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

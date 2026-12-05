@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card of a code takes every size of the design from card.xml, on a telephone as on
+     a television (the minimum text-size rule). What changes with the screen is the room it leaves
+     on each side: on a telephone held upright, 360 dp wide, the card of 384 dp would not
+     hold, and it narrows to leave this much free on each side. -->
+<resources>
+    <dimen name="pairing_code_side_room">16dp</dimen>
+</resources>

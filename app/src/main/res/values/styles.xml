@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="home_note">#8496A8</color>
+    <!-- A screen of a card: the card over whatever is on screen, which stays visible around
+         it, undimmed; the card comes and goes by itself. Each theme of a card takes this,
+         and says only what it adds. The screen of a code adds nothing. -->
+    <style name="CardTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <!-- The home screen, a card as the others. Where the card cannot lie over the other apps,
+         the screen draws the scene of MoonCast under it (CardGround). The bars of a telephone
+         take the ground of that scene. -->
+    <style name="ReceiverTheme" parent="CardTheme">
+        <item name="android:statusBarColor">@color/card_scene</item>
+        <item name="android:navigationBarColor">@color/card_scene</item>
+    </style>
+    <!-- The mirror screen: black around the picture, nothing drawn before the first frame. -->
+    <style name="MirrorTheme" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#000000</item>
+    </style>
+    <!-- The card of a failure: a touch beside it does not close it. -->
+    <style name="FailureCardTheme" parent="CardTheme">
+        <item name="android:windowCloseOnTouchOutside">false</item>
+    </style>
+    <!-- The window of a card (card/CardWindow): just as large as the card, its glass its
+         background, nothing around it. Translucent, as Android blurs only behind a
+         translucent window; without an elevation, as the card has the shadow of the
+         design, drawn under it, and none of Android's. From Android 12 its theme also
+         gives the radius of the blur behind it (res/values-v31). -->
+    <style name="CardWindowBase" parent="CardTheme">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+    </style>
+    <style name="CardWindowTheme" parent="CardWindowBase" />
+</resources>

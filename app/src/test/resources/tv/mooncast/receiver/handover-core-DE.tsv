@@ -1,0 +1,29 @@
+0	0	STEP	34	SETUP of the session, RECORD
+0	0	media	onSessionOpened	Phone
+0	1	STEP	757	reverse session-6
+0	2	STEP	769	play item-9 from 102.856624188
+0	2	sink	play	k=0	uuid=item-9	start=102.856624188	frac=0.36414834856987	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-1	selection=nothing
+0	3	STEP	786	selectedMediaArray
+0	3	sink	selection	soun: "Default" (no language said), option 0, by the sender itself
+0	4	STEP	803	end times and rate 1
+0	4	sink	rate	1.0
+0	5	STEP	4084	the player plays (HOME follows in the app at 12175)
+0	6	STEP	6000	playlistRemove item-9 (next; 24499 in the log)
+0	6	sink	takenBack
+0	7	STEP	6016	stop
+0	8	STEP	6027	event channel closed
+0	9	STEP	6588	reverse session-7
+0	10	STEP	6602	play item-10 from share 0
+0	10	sink	play	k=1	uuid=item-10	start=NaN	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-2	selection=nothing
+0	11	STEP	6619	mediaCharacteristics []
+0	12	STEP	6650	selectedMediaArray soun p0 + sbtl
+0	12	sink	selection	soun: "Default" (no language said), option 0, by the sender itself; sbtl: none, by the sender itself
+0	13	STEP	6658	end times and rate 1
+0	13	sink	rate	1.0
+0	14	STEP	7821	the player plays
+0	15	STEP	10000	E: the clip reached its end
+0	16	STEP	10081	E: playlistRemove item-10
+0	17	STEP	10090	E: stop
+0	18	STEP	10103	E: event channel closed
+0	19	STEP	10431	E: SETUP audio stream (the song)
+0	19	media	onAudioFormat	PCM

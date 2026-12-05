@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The line of the volume: that of the HUD (hud_track) stood upright, white at 30 % with
+     round ends, and over it, from its bottom, the red of the steps the sender set, cut by
+     the same round ends. The level of the drawable says how much is red. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="@dimen/hud_volume_track_corner" />
+            <solid android:color="@color/hud_track" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip
+            android:clipOrientation="vertical"
+            android:gravity="bottom">
+            <shape>
+                <corners android:radius="@dimen/hud_volume_track_corner" />
+                <solid android:color="@color/hud_red" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

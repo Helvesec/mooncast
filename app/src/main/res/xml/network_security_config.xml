@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain HTTP is allowed, which Android refuses by default, for one reason: a sender that
+     asks the receiver to play a video hands over the address it plays itself, and that
+     address is very often http:// on the local network. A Mac or a phone serves its own
+     file from its own address, without a certificate; Safari handed over
+     http://<address of the Mac>/… in the trials. The player fetches that address inside
+     this app, under this policy, and would refuse it otherwise.
+
+     The policy cannot be narrowed to the local network: it names domains, not address
+     ranges, and a sender's address is not known in advance. The player and the relay of
+     the app are the only things in it that make HTTP requests; the receiver itself only
+     listens. The addresses they are given are checked before they reach them
+     (MediaAddress in the receiver core): http or https to another machine. Each connection
+     of media3, the player of the app, and of the relay is checked again as it is made
+     (PlayerWeb): never a service that listens on the loopback address of this device, save
+     the relay of the app, and never a link-local address. The player of the platform, which
+     a bench may choose instead, fetches without that second check. -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>

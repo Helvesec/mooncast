@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screen of the card of a code, as the design draws it: a veil of night blue on the whole screen, and the shadow of
+     the card, whose glass is a window of its own over this one (pairing_code_card.xml).
+     Allowed to display over other apps, MoonCast draws nothing else: what was on screen
+     stays visible under the veil. Not allowed, it draws its own scene under the veil. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- What lies under the card: the scene, when MoonCast draws it, and the veil. They
+         come and go with the card, frame by frame. -->
+    <FrameLayout
+        android:id="@+id/pairing_code_ground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:importantForAccessibility="noHideDescendants">
+
+        <tv.mooncast.receiver.card.CardScene
+            android:id="@+id/pairing_code_scene"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- the design: over the scene, its corner and its clock too. -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/card_code_veil" />
+    </FrameLayout>
+
+    <!-- The shadow of the card, under its window; it comes and goes with the card, and
+         never with the veil, which would fade it twice. -->
+    <tv.mooncast.receiver.card.CardShade
+        android:id="@+id/pairing_code_shade"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

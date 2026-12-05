@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wi-Fi: three arcs of 17, 11 and 5 over a dot of 0.7 at 12,20. Retraced from the
+     design, on its grid of 24, with
+     its stroke of 1.5 and its round ends. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M2,8 A17,17 0 0,1 22,8 M5.5,12 A11,11 0 0,1 18.5,12 M9,16 A5,5 0 0,1 15,16"
+        android:strokeColor="@color/card_icon"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M11.3,20 A0.7,0.7 0 1,0 12.7,20 A0.7,0.7 0 1,0 11.3,20 Z"
+        android:fillColor="@color/card_icon" />
+</vector>

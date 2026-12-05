@@ -1,0 +1,87 @@
+0	-1	media	onSessionOpened	Phone
+0	-1	sink	play	k=0	uuid=item-1	start=15.600002	frac=0.049279920756816864	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-1	selection=nothing
+0	-1	sink	selection	soun: "Default" (no language said), option 0, by the sender itself
+0	-1	sink	rate	1.0
+0	0	STEP	60	playlistRemove item-1 (the video that plays)
+0	0	sink	takenBack
+0	1	STEP	69	rate 1
+0	2	STEP	80	playlistInsert item-2
+0	2	sink	queued
+0	3	STEP	91	scrub 41.285149
+0	4	STEP	112	mediaCharacteristics []
+0	5	STEP	122	selectedMediaArray soun p1 + sbtl
+0	6	STEP	132	playlistRemove item-2 (the inserted one)
+0	7	STEP	141	stop
+0	8	STEP	151	event channel closed
+0	9	STEP	245	SETUP audio stream (the song)
+0	9	media	onAudioFormat	PCM
+0	10	STEP	801	reverse session-3
+0	11	STEP	814	play item-3 from share 0
+0	11	media	onSessionCovered	Phone	true	1
+0	11	sink	play	k=1	uuid=item-3	start=NaN	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-2	selection=nothing
+0	12	STEP	849	selectedMediaArray
+0	12	sink	selection	soun: "Default" (no language said), option 0, by the sender itself
+0	13	STEP	893	end times and rate 1
+0	13	sink	rate	1.0
+0	14	STEP	1296	artwork
+0	14	media	onTrackArtwork	4 bytes
+0	15	STEP	1351	playlistRemove item-3 (still loading)
+0	15	sink	takenBack
+0	15	media	onSessionUncovered	Phone	1
+0	16	STEP	1362	track information
+0	16	media	onTrackInfo	track Song
+0	17	STEP	1366	rate 1
+0	18	STEP	1378	playlistInsert item-4
+0	18	sink	queued
+0	19	STEP	1390	scrub 0
+0	20	STEP	1402	mediaCharacteristics []
+0	21	STEP	1411	selectedMediaArray soun p1 + sbtl
+0	22	STEP	1426	playlistRemove item-4 (the inserted one)
+0	23	STEP	1437	stop
+0	24	STEP	1451	event channel closed
+0	25	STEP	3994	reverse session-4 (song to video)
+0	26	STEP	4007	play item-5 from 0.135928
+0	26	media	onSessionCovered	Phone	true	2
+0	26	sink	play	k=2	uuid=item-5	start=0.135928	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-3	selection=nothing
+0	27	STEP	4031	end times and rate 1
+0	27	sink	rate	1.0
+0	28	STEP	5048	the player plays
+0	29	STEP	5882	TEARDOWN of the audio stream
+0	29	media	onAudioClosed
+0	30	STEP	6992	playlistRemove item-5 (video to song)
+0	30	sink	takenBack
+0	30	media	onSessionUncovered	Phone	2
+0	31	STEP	7012	rate 1
+0	32	STEP	7020	playlistInsert item-6
+0	32	sink	queued
+0	33	STEP	7032	scrub 1.713095
+0	34	STEP	7049	mediaCharacteristics []
+0	35	STEP	7063	selectedMediaArray soun p1 + sbtl
+0	36	STEP	7074	playlistRemove item-6 (the inserted one)
+0	37	STEP	7083	stop
+0	38	STEP	7094	event channel closed
+0	39	STEP	7192	SETUP audio stream (the song)
+0	39	media	onAudioFormat	PCM
+0	40	STEP	11164	reverse session-5 (song to video)
+0	41	STEP	11174	play item-7 from 3.064665
+0	41	media	onSessionCovered	Phone	true	3
+0	41	sink	play	k=3	uuid=item-7	start=3.064665	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-4	selection=nothing
+0	42	STEP	11197	end times and rate 1
+0	42	sink	rate	1.0
+0	43	STEP	12115	the player plays
+0	44	STEP	12997	TEARDOWN of the audio stream
+0	44	media	onAudioClosed
+0	45	STEP	14876	playlistRemove item-7 (video to song)
+0	45	sink	takenBack
+0	45	media	onSessionUncovered	Phone	3
+0	46	STEP	14891	rate 1
+0	47	STEP	14902	playlistInsert item-8
+0	47	sink	queued
+0	48	STEP	14910	scrub 5.342477
+0	49	STEP	14923	mediaCharacteristics []
+0	50	STEP	14932	selectedMediaArray soun p1 + sbtl
+0	51	STEP	14942	playlistRemove item-8 (the inserted one)
+0	52	STEP	14952	stop
+0	53	STEP	14964	event channel closed
+0	54	STEP	15042	SETUP audio stream (the song)
+0	54	media	onAudioFormat	PCM

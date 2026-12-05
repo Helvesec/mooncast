@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Play: a full triangle from 9,5 and 9,19 to 20,12. Retraced from the design of 17
+     November, on its grid of 24, with its stroke of 1.5
+     and its round ends. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M9,5 L20,12 L9,19 Z"
+        android:fillColor="@color/card_icon" />
+</vector>

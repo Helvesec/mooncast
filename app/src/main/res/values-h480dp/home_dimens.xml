@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card of the home screen on a television and on a telephone held upright: the sizes
+     of the design (card.xml). -->
+<resources>
+    <dimen name="home_gutter">16dp</dimen>
+    <dimen name="home_card_padding">@dimen/card_padding</dimen>
+    <dimen name="home_card_padding_bottom">@dimen/card_padding_bottom</dimen>
+    <dimen name="home_icon_size">@dimen/card_icon_size</dimen>
+    <dimen name="home_icon_below">@dimen/card_icon_below</dimen>
+</resources>

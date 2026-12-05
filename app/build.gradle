@@ -1,0 +1,254 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The upload key the release build is sent to Google Play with. Its keystore, its alias and
+// their passwords are read from local.properties, which Git does not follow, and from
+// nowhere else: playStoreFile, playStorePassword, playKeyAlias and playKeyPassword. Where
+// one of them is missing, the release build is built unsigned.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.isFile()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def uploadKey = ['playStoreFile', 'playStorePassword', 'playKeyAlias', 'playKeyPassword']
+        .collectEntries { [(it): localProperties.getProperty(it)?.trim()] }
+def uploadKeyGiven = uploadKey.values().every { it }
+
+android {
+    namespace 'tv.mooncast.receiver'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'tv.mooncast.receiver'
+        minSdk 30
+        targetSdk 35
+        versionCode 3
+        versionName '0.3.0'
+    }
+
+    buildFeatures {
+        // BuildConfig.BUILD_TYPE says which build honours the options of a bench (BenchBuilds).
+        buildConfig true
+    }
+
+    // The service creates localized contexts at runtime. Keep every packaged language in the
+    // base install so a language selected in Android is available before any Play download.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
+    signingConfigs {
+        if (uploadKeyGiven) {
+            upload {
+                storeFile file(uploadKey.playStoreFile)
+                storePassword uploadKey.playStorePassword
+                keyAlias uploadKey.playKeyAlias
+                keyPassword uploadKey.playKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (uploadKeyGiven) {
+                signingConfig signingConfigs.upload
+            }
+        }
+        // The debug build, not debuggable: the runtime then runs the code it compiled ahead
+        // of time, as in the app a television runs. Durations and smoothness are judged on
+        // this build. Signed with the debug key, it installs over the debug build and keeps
+        // its files; it honours the bench as that build does, and refuses run-as and a
+        // debugger. It honours the bench on every device it is installed on, a television
+        // too: any app there, or whoever has adb, can lift the code through MainActivity.
+        // The release build honours no option of a bench, and is signed only with the upload
+        // key that local.properties names.
+        trial {
+            initWith debug
+            debuggable false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = false
+    }
+
+    packaging {
+        resources.excludes += 'META-INF/versions/9/OSGI-INF/MANIFEST.MF'
+    }
+}
+
+// Many unit tests read the sources of the app from the disk as they are written: the texts,
+// the layouts, the drawings, the manifest, the licences of the assets, the Java code, and the
+// tests themselves for FilesReadByTestsTest. What is compiled from them does not change with
+// each of them (a text, a drawing, a comment), and a test task stayed up to date when one of
+// them changed alone, without running the test that reads it. They are inputs of every test
+// task of the app, debug, trial and release, named by their place in the module so that the
+// cache holds from one tree to another. FilesReadByTestsTest holds that every path a test
+// writes as a literal to new File, Paths.get or Path.of is under one of them; a file a test
+// reads another way is to be added here by hand. Nothing built is one: the task would never
+// be up to date again.
+// PublicationLicensesTest lists the root of the project for any licence file beside LICENSE:
+// such a file in its usual spellings is an input too, so that adding one runs the test again.
+// The patterns of Gradle heed case; a spelling of mixed case is caught when the test runs.
+def readByTests = ['src/main', 'src/test/java', 'build.gradle', '../LICENSE',
+        '../THIRD_PARTY_NOTICES', '../bench/ActivityCreationOrder.java',
+        '../bench/emulator/track-choices-ladder.m3u8',
+        fileTree('..') { include 'LICEN*', 'Licen*', 'licen*', 'COPYING*', 'Copying*',
+                'copying*', 'UNLICEN*', 'Unlicen*', 'unlicen*' }]
+tasks.withType(Test).configureEach {
+    inputs.files(readByTests).withPathSensitivity(PathSensitivity.RELATIVE)
+            .withPropertyName('readByTests')
+    doFirst { tellTestsTheirInputs(it) }
+}
+
+// Tells the tests the files the task really has as inputs, beside the classes it runs: what
+// Gradle declares, not the list above, so that FilesReadByTestsTest fails when the
+// declaration goes. Told as the task starts, once Gradle has judged it out of date, the
+// property is not part of what Gradle compares from one run to the next. A file of the project
+// is named from the module, any other by its absolute path; a declared place that does not
+// exist (the Android plugin declares folders of native libraries the app does not have) is
+// left out.
+def tellTestsTheirInputs(Test test) {
+    def run = test.classpath.files + test.testClassesDirs.asFileTree.files
+    def inputs = (test.inputs.files.files - run).findAll { it.exists() }.collect { File file ->
+        def path = file.toPath()
+        path.startsWith(rootDir.toPath()) ? projectDir.toPath().relativize(path).toString()
+                : file.absolutePath
+    }
+    test.systemProperty 'mooncast.readByTests', inputs.sort().join(',')
+}
+
+// The player of the videos and sounds handed over by their address: media3 (ExoPlayer),
+// Apache License 2.0. The player, its HLS module and its OkHttp data source, and no
+// interface module or module that manages rights. One exact version for all three.
+def media3Version = '1.9.4'
+
+dependencies {
+    implementation project(':core')
+    constraints {
+        // Media3's older transitive version is affected by CVE-2026-102554.
+        implementation 'com.google.guava:guava:33.8.0-android'
+    }
+    implementation "androidx.media3:media3-exoplayer:$media3Version"
+    implementation "androidx.media3:media3-exoplayer-hls:$media3Version"
+    implementation "androidx.media3:media3-datasource-okhttp:$media3Version"
+    implementation 'androidx.exifinterface:exifinterface:1.4.2'
+    implementation 'com.squareup.okhttp3:okhttp-urlconnection:4.12.0'
+    // media3 names these annotations in its classes and brings them for the running app
+    // only; the compiler warns of each one it cannot find. Same version as media3 asks for.
+    compileOnly 'androidx.annotation:annotation:1.6.0'
+    testImplementation 'junit:junit:4.13.2'
+    // The test sender of the harness, which tests from one end to the other play through.
+    testImplementation project(':harness')
+}
+
+// Nothing the app calls may be missing from the Android of its minSdk. The core is compiled
+// against the JDK and the compiler does not say when a method came to Android later: the
+// app then dies the first time the call is reached. bench/api-level.py reads the APK just
+// built; the app's unit tests do not run before it has passed. It needs python3 and the
+// SDK the app is built with, nothing else.
+def checkDebugApiLevel = tasks.register('checkDebugApiLevel', Exec) {
+    dependsOn 'assembleDebug'
+    def script = rootProject.file('bench/api-level.py')
+    def apk = layout.buildDirectory.file('outputs/apk/debug/app-debug.apk').get().asFile
+    def report = layout.buildDirectory.file('reports/api-level/debug.txt').get().asFile
+    def lowest = android.defaultConfig.minSdk
+    inputs.files(script, rootProject.file('bench/api_guards.py'), apk)
+    inputs.property('lowest', lowest)
+    outputs.file(report)
+    // The platform the app is compiled against and the build tools it uses, not the newest
+    // the SDK holds: a newer table may say what the script cannot read.
+    def sdk = android.sdkDirectory
+    def table = new File(sdk, "platforms/android-${android.compileSdk}/data/api-versions.xml")
+    def windows = System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')
+    def dexdump = new File(sdk, "build-tools/${android.buildToolsVersion}/"
+            + (windows ? 'dexdump.exe' : 'dexdump'))
+    inputs.property('table', table.absolutePath)
+    inputs.property('dexdump', dexdump.absolutePath)
+    // By content too: a package of the SDK may be updated where it is.
+    inputs.files(table, dexdump)
+    environment 'ANDROID_SDK_ROOT', sdk.absolutePath
+    environment 'API_LEVEL_TABLE', table.absolutePath
+    environment 'API_LEVEL_DEXDUMP', dexdump.absolutePath
+    commandLine 'python3', script.absolutePath, apk.absolutePath, lowest
+    ignoreExitValue = true
+    def said = new ByteArrayOutputStream()
+    standardOutput = said
+    errorOutput = said
+    doLast {
+        report.parentFile.mkdirs()
+        report.text = said.toString()
+        if (executionResult.get().exitValue != 0) {
+            throw new GradleException("The app refers to what Android (API ${lowest}) does"
+                    + " not have, or the check could not be made:\n${said}")
+        }
+    }
+}
+tasks.matching { it.name == 'testDebugUnitTest' }.configureEach {
+    dependsOn checkDebugApiLevel
+}
+
+// aapt2 can replace an oversized string without failing the build. Check the compiled
+// resource pools too: a vector whose path became that replacement crashes when inflated.
+def checkDebugCompiledResources = tasks.register('checkDebugCompiledResources', Exec) {
+    dependsOn 'assembleDebug'
+    def script = rootProject.file('bench/compiled-resources.py')
+    def apk = layout.buildDirectory.file('outputs/apk/debug/app-debug.apk').get().asFile
+    def report = layout.buildDirectory.file('reports/compiled-resources/debug.txt').get().asFile
+    inputs.files(script, apk)
+    outputs.file(report)
+    commandLine 'python3', script.absolutePath, apk.absolutePath
+    ignoreExitValue = true
+    def said = new ByteArrayOutputStream()
+    standardOutput = said
+    errorOutput = said
+    doLast {
+        report.parentFile.mkdirs()
+        report.text = said.toString()
+        if (executionResult.get().exitValue != 0) {
+            throw new GradleException("The compiled resources contain a string replacement,"
+                    + " or the check could not be made:\n${said}")
+        }
+    }
+}
+tasks.matching { it.name == 'testDebugUnitTest' }.configureEach {
+    dependsOn checkDebugCompiledResources
+}
+
+// The APK checks are part of the unit-test gate, so their own regressions must pass there
+// too. These tests use instruction and ZIP fixtures, without an SDK, device or Git index.
+def testApkChecks = tasks.register('testApkChecks', Exec) {
+    def report = layout.buildDirectory.file('reports/apk-check-tests/results.txt').get().asFile
+    inputs.files(rootProject.fileTree('bench') {
+        include 'api-level.py', 'api_guards.py', 'compiled-resources.py',
+                'test_api_level.py', 'test_api_guards.py', 'test_compiled_resources.py'
+    }, file('build.gradle'))
+    outputs.file(report)
+    workingDir rootProject.file('bench')
+    commandLine 'python3', '-m', 'unittest', '-v', 'test_api_level', 'test_api_guards',
+            'test_compiled_resources'
+    ignoreExitValue = true
+    def said = new ByteArrayOutputStream()
+    standardOutput = said
+    errorOutput = said
+    doLast {
+        report.parentFile.mkdirs()
+        report.text = said.toString()
+        if (executionResult.get().exitValue != 0) {
+            throw new GradleException("The regression tests of the APK checks failed:\n${said}")
+        }
+    }
+}
+tasks.matching { it.name == 'testDebugUnitTest' }.configureEach {
+    dependsOn testApkChecks
+}

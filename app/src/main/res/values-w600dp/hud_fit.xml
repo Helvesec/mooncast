@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The HUD of a video on a screen 600 dp wide or more, a television or a telephone on its
+     side: the values of the reference layout, those of hud.xml (values/hud_fit.xml says why they
+     differ on a narrow screen). -->
+<resources>
+    <dimen name="hud_fit_band_padding_horizontal">@dimen/hud_band_padding_horizontal</dimen>
+    <dimen name="hud_fit_minimal_padding_horizontal">@dimen/hud_minimal_padding_horizontal</dimen>
+    <dimen name="hud_fit_top_padding_horizontal">@dimen/hud_top_padding_horizontal</dimen>
+    <dimen name="hud_fit_title_start">@dimen/hud_title_start</dimen>
+    <!-- Side by side, hud_quick_row_spacing apart; 6 dp if larger words need a stack. -->
+    <integer name="hud_fit_quick_orientation">0</integer>
+    <dimen name="hud_fit_quick_gap_height">6dp</dimen>
+    <dimen name="hud_fit_quick_row_height">@dimen/hud_quick_height</dimen>
+    <dimen name="hud_fit_title_bottom">@dimen/hud_title_bottom</dimen>
+    <dimen name="hud_fit_captions_bottom">@dimen/hud_captions_bottom</dimen>
+    <!-- Initial minimal-HUD padding: band (30 dp), choices (29 dp), gap (11 dp).
+         MediaHud aligns it again from the measured choices, including a stack. -->
+    <dimen name="hud_fit_minimal_padding_bottom">70dp</dimen>
+</resources>

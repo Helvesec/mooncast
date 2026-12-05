@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Music owns its presentation, while CardScene keeps the existing header and fallback
+     landscapes. Neither view owns playback or changes its focus or pause rules. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/music_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <tv.mooncast.receiver.card.CardScene
+        android:id="@+id/music_scene"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <tv.mooncast.receiver.card.MusicScreenView
+        android:id="@+id/music_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <include layout="@layout/volume_view" />
+</FrameLayout>

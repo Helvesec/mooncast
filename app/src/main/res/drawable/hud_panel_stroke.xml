@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The red stroke at the start of a row of the side panel with the focus. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/hud_panel_stroke_corner" />
+    <solid android:color="@color/hud_red" />
+</shape>

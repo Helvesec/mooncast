@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- A page of the bench with one video, for a trial with Safari: the video plays without
+     sound on the Mac (muted, so that it may start by itself and nothing is heard), and its
+     AirPlay control hands it over to the receiver.
+
+     The big button calls the same picker as the control drawn in the video: it is there to
+     be pressed through accessibility, by its name, where the control in the video is hard
+     to reach. The page reports what the video does to the server that gave it
+     (GET /report?...), which prints it: the log of the server then shows both sides.
+
+     Once the video plays on the receiver, the page plays a short scenario by itself, which
+     Safari turns into requests to the receiver: a pause after 8 s, play again 4 s later,
+     then a move to second 5, and the end is left to come. "?still" in the address leaves
+     the scenario out. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>@TITLE@</title>
+<style>
+  body { background: #111; color: #ddd; font: 16px system-ui; margin: 24px; }
+  video { width: 640px; height: 360px; background: #000; display: block; }
+  button { font-size: 20px; margin: 16px 0; padding: 12px 24px; }
+</style>
+</head>
+<body>
+<h1>@TITLE@</h1>
+<video id="video" src="@SOURCE@" muted autoplay playsinline controls x-webkit-airplay="allow"></video>
+<button id="airplay">AirPlay bench video</button>
+<pre id="state"></pre>
+<script>
+const video = document.getElementById('video');
+const state = document.getElementById('state');
+function report(what) {
+  const line = what + ' t=' + video.currentTime.toFixed(2) + ' paused=' + video.paused
+      + ' wireless=' + !!video.webkitCurrentPlaybackTargetIsWireless;
+  state.textContent = line + '\n' + state.textContent.slice(0, 2000);
+  fetch('/report?' + encodeURIComponent(line)).catch(() => {});
+}
+document.getElementById('airplay').addEventListener('click', () => {
+  report('picker');
+  video.webkitShowPlaybackTargetPicker();
+});
+for (const name of ['playing', 'pause', 'seeked', 'ended', 'error', 'waiting']) {
+  video.addEventListener(name, () => report(name));
+}
+video.addEventListener('webkitplaybacktargetavailabilitychanged',
+    event => report('availability=' + event.availability));
+let scenario = false;
+video.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => {
+  report('wirelesschanged');
+  if (!video.webkitCurrentPlaybackTargetIsWireless || scenario
+      || location.search.includes('still')) return;
+  scenario = true;
+  setTimeout(() => { report('scenario-pause'); video.pause(); }, 8000);
+  setTimeout(() => { report('scenario-play'); video.play(); }, 12000);
+  setTimeout(() => { report('scenario-seek'); video.currentTime = 5; }, 16000);
+});
+setInterval(() => report('tick'), 2000);
+</script>
+</body>
+</html>

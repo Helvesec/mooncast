@@ -1,0 +1,47 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    api 'org.bouncycastle:bcprov-jdk18on:1.86'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// No test of the core reads a file of the project from the disk: what they read is on the
+// classpath, already an input of the test task. One that comes to do so declares the file
+// and has it guarded as the app and the harness do (FilesReadByTestsTest).
+test {
+    // The trials with random inputs run their short set with the suite; the long one is
+    // asked for: ./gradlew :core:test --tests '*RandomInputsTest' -PrandomInputs=long
+    systemProperty 'mooncast.randomInputs', findProperty('randomInputs') ?: 'short'
+
+    // AlacCorpusTest reads the folder ALAC_CORPUS names, outside the project, and
+    // AlacCraftedPacketTest writes its cases into the one ALAC_CRAFTED names. Gradle does not
+    // look at the environment: asking for the corpus after a run without it left the task up
+    // to date and the corpus unread, and a file of the corpus changed ran nothing. Both values
+    // are inputs, and the files of the corpus too; the folder ALAC_CRAFTED names is written,
+    // not read. The tests are told, as the task starts, the files it has as inputs beside the
+    // classes it runs, and AlacCorpusTest holds that its corpus is among them.
+    def corpus = System.getenv('ALAC_CORPUS') ?: ''
+    inputs.property('alacCorpus', corpus)
+    inputs.property('alacCrafted', System.getenv('ALAC_CRAFTED') ?: '')
+    if (!corpus.isEmpty()) {
+        inputs.files(corpus).withPathSensitivity(PathSensitivity.RELATIVE)
+                .withPropertyName('alacCorpusFiles')
+    }
+    doFirst {
+        def run = classpath.files + testClassesDirs.asFileTree.files
+        systemProperty 'mooncast.inputs',
+                (inputs.files.files - run)*.absolutePath.sort().join(File.pathSeparator)
+    }
+}

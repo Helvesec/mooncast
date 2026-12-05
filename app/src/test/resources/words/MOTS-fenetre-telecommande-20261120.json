@@ -1,0 +1,177 @@
+[
+ {
+  "cle": "home_remote_title",
+  "fr": "Contrôler la musique depuis l'accueil",
+  "en": "Control the music from the home screen"
+ },
+ {
+  "cle": "home_remote_gain",
+  "fr": "Un encadré affiche la musique en bas de l'écran d'accueil du téléviseur. Un réglage permet d'y aller avec la télécommande.",
+  "en": "A box shows the current song at the bottom of the TV's home screen. A setting lets you go to it with the remote."
+ },
+ {
+  "cle": "home_remote_lead_accessibility",
+  "fr": "Sur l'écran de réglages « Accessibilité » qui va s'ouvrir :",
+  "en": "On the “Accessibility” settings screen that will open:"
+ },
+ {
+  "cle": "home_remote_lead_android_philips",
+  "fr": "Sur l'écran de réglages « Paramètres » qui va s'ouvrir :",
+  "en": "On the settings screen that will open:"
+ },
+ {
+  "cle": "home_remote_lead_android",
+  "fr": "Sur l'écran de réglages qui va s'ouvrir :",
+  "en": "On the settings screen that will open:"
+ },
+ {
+  "cle": "home_remote_lead_page",
+  "fr": "Sur l'écran de réglages « MoonCast : contrôler la musique » qui va s'ouvrir :",
+  "en": "On the “MoonCast: control the music” settings screen that will open:"
+ },
+ {
+  "cle": "home_remote_lead_settings_philips",
+  "fr": "Dans le menu « Réglages » du téléviseur qui va s'ouvrir :",
+  "en": "In the TV's settings menu that will open:"
+ },
+ {
+  "cle": "home_remote_lead_settings",
+  "fr": "Dans le menu de réglages du téléviseur qui va s'ouvrir :",
+  "en": "In the TV's settings menu that will open:"
+ },
+ {
+  "cle": "home_remote_lead_none_philips",
+  "fr": "Ouvrez le menu « Réglages » de votre téléviseur, puis :",
+  "en": "Open your TV's settings menu, then:"
+ },
+ {
+  "cle": "home_remote_lead_none",
+  "fr": "Ouvrez les réglages de votre téléviseur, puis :",
+  "en": "Open your TV's settings, then:"
+ },
+ {
+  "cle": "home_remote_step_down_to",
+  "fr": "Ouvrez « %1$s »",
+  "en": "Open “%1$s”"
+ },
+ {
+  "cle": "home_remote_step_enable",
+  "fr": "Choisissez « Activer », puis « OK »",
+  "en": "Choose “Enable”, then “OK”"
+ },
+ {
+  "cle": "home_remote_step_philips_android",
+  "fr": "Ouvrez « Paramètres Android »",
+  "en": "Open the Android settings"
+ },
+ {
+  "cle": "home_remote_step_philips_device",
+  "fr": "Ouvrez « Préférences relatives à l'appareil »",
+  "en": "Open the device preferences"
+ },
+ {
+  "cle": "home_remote_step_android_device",
+  "fr": "Ouvrez « Préférences relatives à l'appareil »",
+  "en": "Open the device preferences"
+ },
+ {
+  "cle": "home_remote_step_philips_accessibility",
+  "fr": "Ouvrez « Accessibilité », presque en bas (c'est bien là)",
+  "en": "Open “Accessibility”, near the bottom (that's the right place)"
+ },
+ {
+  "cle": "home_remote_step_philips_service",
+  "fr": "Ouvrez « %1$s »",
+  "en": "Open “%1$s”"
+ },
+ {
+  "cle": "home_remote_step_philips_on",
+  "fr": "Choisissez « Activer », puis « OK »",
+  "en": "Choose “Enable”, then “OK”"
+ },
+ {
+  "cle": "home_remote_step_look_for",
+  "fr": "Ouvrez « Accessibilité » (c'est bien là)",
+  "en": "Open “Accessibility” (that's the right place)"
+ },
+ {
+  "cle": "home_remote_step_choose",
+  "fr": "Ouvrez « %1$s »",
+  "en": "Open “%1$s”"
+ },
+ {
+  "cle": "home_remote_step_turn_on",
+  "fr": "Activez le réglage, puis choisissez « OK »",
+  "en": "Turn on the setting, then choose “OK”"
+ },
+ {
+  "cle": "home_remote_warning",
+  "fr": "Le téléviseur affichera un avertissement. MoonCast ne lit pas l'écran, vous pouvez choisir « OK ».",
+  "en": "The TV will show a warning. MoonCast doesn't read the screen, so you can choose “OK”."
+ },
+ {
+  "cle": "home_remote_disclosure_title",
+  "fr": "Utilisation du service d'accessibilité Android",
+  "en": "Use of the Android accessibility service"
+ },
+ {
+  "cle": "home_remote_disclosure_body",
+  "fr": "Cette fonction utilise le service d'accessibilité Android. Pendant que l'encadré de musique est affiché, MoonCast connaît les touches de la télécommande sur lesquelles vous appuyez pour le piloter. Le reste du temps, MoonCast connaît seulement quelle application vient de s'ouvrir, pour reconnaître l'écran d'accueil. MoonCast ne lit ni le contenu de l'écran ni le texte saisi. Ces informations restent sur votre téléviseur. Elles ne sont ni conservées ni envoyées. Cette fonction est facultative et la musique fonctionne sans elle.",
+  "en": "This feature uses the Android accessibility service. While the music box is displayed, MoonCast knows which remote control buttons you press to control it. The rest of the time, MoonCast only knows which app has just opened, in order to recognize the home screen. MoonCast does not read screen content or typed text. This information stays on your TV. It is neither stored nor sent. This feature is optional, and the music works without it."
+ },
+ {
+  "cle": "home_remote_detour",
+  "fr": "Votre téléviseur n'ouvre pas cet écran directement : voici les étapes pour y aller.",
+  "en": "Your TV does not open this screen directly. Here are the steps to get there."
+ },
+ {
+  "cle": "home_remote_not_yet_title",
+  "fr": "Le réglage n'est pas encore activé",
+  "en": "The setting is not turned on yet"
+ },
+ {
+  "cle": "home_remote_again",
+  "fr": "Vous pouvez vous en passer : la musique marche quand même. Si vous voulez aller sur l'encadré, suivez les étapes ci-dessous.",
+  "en": "You can do without the setting: the music still works. If you want to go to the box, follow the steps below."
+ },
+ {
+  "cle": "home_remote_on_title",
+  "fr": "Le réglage est activé",
+  "en": "The setting is turned on"
+ },
+ {
+  "cle": "home_remote_on_say",
+  "fr": "Quand une musique joue, descendez tout en bas de l'écran d'accueil pour aller sur l'encadré. OK l'agrandit, Retour le cache.",
+  "en": "When music plays, go all the way to the bottom of the home screen to go to the box. OK enlarges it, Back hides it."
+ },
+ {
+  "cle": "home_open_settings",
+  "fr": "Ouvrir les réglages",
+  "en": "Open the settings"
+ },
+ {
+  "cle": "card_remote_name",
+  "fr": "MoonCast : contrôler la musique",
+  "en": "MoonCast: control the music"
+ },
+ {
+  "cle": "card_remote_description",
+  "fr": "Ce réglage vous permet d'aller avec la télécommande sur l'encadré de la musique en bas de l'écran d'accueil, pour l'agrandir ou le cacher. Quand vous choisissez « Activer », le téléviseur affiche un avertissement qui parle d'observer ce que vous faites et de recueillir le texte que vous tapez ; c'est le même pour toutes les applis de ce menu. MoonCast sait sur quelle touche de la télécommande vous appuyez, mais seulement pendant que l'encadré est affiché. Le reste du temps, il sait quelle appli vient de s'ouvrir, uniquement pour savoir quand l'écran d'accueil est affiché. Il ne peut pas lire ce qui est écrit à l'écran, et il ne retient rien.",
+  "en": "This setting lets you go to the box that shows the music at the bottom of the home screen with the remote, to make it bigger or hide it. When you choose “Enable”, your device shows a warning that talks about observing what you do and collecting the text you type. It is the same for all apps in this menu. MoonCast knows which button on the remote you press, but only while the box is shown. The rest of the time, it knows which app has just opened, only to know when the home screen is shown. It cannot read what is written on the screen, and it does not keep anything."
+ },
+ {
+  "cle": "music_card_held_frame",
+  "fr": "OK : agrandir · Retour : cacher",
+  "en": "OK: enlarge · Back: hide"
+ },
+ {
+  "cle": "music_card_held",
+  "fr": "Retour : cacher",
+  "en": "Back: hide"
+ },
+ {
+  "cle": "music_card_held_silenced",
+  "fr": "Son coupé · Retour : cacher, son rétabli",
+  "en": "Sound off · Back: hide, sound on"
+ }
+]

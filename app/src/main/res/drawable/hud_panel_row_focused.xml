@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A row of the side panel with the focus, inside the halo of FocusFrame. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/hud_panel_row_corner" />
+    <solid android:color="@color/hud_panel_row_focused" />
+    <stroke
+        android:width="@dimen/hud_panel_row_rim"
+        android:color="@color/hud_text" />
+</shape>

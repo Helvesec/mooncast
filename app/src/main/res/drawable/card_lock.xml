@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A lock: a body 14 by 11 at 5,10 with corners of 2, a shackle of 4 from 8,10 to 16,10,
+     and a keyhole from 12,14 to 12,17. Retraced from the design, on its grid of 24, with its stroke of 1.5 and its
+     round ends. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M7,10 L17,10 A2,2 0 0,1 19,12 L19,19 A2,2 0 0,1 17,21 L7,21 A2,2 0 0,1 5,19 L5,12 A2,2 0 0,1 7,10 Z"
+        android:strokeColor="@color/card_icon"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M8,10 L8,7 A4,4 0 0,1 16,7 L16,10 M12,14 L12,17"
+        android:strokeColor="@color/card_icon"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

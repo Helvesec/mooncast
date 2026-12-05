@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Behind the band of the top: black at 65 % down to nothing, the reference layout. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/hud_top_band"
+        android:endColor="#00000000" />
+</shape>

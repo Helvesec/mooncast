@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sizes of the volume a sender sets, as the screens of the app and the music card draw
+     it. The line of the HUD stands upright over the round
+     button of the HUD, a loudspeaker in it, against the right edge in the middle of the
+     height. Each size is a value of hud.xml, or made of such values as its comment says;
+     VolumeValuesTest holds both. No colour is new: the drawings take those of the HUD. -->
+<resources>
+    <!-- The round button of the full HUD, hud_play_size: no larger than it. -->
+    <dimen name="hud_volume_button_size">@dimen/hud_play_size</dimen>
+    <!-- The box of the signs of play and pause, hud_play_sign_size. -->
+    <dimen name="hud_volume_sign_size">@dimen/hud_play_sign_size</dimen>
+    <!-- The line of the HUD, four times hud_track_height: 4 × 3 dp. -->
+    <dimen name="hud_volume_track_width">12dp</dimen>
+    <!-- Sixteen steps of 9 dp, VolumeShown.STEPS: the most a column centred on a screen
+         540 dp high may take and stay hud_band_spacing above the band of the full HUD. -->
+    <dimen name="hud_volume_track_height">144dp</dimen>
+    <!-- Sixteen steps of hud_track_height, 3 dp, no step thinner than the line of the HUD:
+         the shortest line a screen too low for the whole column is given (VolumeRoom).
+         With no room for it the button stands alone. -->
+    <dimen name="hud_volume_track_least_height">48dp</dimen>
+    <!-- Half hud_volume_track_width: round ends, as the line of the HUD has. -->
+    <dimen name="hud_volume_track_corner">6dp</dimen>
+    <!-- Between the line and the button: hud_band_row_spacing. -->
+    <dimen name="hud_volume_spacing">@dimen/hud_band_row_spacing</dimen>
+    <!-- From the right edge: hud_band_padding_horizontal, where the bar and the times of the
+         HUD end. -->
+    <dimen name="hud_volume_margin_end">@dimen/hud_band_padding_horizontal</dimen>
+
+    <!-- In the card of the music laid over the other apps, the line beside the round of the
+         card, which shows the loudspeaker: hud_volume_track_width as much smaller as the
+         round of the card (card_round_size, 30.7 dp) is than the button of the HUD
+         (hud_play_size, 51 dp): 12 × 30.7 / 51 = 7.2 dp. -->
+    <dimen name="volume_card_track_width">7.2dp</dimen>
+    <!-- As high as the cover of the card, card_artwork_size: the card grows no higher. -->
+    <dimen name="volume_card_track_height">@dimen/card_artwork_size</dimen>
+    <!-- Half volume_card_track_width: round ends, as hud_track_corner gives the line of
+         the HUD. -->
+    <dimen name="volume_card_track_corner">3.6dp</dimen>
+    <!-- From the round of the card: in the middle of the room the card keeps after its round,
+         card_audio_padding, (16.3 - 7.2) / 2 = 4.55 dp, as far from the round as from the
+         edge of the glass. -->
+    <dimen name="volume_card_spacing">4.55dp</dimen>
+</resources>

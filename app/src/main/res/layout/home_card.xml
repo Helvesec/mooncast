@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The card of the home screen (HomeCard), the window of the glass of the cards over the home
+  screen (main_activity.xml, card/CardWindow): the size the design gives it
+  (card.xml), less a gutter on a narrow screen. What does not fit on a low screen scrolls in
+  the glass, with a bar that stays: nothing the card says is ever cut off. The card says the
+  receiver, or before it what is missing (HomeMessages), the steps of the remote of the card
+  under the sentence and a small line under them, the command of the permission in a small line over the buttons, the buttons of every card, which come last and show the focus
+  by the halo of the HUD (card/CardButton).
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/home_texts"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:defaultFocusHighlightEnabled="false"
+    android:fadeScrollbars="false"
+    android:scrollbarStyle="outsideOverlay"
+    android:scrollbars="vertical">
+
+    <FrameLayout
+        android:id="@+id/home_place"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false">
+
+        <LinearLayout
+            android:id="@+id/home_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/home_icon"
+                android:layout_width="@dimen/home_icon_size"
+                android:layout_height="@dimen/home_icon_size"
+                android:layout_marginBottom="@dimen/home_icon_below"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/card_airplay" />
+
+            <TextView
+                android:id="@+id/receiver_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:textColor="@color/card_text"
+                android:textSize="@dimen/card_name_size" />
+
+            <LinearLayout
+                android:id="@+id/home_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_status_above"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/home_dot"
+                    android:layout_width="@dimen/card_ready_size"
+                    android:layout_height="@dimen/card_ready_size"
+                    android:layout_marginEnd="@dimen/card_status_gap"
+                    android:background="@drawable/home_dot" />
+
+                <TextView
+                    android:id="@+id/receiver_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/card_status"
+                    android:textSize="@dimen/card_status_size" />
+            </LinearLayout>
+
+            <tv.mooncast.receiver.HomeSentenceView
+                android:id="@+id/home_sentence"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_sentence_above"
+                android:gravity="center"
+                android:maxWidth="@dimen/card_sentence_width"
+                android:textColor="@color/card_sentence"
+                android:textSize="@dimen/card_sentence_size" />
+
+            <!-- The steps the card that offers the remote of the card tells, numbered: a block
+                 in the middle of the card whose lines start at its left, each line that goes
+                 on under its text and not under its number (HomeCardViews). -->
+            <TextView
+                android:id="@+id/home_steps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/home_steps_above"
+                android:gravity="start"
+                android:maxWidth="@dimen/home_steps_width"
+                android:textAlignment="viewStart"
+                android:textColor="@color/card_text"
+                android:textSize="@dimen/home_steps_size"
+                android:visibility="gone" />
+
+            <!-- Under the steps, however many, a small line as the note of the lifetime is: the
+                 television will show a warning of its own as the setting is turned on
+                 (HomeCard.warning). -->
+            <TextView
+                android:id="@+id/home_warning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/home_warning_above"
+                android:gravity="center"
+                android:maxWidth="@dimen/card_sentence_width"
+                android:textColor="@color/home_note"
+                android:textSize="@dimen/card_helper_size"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/home_ring"
+                android:layout_width="@dimen/card_ring_size"
+                android:layout_height="@dimen/card_ring_size"
+                android:layout_marginTop="@dimen/card_ring_above"
+                android:layout_marginBottom="@dimen/card_ring_below"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/overlay_command_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_sentence_above"
+                android:gravity="center"
+                android:maxWidth="@dimen/card_sentence_width"
+                android:visibility="gone"
+                android:textColor="@color/card_status"
+                android:textSize="@dimen/card_helper_size" />
+
+            <TextView
+                android:id="@+id/overlay_command"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/home_command_above"
+                android:gravity="center"
+                android:maxWidth="@dimen/card_sentence_width"
+                android:visibility="gone"
+                android:textColor="@color/card_text"
+                android:textSize="@dimen/card_helper_size"
+                android:typeface="monospace" />
+
+            <TextView
+                android:id="@+id/lifetime_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_sentence_above"
+                android:gravity="center"
+                android:maxWidth="@dimen/card_sentence_width"
+                android:visibility="gone"
+                android:textColor="@color/home_note"
+                android:textSize="@dimen/card_helper_size" />
+
+            <LinearLayout
+                android:id="@+id/home_actions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:layout_marginTop="@dimen/card_buttons_above"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <tv.mooncast.receiver.card.CardButton
+                    android:id="@+id/home_close"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/card_close" />
+
+                <tv.mooncast.receiver.card.CardButton
+                    android:id="@+id/home_later"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_later" />
+
+                <tv.mooncast.receiver.card.CardButton
+                    android:id="@+id/home_connection"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/card_buttons_gap"
+                    android:text="@string/card_connection" />
+
+                <tv.mooncast.receiver.card.CardButton
+                    android:id="@+id/home_retry"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/card_buttons_gap"
+                    android:text="@string/home_retry" />
+
+                <tv.mooncast.receiver.card.CardButton
+                    android:id="@+id/home_allow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/card_buttons_gap"
+                    android:text="@string/home_allow" />
+
+                <tv.mooncast.receiver.card.CardButton
+                    android:id="@+id/home_open_settings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/card_buttons_gap"
+                    android:text="@string/home_open_settings" />
+
+                <tv.mooncast.receiver.card.CardButton
+                    android:id="@+id/home_continue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/card_buttons_gap"
+                    android:text="@string/home_continue" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </FrameLayout>
+</ScrollView>

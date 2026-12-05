@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The HUD of a video on a narrow screen, a telephone held upright, 360 dp wide: the same
+     HUD as on a television (hud.xml), its sides closer to the edges and its three choices
+     one above the other, so that all of it holds in 360 dp. the reference layout, made for a
+     television, has no such HUD. A screen 600 dp wide or more, a television or a telephone
+     on its side, has the values of hud.xml (values-w600dp/hud_fit.xml). The screen of a
+     video is not made anew when the telephone turns: MediaHud gives these again then. -->
+<resources>
+    <!-- The bands come 16 dp from the edges instead of 39, the arrow and the title keep
+         their place against them (33 − 39 and 40 − 39 dp on a television). -->
+    <dimen name="hud_fit_band_padding_horizontal">16dp</dimen>
+    <dimen name="hud_fit_minimal_padding_horizontal">16dp</dimen>
+    <dimen name="hud_fit_top_padding_horizontal">10dp</dimen>
+    <dimen name="hud_fit_title_start">17dp</dimen>
+    <!-- The three choices one above the other, 6 dp apart when their words do not fit
+         in one row. The initial estimate is three 29 dp choices and two gaps; the
+         actual measured height also grows with the system font. -->
+    <integer name="hud_fit_quick_orientation">1</integer>
+    <dimen name="hud_fit_quick_gap_height">6dp</dimen>
+    <dimen name="hud_fit_quick_row_height">99dp</dimen>
+    <!-- Initial title and travel estimates for the 70 dp taller stack (99 − 29).
+         The measured band sets the motion and caption clearance after layout. -->
+    <dimen name="hud_fit_title_bottom">235dp</dimen>
+    <dimen name="hud_fit_captions_bottom">205dp</dimen>
+    <!-- The button of the minimal HUD where that of the full HUD stands: 30 + 99 + 11 dp. -->
+    <dimen name="hud_fit_minimal_padding_bottom">140dp</dimen>
+</resources>

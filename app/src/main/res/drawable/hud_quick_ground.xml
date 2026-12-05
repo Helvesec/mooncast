@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The track choices use the HUD's translucent white glass at rest.
+     FocusFrame adds the focus ground, halo and rim. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/hud_quick_corner" />
+    <solid android:color="@color/hud_quick" />
+</shape>

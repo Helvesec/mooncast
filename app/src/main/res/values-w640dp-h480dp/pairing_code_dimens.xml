@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A television, or a tablet: the room the design keeps around a card in the middle,
+     the design [8cqw]. The card of 40 cqw is never narrowed by it. -->
+<resources>
+    <dimen name="pairing_code_side_room">76.8dp</dimen>
+</resources>

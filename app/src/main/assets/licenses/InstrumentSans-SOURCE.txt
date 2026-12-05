@@ -1,0 +1,11 @@
+The font used for MoonCast cards
+res/font/instrument_sans.ttf
+
+Font: Instrument Sans Regular, version 1.000, by Rodrigo Fuenzalida and the
+Instrument Sans Project Authors.
+Source: https://github.com/Instrument/instrument-sans
+License: SIL Open Font License, Version 1.1. The complete text is in
+InstrumentSans-OFL.txt beside this file.
+
+The file is unchanged: TrueType variable font, 194,336 bytes.
+SHA-256 b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1.

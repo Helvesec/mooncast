@@ -1,0 +1,18 @@
+play	k=0	uuid=item-1	start=15.600002	frac=0.049279920756816864	rate=1.0	client=com.google.ios.youtubemusic	selection=nothing
+selection	soun: "Default" (no language said), option 0, by the sender itself
+rate	1.0
+takenBack
+queued
+play	k=1	uuid=item-3	start=NaN	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	selection=nothing
+selection	soun: "Default" (no language said), option 0, by the sender itself
+rate	1.0
+takenBack
+queued
+play	k=2	uuid=item-5	start=0.135928	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	selection=nothing
+rate	1.0
+takenBack
+queued
+play	k=3	uuid=item-7	start=3.064665	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	selection=nothing
+rate	1.0
+takenBack
+queued

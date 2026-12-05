@@ -1,0 +1,22 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'MoonCastOriginal'
+include ':core'
+include ':harness'
+include ':app'
+
+// Standalone emulator fixture; never a dependency of the receiver APK.
+include ':bubble-placement-bench'
+project(':bubble-placement-bench').projectDir = file('bench/bubble-placement')

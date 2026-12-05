@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The volume a sender sets (VolumeView), included last in the root of each screen that
+     shows it, over everything else there: the line of the HUD stood upright and, under it,
+     the round button of the HUD with a loudspeaker. Against the right edge, where the bar of
+     the HUD ends, in the middle of the height, in every state of the HUD. It comes and goes
+     at once, as the controls of the HUD do; nothing in it takes the focus or is read out.
+     Its sizes are those of res/values/volume.xml, its colours those of the HUD. -->
+<tv.mooncast.receiver.volume.VolumeView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/volume"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="end|center_vertical"
+    android:layout_marginEnd="@dimen/hud_volume_margin_end"
+    android:focusable="false"
+    android:gravity="center_horizontal"
+    android:importantForAccessibility="noHideDescendants"
+    android:orientation="vertical"
+    android:visibility="invisible">
+
+    <!-- Hidden, not gone, with no step: the button stays where it was. -->
+    <View
+        android:id="@+id/volume_track"
+        android:layout_width="@dimen/hud_volume_track_width"
+        android:layout_height="@dimen/hud_volume_track_height"
+        android:background="@drawable/hud_volume_track" />
+
+    <FrameLayout
+        android:id="@+id/volume_button"
+        android:layout_width="@dimen/hud_volume_button_size"
+        android:layout_height="@dimen/hud_volume_button_size"
+        android:layout_marginTop="@dimen/hud_volume_spacing"
+        android:background="@drawable/hud_play_ground">
+
+        <ImageView
+            android:id="@+id/volume_sign"
+            android:layout_width="@dimen/hud_volume_sign_size"
+            android:layout_height="@dimen/hud_volume_sign_size"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/hud_volume" />
+    </FrameLayout>
+</tv.mooncast.receiver.volume.VolumeView>

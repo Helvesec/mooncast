@@ -1,0 +1,16 @@
+0	-1	media	onSessionOpened	Phone
+0	-1	sink	play	k=0	uuid=item-1	start=12.70609	frac=0.0	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-1	selection=nothing
+0	-1	sink	selection	soun: "Default" (no language said), option 0, by the sender itself
+0	-1	sink	rate	1.0
+0	-1	sink	rate	0.0
+0	0	STEP	10	playlistRemove item-1 (the paused video)
+0	0	sink	takenBack
+0	1	STEP	90	event channel closed
+0	2	STEP	3000	reverse session-2 (87255 ms in the log)
+0	3	STEP	3010	play item-1 again from 15.600002
+0	3	sink	play	k=1	uuid=item-1	start=15.600002	frac=0.049279920756816864	rate=1.0	client=com.google.ios.youtubemusic	device=020000000001	session=session-2	selection=nothing
+0	4	STEP	3029	selectedMediaArray
+0	4	sink	selection	soun: "Default" (no language said), option 0, by the sender itself
+0	5	STEP	3043	end times and rate 1
+0	5	sink	rate	1.0
+0	6	STEP	4082	the player plays

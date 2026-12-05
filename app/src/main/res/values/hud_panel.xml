@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The side panel of the subtitles, opened from their choice under the bar of the HUD:
+     the panel of the settings of the reference player (hudPanel and its header, rows and
+     dividers), on the same television surface of 960 by 540 dp as hud.xml. An alpha is
+     written as a byte: round(alpha × 255). -->
+<resources>
+    <!-- The glass: a gradient from #2C2C2C at 84 % to #181818 at 88 %, a rim of white at
+         34 %, corners of 20 dp, a shadow of 14 dp. -->
+    <color name="hud_panel_top">#D52C2C2C</color>
+    <color name="hud_panel_bottom">#E0181818</color>
+    <color name="hud_panel_rim">#57FFFFFF</color>
+    <dimen name="hud_panel_rim_width">0.7dp</dimen>
+    <dimen name="hud_panel_corner">20dp</dimen>
+    <dimen name="hud_panel_elevation">14dp</dimen>
+    <!-- The thin line between the header and the rows, and between two rows: white at 14 %. -->
+    <color name="hud_panel_divider">#24FFFFFF</color>
+    <dimen name="hud_panel_divider_height">0.6dp</dimen>
+    <!-- A row with the focus: white at 5 % in a white frame of 1 dp, a red stroke at its
+         start; a row that cannot be chosen; the value of a row and its chevron. -->
+    <color name="hud_panel_row_focused">#0DFFFFFF</color>
+    <color name="hud_panel_muted">#AAAAAA</color>
+    <color name="hud_panel_value">#CCCCCC</color>
+
+    <!-- Where it stands: at the right, 112 dp from the top and 36 dp from the right edge,
+         280 dp wide and at most 300 dp high; never lower than hud_band_spacing above the
+         bar of the HUD. -->
+    <dimen name="hud_panel_top_margin">112dp</dimen>
+    <dimen name="hud_panel_end_margin">36dp</dimen>
+    <dimen name="hud_panel_width">280dp</dimen>
+    <dimen name="hud_panel_height_max">300dp</dimen>
+    <dimen name="hud_panel_padding">10dp</dimen>
+    <!-- Between the header, its divider and the rows. -->
+    <dimen name="hud_panel_spacing">7dp</dimen>
+    <!-- The rows of a page scroll within so much, the preview under them. -->
+    <dimen name="hud_panel_list_max">134dp</dimen>
+    <!-- Captions stand so far left of the panel. -->
+    <dimen name="hud_panel_captions_gap">24dp</dimen>
+    <!-- It comes in fading over 180 ms as it slides over 220 ms from a tenth of its width to
+         the right, and goes fading over 140 ms as it slides over 180 ms a tenth of its width
+         to the left (HudPanelMotion). -->
+    <integer name="hud_panel_in_fade_millis">180</integer>
+    <integer name="hud_panel_in_slide_millis">220</integer>
+    <integer name="hud_panel_out_fade_millis">140</integer>
+    <integer name="hud_panel_out_slide_millis">180</integer>
+
+    <!-- The header: an arrow and a cross on discs of hud_icon_box, the title between them,
+         5 dp from each, semi-bold, 14 sp when longer than 21 characters. -->
+    <dimen name="hud_panel_glyph">23dp</dimen>
+    <dimen name="hud_panel_title_padding">5dp</dimen>
+    <dimen name="hud_panel_title_size">16sp</dimen>
+    <dimen name="hud_panel_title_size_long">14sp</dimen>
+    <integer name="hud_panel_title_long">21</integer>
+
+    <!-- A row: 32 dp high, its words from 13 dp after its start to 8 dp before its end,
+         8 dp apart. -->
+    <dimen name="hud_panel_row_height">32dp</dimen>
+    <dimen name="hud_panel_row_corner">8dp</dimen>
+    <dimen name="hud_panel_row_rim">1dp</dimen>
+    <dimen name="hud_panel_row_padding_start">13dp</dimen>
+    <dimen name="hud_panel_row_padding_end">8dp</dimen>
+    <dimen name="hud_panel_row_spacing">8dp</dimen>
+    <dimen name="hud_panel_label_size">13sp</dimen>
+    <dimen name="hud_panel_value_size">12sp</dimen>
+    <dimen name="hud_panel_value_width_max">112dp</dimen>
+    <dimen name="hud_panel_check">15dp</dimen>
+    <dimen name="hud_panel_chevron">13dp</dimen>
+    <dimen name="hud_panel_stroke_width">2.5dp</dimen>
+    <dimen name="hud_panel_stroke_height">22dp</dimen>
+    <dimen name="hud_panel_stroke_start">4dp</dimen>
+    <dimen name="hud_panel_stroke_corner">2dp</dimen>
+    <!-- Under rows that go on below what is seen: an arrow down. -->
+    <dimen name="hud_panel_more">12dp</dimen>
+
+    <!-- The samples before the label of a row of the look of subtitles: "Aa" in a column of
+         27 dp, at 0.65 of the points of a size, or in each look at 13 sp on its plate,
+         rounded by 4 dp around 2 dp, its shadow blurred over 2.5 dp; the filter glyph of the
+         custom look, 23 dp; a colour, a square of 16 dp rounded by 3 dp in a rim of white at
+         30 %, 0.5 dp wide. -->
+    <string name="hud_style_sample" translatable="false">Aa</string>
+    <dimen name="hud_style_sample_width">27dp</dimen>
+    <dimen name="hud_style_swatch_text">13sp</dimen>
+    <dimen name="hud_style_swatch_corner">4dp</dimen>
+    <dimen name="hud_style_swatch_padding">2dp</dimen>
+    <dimen name="hud_style_swatch_blur">2.5dp</dimen>
+    <dimen name="hud_style_glyph">23dp</dimen>
+    <dimen name="hud_style_colour">16dp</dimen>
+    <dimen name="hud_style_colour_corner">3dp</dimen>
+    <dimen name="hud_style_colour_rim">0.5dp</dimen>
+    <color name="hud_style_colour_rim">#4DFFFFFF</color>
+    <!-- The preview under the rows: a thin line, "Preview" at 11 sp in the colour of a
+         value, then 5 dp lower the sample caption, centred, at 0.75 of the points of the size
+         on two lines at most, its plate rounded by 4 dp around 8 dp across and 4 dp down,
+         its shadow 1 dp below it and blurred over 3 dp. -->
+    <dimen name="hud_style_preview_label">11sp</dimen>
+    <dimen name="hud_style_preview_spacing">5dp</dimen>
+    <dimen name="hud_style_preview_across">8dp</dimen>
+    <dimen name="hud_style_preview_down">4dp</dimen>
+    <dimen name="hud_style_preview_corner">4dp</dimen>
+    <dimen name="hud_style_preview_drop">1dp</dimen>
+    <dimen name="hud_style_preview_blur">3dp</dimen>
+</resources>

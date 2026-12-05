@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">MoonCast</string>
+    <string name="default_receiver_name" translatable="false">MoonCast</string>
+    <!-- This device, where the design says "la TV" (DeviceWord): a
+         telephone or a tablet is not one. Each with its article. -->
+    <string name="device_television">the TV</string>
+    <string name="device_telephone">this phone</string>
+    <string name="device_tablet">this tablet</string>
+    <!-- The card of the home screen (HomeCard), in the words of the design. -->
+    <string name="home_ready">Ready</string>
+    <string name="home_starting">Getting ready…</string>
+    <string name="home_announcing">Joining the network…</string>
+    <string name="home_choose">Choose %1$s in AirPlay\nor Screen Mirroring.</string>
+    <string name="home_session">Now streaming</string>
+    <string name="home_session_from">From %1$s</string>
+    <string name="home_no_network">No network</string>
+    <string name="home_no_network_say">Connect %1$s and your device to the same network.</string>
+    <string name="home_not_announced">AirPlay unavailable</string>
+    <string name="home_not_announced_say">MoonCast is trying again to become visible on the network.</string>
+    <string name="home_start_failed">Receiver unavailable</string>
+    <string name="home_start_failed_say">MoonCast is trying to start again.</string>
+    <string name="home_retrying">Trying again…</string>
+    <string name="home_retry">Try again</string>
+    <!-- The cards of the home screen while something is missing (HomeMessages, states 9 to 13
+         and 40 of the design): the permission, a screen that did not come,
+         the place in the foreground, the notifications. -->
+    <string name="home_later">Later</string>
+    <string name="home_allow">Allow</string>
+    <!-- The button of the card that offers the remote of the card, where it opens a screen of
+         the settings (RemoteWords). -->
+    <string name="home_open_settings">Open the settings</string>
+    <string name="home_continue">Continue</string>
+    <string name="home_allow_title">Receive in any app</string>
+    <string name="home_allow_say">Allow MoonCast to show codes and what it receives over your apps.</string>
+    <string name="home_keep_open_title">Receive in MoonCast</string>
+    <string name="home_keep_open_say">Keep MoonCast open while you stream.</string>
+    <string name="home_open_first_say">Open MoonCast, then start AirPlay on your device.</string>
+    <string name="home_command_also">Or allow MoonCast from a computer over adb:</string>
+    <string name="home_command_only">This device has no setting for this. Allow MoonCast from a computer over adb:</string>
+    <string name="home_unshown_again_from">Start it again from “%1$s”.</string>
+    <string name="home_unshown_again">Start it again from your device.</string>
+    <string name="home_unshown_code_again">Ask for it again from your device.</string>
+    <string name="home_refused_title">Receiving not guaranteed</string>
+    <string name="home_refused_say">Android may stop MoonCast once it is closed. Open it again if your device no longer finds it.</string>
+    <string name="home_was_refused_title">Receiving interrupted</string>
+    <string name="home_was_refused_say">Android may have stopped MoonCast while it was closed. It is receiving again.</string>
+    <string name="home_notifications_title">Get reminders</string>
+    <string name="home_notifications_say">Be notified when a stream could not be shown.</string>
+    <string name="lifetime_while_open">The receiver stays active while this app is open.</string>
+    <string name="unshown_session_from">Stream from “%1$s” not shown</string>
+    <string name="unshown_session">Stream not shown</string>
+    <string name="unshown_code">Code not shown</string>
+    <string name="unshown_toast">%1$s. Open MoonCast.</string>
+    <string name="unshown_allow">Open MoonCast and allow it to appear, then start again.</string>
+    <string name="unshown_open_first">Open MoonCast before you start AirPlay.</string>
+    <string name="notification_channel">Receiver status</string>
+    <string name="alert_channel">Streams that could not be shown</string>
+    <string name="notification_ready">Ready to receive</string>
+    <string name="notification_not_ready">Not visible to devices yet</string>
+    <string name="notification_no_network">No network</string>
+    <string name="notification_session">Now streaming</string>
+    <string name="notification_open">Open</string>
+    <string name="pairing_code_title">AirPlay code</string>
+    <string name="pairing_code_hint">Enter this code on your device.</string>
+    <string name="hud_live">Live</string>
+    <string name="hud_hide">Hide controls</string>
+    <string name="hud_progress">Progress</string>
+    <string name="hud_sound">Audio · %1$s</string>
+    <string name="hud_captions">Subtitles · %1$s</string>
+    <string name="hud_speed">Speed · %1$s</string>
+    <string name="hud_speed_normal">Normal</string>
+    <string name="hud_captions_off">Off</string>
+    <string name="hud_captions_forced">Forced</string>
+    <string name="hud_words_language">en</string>
+    <!-- The side panel of the subtitles, in the words of the reference player. -->
+    <string name="hud_panel_subtitles">Subtitles</string>
+    <string name="hud_panel_unavailable">Unavailable</string>
+    <string name="hud_panel_back">Back to previous panel</string>
+    <string name="hud_panel_close">Close panel</string>
+    <!-- The look of subtitles, in the words of the reference player. -->
+    <string name="hud_style_size">Size</string>
+    <string name="hud_style_appearance">Appearance</string>
+    <string name="hud_style_subtitle_size">Subtitle size</string>
+    <string name="hud_style_small">Small</string>
+    <string name="hud_style_medium">Medium</string>
+    <string name="hud_style_large">Large</string>
+    <string name="hud_style_extra_large">Extra large</string>
+    <string name="hud_style_white_with_shadow">White with shadow</string>
+    <string name="hud_style_white_on_dark_background">White on dark background</string>
+    <string name="hud_style_dark_background">Dark background</string>
+    <string name="hud_style_yellow_on_dark_background">Yellow on dark background</string>
+    <string name="hud_style_custom">Custom</string>
+    <string name="hud_style_text_colour">Text colour</string>
+    <string name="hud_style_background_colour">Background colour</string>
+    <string name="hud_style_background_opacity">Background opacity</string>
+    <string name="hud_style_opacity_percent">%1$d %%</string>
+    <string name="hud_style_shadow">Shadow</string>
+    <string name="hud_style_shadow_on">On</string>
+    <string name="hud_style_shadow_off">Off</string>
+    <string name="hud_style_white">White</string>
+    <string name="hud_style_yellow">Yellow</string>
+    <string name="hud_style_cyan">Cyan</string>
+    <string name="hud_style_green">Green</string>
+    <string name="hud_style_pink">Pink</string>
+    <string name="hud_style_blue">Blue</string>
+    <string name="hud_style_black">Black</string>
+    <string name="hud_style_grey">Grey</string>
+    <string name="hud_style_preview">Preview</string>
+    <string name="hud_style_preview_sample">Here is a preview\nof your subtitles.</string>
+    <string name="media_paused">Paused</string>
+    <string name="media_network_title">Connection lost</string>
+    <string name="media_network_sentence">Playback will resume when the network is back.</string>
+    <string name="media_failed_unsupported">Format not supported</string>
+    <string name="media_failed_unsupported_hint">Try something else from your device.</string>
+    <string name="media_failed_protected">Protected content</string>
+    <string name="media_failed_protected_hint">This content must be played on the device that sends it.</string>
+    <string name="media_failed_refused">Access to content denied</string>
+    <string name="media_failed_refused_hint">Start it again from your device.</string>
+    <string name="media_failed_refused_more">A VPN, iCloud Private Relay or mobile data on the sending device may be the cause.</string>
+    <string name="media_failed_not_found">Content not found</string>
+    <string name="media_failed_not_found_hint">Choose the content again on your device.</string>
+    <string name="media_failed_unreachable">Cannot connect</string>
+    <string name="media_failed_unreachable_hint">Check the connection, then try again.</string>
+    <string name="media_failed_clock">Check the date on %1$s</string>
+    <string name="media_failed_clock_hint">Set the date and time, then send your content again.</string>
+    <string name="media_failed_untrusted">Secure connection failed</string>
+    <string name="media_failed_untrusted_hint">The content could not be loaded.</string>
+    <string name="media_failed_other">Cannot play</string>
+    <string name="media_failed_other_hint">Send the content again from your device.</string>
+    <!-- The buttons the cards share: "Close", on the home card and on the card of a failure,
+         and "Network", which opens the settings of the network. -->
+    <string name="card_close">Close</string>
+    <string name="card_connection">Network</string>
+    <!-- The button of the card of a failure that opens the settings of the date. -->
+    <string name="failure_date">Date &amp; time</string>
+    <!-- The card of the music, on its screen and laid over the other apps (step 5 of the
+         cards, the design, states 34 to 36). -->
+    <string name="music_card_origin">AirPlay · %1$s</string>
+    <string name="music_card_origin_unnamed">AirPlay</string>
+    <string name="music_card_untitled">Audio from your device</string>
+    <string name="music_card_streaming">Streaming audio</string>
+    <string name="music_card_paused">Paused</string>
+    <string name="music_card_silenced">Sound off on %1$s</string>
+    <string name="music_card_restored">Sound back on %1$s</string>
+    <!-- The small card that holds the remote: what Back does, and OK on the frame. -->
+    <string name="music_card_held_frame">OK: enlarge · Back: hide</string>
+    <string name="music_card_held">Back: hide</string>
+    <string name="music_card_held_silenced">Sound off · Back: hide, sound on</string>
+    <!-- The card of a sound handed over by its address (states 30 to 32). -->
+    <string name="sound_card_playing">Playing audio</string>
+    <!-- The pill on the mirror screen before its first picture (state 17). -->
+    <string name="mirror_connecting">Connecting to your device…</string>
+    <!-- The home card that offers the card remote while it is off. Its short, direct wording
+         is meant to be read at television distance; the music card is "the box" here. -->
+    <string name="home_remote_title">Control the music from the home screen</string>
+    <!-- What is gained, then what leads to the list of the steps, by the screen that opens
+         (RemoteWords). Between quotes, a word seen on the screen, and the name of the service;
+         OK is the key of the remote. -->
+    <string name="home_remote_gain">A box shows the current song at the bottom of the TV’s home screen. A setting lets you go to it with the remote.</string>
+    <!-- Provisional: the exact copy of home_remote_lead_android, until the words of the page of
+         the setting itself are posed from their table. -->
+    <string name="home_remote_lead_page">On the “MoonCast: control the music” settings screen that will open:</string>
+    <string name="home_remote_lead_accessibility">On the “Accessibility” settings screen that will open:</string>
+    <string name="home_remote_lead_android_philips">On the settings screen that will open:</string>
+    <string name="home_remote_lead_android">On the settings screen that will open:</string>
+    <string name="home_remote_lead_settings_philips">In the TV’s settings menu that will open:</string>
+    <string name="home_remote_lead_settings">In the TV’s settings menu that will open:</string>
+    <string name="home_remote_lead_none_philips">Open your TV’s settings menu, then:</string>
+    <string name="home_remote_lead_none">Open your TV’s settings, then:</string>
+    <!-- The steps on the screen of Accessibility (the emulator): two lines. -->
+    <string name="home_remote_step_down_to">Open “%1$s”</string>
+    <string name="home_remote_step_enable">Choose “Enable”, then “OK”</string>
+    <!-- The way of a Philips, from its settings or from those of Android. -->
+    <string name="home_remote_step_philips_android">Open the Android settings</string>
+    <string name="home_remote_step_philips_device">Open the device preferences</string>
+    <string name="home_remote_step_android_device">Open the device preferences</string>
+    <string name="home_remote_step_philips_accessibility">Open “Accessibility”, near the bottom (that’s the right place)</string>
+    <string name="home_remote_step_philips_service">Open “%1$s”</string>
+    <string name="home_remote_step_philips_on">Choose “Enable”, then “OK”</string>
+    <!-- The way through the settings of another television, promising no other word. -->
+    <string name="home_remote_step_look_for">Open “Accessibility” (that’s the right place)</string>
+    <string name="home_remote_step_choose">Open “%1$s”</string>
+    <string name="home_remote_step_turn_on">Turn on the setting, then choose “OK”</string>
+    <!-- Under the steps, in small, however many they are: the warning the TV will show of
+         its own as the setting is turned on. -->
+    <string name="home_remote_warning">The TV will show a warning. MoonCast doesn’t read the screen, so you can choose “OK”.</string>
+    <string name="home_remote_disclosure_title">Use of the Android accessibility service</string>
+    <string name="home_remote_disclosure_body">This feature uses the Android accessibility service. While the music box is displayed, MoonCast knows which remote control buttons you press to control it. The rest of the time, MoonCast only knows which app has just opened, in order to recognize the home screen. MoonCast does not read screen content or typed text. This information stays on your TV. It is neither stored nor sent. This feature is optional, and the music works without it.</string>
+    <!-- Back from the settings (RemoteTrip): the screen closed or refused to open, in place of
+         what is gained; the service still off; the service on. -->
+    <string name="home_remote_detour">Your TV does not open this screen directly. Here are the steps to get there.</string>
+    <string name="home_remote_not_yet_title">The setting is not turned on yet</string>
+    <string name="home_remote_again">You can do without the setting: the music still works. If you want to go to the box, follow the steps below.</string>
+    <string name="home_remote_on_title">The setting is turned on</string>
+    <string name="home_remote_on_say">When music plays, go all the way to the bottom of the home screen to go to the box. OK enlarges it, Back hides it.</string>
+    <!-- The service of accessibility that gives the card of the music the remote
+         (CardRemoteService): its name and its words in the settings of Android. -->
+    <string name="card_remote_name">MoonCast: control the music</string>
+    <string name="card_remote_description">This setting lets you go to the box that shows the music at the bottom of the home screen with the remote, to make it bigger or hide it. When you choose “Enable”, your device shows a warning that talks about observing what you do and collecting the text you type. It is the same for all apps in this menu. MoonCast knows which button on the remote you press, but only while the box is shown. The rest of the time, it knows which app has just opened, only to know when the home screen is shown. It cannot read what is written on the screen, and it does not keep anything.</string>
+</resources>

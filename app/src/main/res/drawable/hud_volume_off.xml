@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sign of a volume with no step: the loudspeaker of hud_volume without its arc,
+     struck through from top right to bottom left. Under the stroke the same stroke, wider and
+     in the colour of the button, keeps it apart from the body. One unit is a dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M3,9 L7,9 L13,4 L13,20 L7,15 L3,15 Z"
+        android:fillColor="@color/hud_play_sign"
+        android:strokeColor="@color/hud_play_sign"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M20,4 L4,20"
+        android:strokeColor="@color/hud_play"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M20,4 L4,20"
+        android:strokeColor="@color/hud_play_sign"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+</vector>

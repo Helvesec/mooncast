@@ -1,0 +1,20 @@
+The landscape of the waterfall under the cards of MoonCast
+assets/landscapes/waterfall.webp
+
+Photograph: Peaceful waterfall, by Jeffrey Workman.
+Source: https://unsplash.com/photos/YvkH8R1zoQM
+Licence: CC0 1.0 Universal (Creative Commons Zero, public domain dedication).
+The photograph was published on Unsplash on 23 May 2015 under the CC0
+licence then used by Unsplash. Its archived page of 3 May 2017 and the
+archived licence of 3 April 2017 document that dedication.
+These records were checked on 2026-11-25:
+- Wikimedia Commons records the source, publication date and CC0 1.0 dedication:
+  https://commons.wikimedia.org/wiki/File:Peaceful_waterfall_(Unsplash).jpg
+- The archived photograph page records its author, publication date and dimensions:
+  https://web.archive.org/web/20170503232520/https://unsplash.com/photos/YvkH8R1zoQM
+- The archived Unsplash licence places its published photographs under CC0:
+  https://web.archive.org/web/20170403233634/https://unsplash.com/license
+
+The original is a JPEG of 3600 by 2400 pixels. This file is cropped from it to
+16:9 and scaled to 2560 by 1440 pixels, as WebP.
+SHA-256 6fb0de2498cb3b0c014f409dac31c1ac8ee9ef007196886539299a16fa6cb72f.

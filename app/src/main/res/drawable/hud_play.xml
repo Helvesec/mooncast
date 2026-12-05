@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sign in the play button while a video is paused. the reference layout draws the rounded play
+     arrow of Material at 31 dp; this one is traced here, not
+     copied: a triangle pointing right, its corners rounded by a stroke of 2 with round
+     joins, as large as that arrow was measured on a television of 1920 by 1080 at 2 px a
+     dp (plate, captures 03 to 05: 119..144 by 873..904 px in a button at 78..179 by
+     838..939): 13 dp wide and 16 dp high, from 7 to 20 and 4 to 20 here, its middle
+     1.5 dp right of the middle of the button, where an arrow looks in the middle, and at
+     its height. One unit is a dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M8,5 L19,12 L8,19 Z"
+        android:fillColor="@color/hud_play_sign"
+        android:strokeColor="@color/hud_play_sign"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The captions: the reference glyph.SUBTITLES, the reference layout, on its grid of 24 and
+     with its stroke. A box 20 by 15 at 2,4 with corners of 2, and
+     three lines of words in it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="17dp"
+    android:height="17dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4,4 L20,4 A2,2 0 0,1 22,6 L22,17 A2,2 0 0,1 20,19 L4,19 A2,2 0 0,1 2,17 L2,6 A2,2 0 0,1 4,4 Z M6,9 L11,9 M14,9 L18,9 M6,14 L18,14"
+        android:strokeColor="@color/hud_icon"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

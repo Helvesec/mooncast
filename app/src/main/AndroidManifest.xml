@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- To listen for senders, and to fetch the video a sender hands over by its address. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Held while the receiver is announced, so that the multicast questions of senders
+         reach the device over Wi-Fi. It is also one of the permissions a foreground service
+         of type connectedDevice must hold, and it is granted at install time. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Lets the service open the mirror screen while another app is in front, once the user
+         has allowed "Display over other apps". -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Asked for by this app, and by media3 in its own manifest. The app needs it for the
+         two locks its service holds while a sender is served, from the opening of a session,
+         or from the moment a video or a photo is handed over, to its end: the Wi-Fi radio at
+         low latency and the processor awake. None is held while the receiver waits for a
+         sender. media3 asks for it for a player told to keep the device awake while it plays
+         in the background; the player of this app is not told to, the service sees to it. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- To know whether this device has a screen for "Display over other apps", which the
+         home screen then offers to open. -->
+    <queries>
+        <!-- To know which app is the launcher, at the bottom of which Down gives the card of
+             the music the remote (CardRemoteService): without it, the settings of Android
+             answered for the launcher. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.action.MANAGE_OVERLAY_PERMISSION" />
+            <data android:scheme="package" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.action.MANAGE_OVERLAY_PERMISSION" />
+        </intent>
+        <!-- The settings a card offers to open when this device has them: the network, for
+             the home card "Aucun réseau" and for the card of a failure, and the date and the
+             time, for the card of a failure. -->
+        <intent>
+            <action android:name="android.settings.WIFI_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.WIRELESS_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.DATE_SETTINGS" />
+        </intent>
+        <!-- The screen of Accessibility, which the home card offers to open at each opening
+             of the app while the service that gives the card of the music the remote is off,
+             where the viewer may turn it on (RemoteScreens). Where it is a stub, the link of
+             the televisions to it; then the settings of Android TV, whose screen "Paramètres"
+             is named; then the general settings, from where the viewer finds it. -->
+        <intent>
+            <action android:name="android.settings.ACCESSIBILITY_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.ACCESSIBILITY_TV_OEM_LINK" />
+        </intent>
+        <package android:name="com.android.tv.settings" />
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+    </queries>
+
+    <!-- Google Play offers the app to televisions only: those that have the launcher of a
+         television (leanback), whether or not they have a touchscreen. -->
+    <uses-feature android:name="android.software.leanback" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+
+    <application
+        android:name=".ReceiverApp"
+        android:allowBackup="false"
+        android:banner="@drawable/tv_banner"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/app_icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/ReceiverTheme"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <!-- Placement uses explicit binding; the caller owns the selected HOME package. -->
+        <service android:name=".BubblePlacementService" android:exported="true"
+            android:foregroundServiceType="connectedDevice" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- The media, mirror and message screens turn the display on when they open, and show
+             over the lock screen and over the screensaver: a sender that starts while the
+             device sleeps is seen. Nothing of it outlasts the screen: once it has closed, the
+             device goes back to sleep by its own rules. The home screen does neither. -->
+        <activity
+            android:name=".MirrorActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|
+                screenSize|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity="tv.mooncast.receiver.mirror"
+            android:theme="@style/MirrorTheme"
+            android:turnScreenOn="true" />
+        <!-- turnScreenOn: the device ends its screen saver, or wakes, for the screen of a
+             video or a photo a sender hands over, and for the one a paused video asks back
+             when its sender has it go on. Android does it itself when the screen comes in
+             front; the app holds no wake lock for it. -->
+        <activity
+            android:name=".MediaActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|
+                screenSize|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity="tv.mooncast.receiver.media"
+            android:theme="@style/MirrorTheme"
+            android:turnScreenOn="true" />
+        <activity
+            android:name=".MusicActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|
+                screenSize|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity="tv.mooncast.receiver.music"
+            android:theme="@style/MirrorTheme"
+            android:turnScreenOn="false" />
+        <activity
+            android:name=".PairingCodeActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|
+                screenSize|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity="tv.mooncast.receiver.code"
+            android:theme="@style/CardTheme"
+            android:turnScreenOn="true" />
+        <!-- The card that says why a video failed, over what the screen of the video
+             covered. Brought up by a sender as the others, it turns the display on and
+             shows over the lock screen as they do. -->
+        <activity
+            android:name=".FailureCardActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|
+                screenSize|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity="tv.mooncast.receiver.failure"
+            android:theme="@style/FailureCardTheme"
+            android:turnScreenOn="true" />
+        <service
+            android:name=".ReceiverService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <!-- The service of accessibility the viewer may turn on in the settings of Android, so
+             that Down at the bottom of the launcher gives the card of the music the remote.
+             Android binds it, and only once the viewer turned it on. -->
+        <service
+            android:name=".CardRemoteService"
+            android:exported="true"
+            android:label="@string/card_remote_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/card_remote_service" />
+        </service>
+        <!-- Starts the service when the device has started, and when a new version of the
+             app has taken the place of this one: the system stops the app to replace it.
+             On a television only: a telephone or a tablet is told the same and starts
+             nothing, its receiver lives while the app is open. -->
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A note: two stems from 9,18 and 21,16 joined by two beams, and two heads, ovals 3 by 2.5
+     at 6,18 and 18,16. Retraced from the design, on its grid of 24, with its stroke of 1.5 and its
+     round ends. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M9,18 L9,5 L21,3 L21,16 M9,8 L21,6"
+        android:strokeColor="@color/card_icon"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M3,18 A3,2.5 0 1,0 9,18 A3,2.5 0 1,0 3,18 Z"
+        android:strokeColor="@color/card_icon"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M15,16 A3,2.5 0 1,0 21,16 A3,2.5 0 1,0 15,16 Z"
+        android:strokeColor="@color/card_icon"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

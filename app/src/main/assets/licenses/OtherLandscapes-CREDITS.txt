@@ -1,0 +1,16 @@
+Two landscapes under the cards of MoonCast
+
+assets/landscapes/coast.webp
+Photographer: Marcreation.
+Source: https://unsplash.com/photos/fV_qtB_sTV8
+SHA-256 94c177014116372e675bb0887fe06ac57379dd3cbff79bdb8af9eb5649706c95.
+
+assets/landscapes/aurora.webp
+Photographer: Francesco Ungaro.
+Source: https://unsplash.com/photos/BYcr3ER_Q3k
+SHA-256 055c24a5bd7c6c56aba3a98edbefef779377ae8106760b101356bc6f67076571.
+
+Each packaged file is a 2560 by 1440 WebP.
+Licence: Unsplash License, https://unsplash.com/license.
+It is not a free licence. See Unsplash-NOTICE.txt for a summary of its terms
+and the address of the licence.

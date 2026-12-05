@@ -1,0 +1,17 @@
+.gradle/
+.idea/
+.vscode/
+local.properties
+**/build/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+.DS_Store
+__pycache__/
+
+# Bench recordings and generated clips
+bench/**/run/
+bench/media/

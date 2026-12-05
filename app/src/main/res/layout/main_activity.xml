@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The home screen: under the card of glass (home_card.xml), a window of its own in the middle
+  (card/CardWindow), what is on screen, or the scene of MoonCast where the card cannot lie
+  over the other apps (CardGround); and the shadow of the card, drawn by this screen.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/home_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <tv.mooncast.receiver.card.CardScene
+        android:id="@+id/home_scene"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <tv.mooncast.receiver.card.CardShade
+        android:id="@+id/home_shade"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

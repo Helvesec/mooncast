@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The disc a pictogram of the top is drawn on with the focus, the reference layout: white, as
+     large as its tile, its drawing black over it. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/hud_icon_focused_ground" />
+</shape>

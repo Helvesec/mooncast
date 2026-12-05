@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cet appareil, là où le design du 17 novembre dit « la TV » (DeviceWord) : un
+         téléphone ou une tablette n’en est pas une. Chacun avec son article. -->
+    <string name="device_television">la TV</string>
+    <string name="device_telephone">ce téléphone</string>
+    <string name="device_tablet">cette tablette</string>
+    <!-- La carte de l’accueil (HomeCard), dans les mots du design du 17 novembre. -->
+    <string name="home_ready">Prêt</string>
+    <string name="home_starting">Préparation…</string>
+    <string name="home_announcing">Connexion au réseau…</string>
+    <string name="home_choose">Choisissez %1$s dans AirPlay\nou Recopie de l’écran.</string>
+    <string name="home_session">Diffusion en cours</string>
+    <string name="home_session_from">Depuis %1$s</string>
+    <string name="home_no_network">Aucun réseau</string>
+    <string name="home_no_network_say">Connectez %1$s et votre appareil au même réseau.</string>
+    <string name="home_not_announced">AirPlay indisponible</string>
+    <string name="home_not_announced_say">MoonCast réessaie de se rendre visible sur le réseau.</string>
+    <string name="home_start_failed">Réception indisponible</string>
+    <string name="home_start_failed_say">MoonCast réessaie de démarrer.</string>
+    <string name="home_retrying">Nouvel essai…</string>
+    <string name="home_retry">Réessayer</string>
+    <!-- Les cartes de l’accueil quand quelque chose manque (HomeMessages, états 9 à 13 et 40
+         du design du 17 novembre). -->
+    <string name="home_later">Plus tard</string>
+    <string name="home_allow">Autoriser</string>
+    <!-- Le bouton de la carte qui propose la télécommande de la carte, quand il ouvre un écran
+         des réglages (RemoteWords). -->
+    <string name="home_open_settings">Ouvrir les réglages</string>
+    <string name="home_continue">Continuer</string>
+    <string name="home_allow_title">Recevoir depuis vos applications</string>
+    <string name="home_allow_say">Autorisez MoonCast à afficher les codes et les contenus reçus au-dessus de vos applications.</string>
+    <string name="home_keep_open_title">Recevoir dans MoonCast</string>
+    <string name="home_keep_open_say">Gardez MoonCast ouvert pendant la diffusion.</string>
+    <string name="home_open_first_say">Ouvrez MoonCast, puis lancez AirPlay sur votre appareil.</string>
+    <string name="home_command_also">Ou autorisez MoonCast depuis un ordinateur relié par adb :</string>
+    <string name="home_command_only">Cet appareil n’a pas de réglage pour cela. Autorisez MoonCast depuis un ordinateur relié par adb :</string>
+    <string name="home_unshown_again_from">Relancez-la depuis « %1$s ».</string>
+    <string name="home_unshown_again">Relancez-la depuis votre appareil.</string>
+    <string name="home_unshown_code_again">Redemandez-le depuis votre appareil.</string>
+    <string name="home_refused_title">Réception non garantie</string>
+    <string name="home_refused_say">Android peut arrêter MoonCast une fois fermé. Rouvrez-le si votre appareil ne le trouve plus.</string>
+    <string name="home_was_refused_title">Réception interrompue</string>
+    <string name="home_was_refused_say">Android a pu arrêter MoonCast pendant qu’il était fermé. Il reçoit de nouveau.</string>
+    <string name="home_notifications_title">Recevoir les rappels</string>
+    <string name="home_notifications_say">Soyez prévenu quand une diffusion n’a pas pu s’afficher.</string>
+    <string name="lifetime_while_open">Le récepteur reste actif tant que cette appli est ouverte.</string>
+    <string name="unshown_session_from">Diffusion de « %1$s » non affichée</string>
+    <string name="unshown_session">Diffusion non affichée</string>
+    <string name="unshown_code">Code non affiché</string>
+    <string name="unshown_toast">%1$s. Ouvrez MoonCast.</string>
+    <string name="unshown_allow">Ouvrez MoonCast et autorisez-le à s’afficher, puis relancez.</string>
+    <string name="unshown_open_first">Ouvrez MoonCast avant de lancer AirPlay.</string>
+    <string name="notification_channel">État du récepteur</string>
+    <string name="alert_channel">Diffusions non affichées</string>
+    <string name="notification_ready">Prêt à recevoir</string>
+    <string name="notification_not_ready">Pas encore visible des appareils</string>
+    <string name="notification_no_network">Aucun réseau</string>
+    <string name="notification_session">Diffusion en cours</string>
+    <string name="notification_open">Ouvrir</string>
+    <string name="pairing_code_title">Code AirPlay</string>
+    <string name="pairing_code_hint">Saisissez ce code sur votre appareil.</string>
+    <string name="hud_live">En direct</string>
+    <string name="hud_hide">Masquer le HUD</string>
+    <string name="hud_progress">Progression</string>
+    <string name="hud_sound">Audio · %1$s</string>
+    <string name="hud_captions">Sous-titres · %1$s</string>
+    <string name="hud_speed">Vitesse · %1$s</string>
+    <string name="hud_speed_normal">Normale</string>
+    <string name="hud_captions_off">Désactivés</string>
+    <string name="hud_captions_forced">Forcés</string>
+    <string name="hud_words_language">fr</string>
+    <string name="hud_panel_subtitles">Sous-titres</string>
+    <string name="hud_panel_unavailable">Indisponibles</string>
+    <string name="hud_panel_back">Retour au panneau précédent</string>
+    <string name="hud_panel_close">Fermer le panneau</string>
+    <string name="hud_style_size">Taille</string>
+    <string name="hud_style_appearance">Apparence</string>
+    <string name="hud_style_subtitle_size">Taille des sous-titres</string>
+    <string name="hud_style_small">Petite</string>
+    <string name="hud_style_medium">Moyenne</string>
+    <string name="hud_style_large">Grande</string>
+    <string name="hud_style_extra_large">Très grande</string>
+    <string name="hud_style_white_with_shadow">Blanc avec ombre</string>
+    <string name="hud_style_white_on_dark_background">Blanc sur fond sombre</string>
+    <string name="hud_style_dark_background">Fond sombre</string>
+    <string name="hud_style_yellow_on_dark_background">Jaune sur fond sombre</string>
+    <string name="hud_style_custom">Personnalisé</string>
+    <string name="hud_style_text_colour">Couleur du texte</string>
+    <string name="hud_style_background_colour">Couleur du fond</string>
+    <string name="hud_style_background_opacity">Opacité du fond</string>
+    <string name="hud_style_opacity_percent">%1$d %%</string>
+    <string name="hud_style_shadow">Ombre</string>
+    <string name="hud_style_shadow_on">Activée</string>
+    <string name="hud_style_shadow_off">Désactivée</string>
+    <string name="hud_style_white">Blanc</string>
+    <string name="hud_style_yellow">Jaune</string>
+    <string name="hud_style_cyan">Cyan</string>
+    <string name="hud_style_green">Vert</string>
+    <string name="hud_style_pink">Rose</string>
+    <string name="hud_style_blue">Bleu</string>
+    <string name="hud_style_black">Noir</string>
+    <string name="hud_style_grey">Gris</string>
+    <string name="hud_style_preview">Aperçu</string>
+    <string name="hud_style_preview_sample">Voici un aperçu\nde vos sous-titres.</string>
+    <string name="media_paused">En pause</string>
+    <string name="media_network_title">Connexion interrompue</string>
+    <string name="media_network_sentence">La lecture reprendra au retour du réseau.</string>
+    <string name="media_failed_unsupported">Format non pris en charge</string>
+    <string name="media_failed_unsupported_hint">Essayez un autre contenu depuis votre appareil.</string>
+    <string name="media_failed_protected">Contenu protégé</string>
+    <string name="media_failed_protected_hint">Ce contenu doit être lu sur l’appareil qui l’envoie.</string>
+    <string name="media_failed_refused">Accès au contenu refusé</string>
+    <string name="media_failed_refused_hint">Relancez le contenu depuis votre appareil.</string>
+    <string name="media_failed_refused_more">Un VPN, le Relais privé iCloud ou les données mobiles de l’appareil émetteur peuvent en être la cause.</string>
+    <string name="media_failed_not_found">Contenu introuvable</string>
+    <string name="media_failed_not_found_hint">Choisissez à nouveau le contenu sur votre appareil.</string>
+    <string name="media_failed_unreachable">Connexion impossible</string>
+    <string name="media_failed_unreachable_hint">Vérifiez la connexion, puis réessayez.</string>
+    <string name="media_failed_clock">Vérifiez la date de %1$s</string>
+    <string name="media_failed_clock_hint">Réglez la date et l’heure, puis renvoyez votre contenu.</string>
+    <string name="media_failed_untrusted">Connexion sécurisée impossible</string>
+    <string name="media_failed_untrusted_hint">Le contenu n’a pas pu être chargé.</string>
+    <string name="media_failed_other">Lecture impossible</string>
+    <string name="media_failed_other_hint">Renvoyez le contenu depuis votre appareil.</string>
+    <!-- Les boutons que les cartes partagent : « Fermer », sur la carte de l’accueil et sur
+         celle d’un échec, et « Connexion », qui ouvre les réglages du réseau. -->
+    <string name="card_close">Fermer</string>
+    <string name="card_connection">Connexion</string>
+    <!-- Le bouton de la carte d’un échec qui ouvre les réglages de la date. -->
+    <string name="failure_date">Date et heure</string>
+    <!-- La carte de la musique, sur son écran et posée sur les autres applis. -->
+    <string name="music_card_origin">AirPlay · %1$s</string>
+    <string name="music_card_origin_unnamed">AirPlay</string>
+    <string name="music_card_untitled">Audio de votre appareil</string>
+    <string name="music_card_streaming">Diffusion audio</string>
+    <string name="music_card_paused">En pause</string>
+    <string name="music_card_silenced">Son coupé sur %1$s</string>
+    <string name="music_card_restored">Son rétabli sur %1$s</string>
+    <!-- La petite carte qui tient la télécommande : ce que font Retour, et OK sur le cadre
+. -->
+    <string name="music_card_held_frame">OK : agrandir · Retour : cacher</string>
+    <string name="music_card_held">Retour : cacher</string>
+    <string name="music_card_held_silenced">Son coupé · Retour : cacher, son rétabli</string>
+    <!-- La carte d’un son remis par son adresse (états 30 à 32). -->
+    <string name="sound_card_playing">Lecture audio</string>
+    <!-- La pastille de l’écran de recopie avant sa première image (état 17). -->
+    <string name="mirror_connecting">Connexion à votre appareil…</string>
+    <!-- La carte d’accueil qui propose la télécommande de la carte tant qu’elle est éteinte.
+         Son texte court et direct est conçu pour être lu à distance ; la carte de musique y
+         est « l’encadré ». -->
+    <string name="home_remote_title">Contrôler la musique depuis l’accueil</string>
+    <!-- Ce que l’on gagne, puis l’annonce de la liste des gestes, selon l’écran qui s’ouvre
+         (RemoteWords). Entre guillemets, un mot vu à l’écran, et le nom du service ; OK est la
+         touche de la télécommande. -->
+    <string name="home_remote_gain">Un encadré affiche la musique en bas de l’écran d’accueil du téléviseur. Un réglage permet d’y aller avec la télécommande.</string>
+    <!-- Provisoire : la copie exacte de home_remote_lead_android, en attendant que les mots de la
+         page du réglage lui-même soient posés depuis leur table. -->
+    <string name="home_remote_lead_page">Sur l’écran de réglages « MoonCast : contrôler la musique » qui va s’ouvrir :</string>
+    <string name="home_remote_lead_accessibility">Sur l’écran de réglages « Accessibilité » qui va s’ouvrir :</string>
+    <string name="home_remote_lead_android_philips">Sur l’écran de réglages « Paramètres » qui va s’ouvrir :</string>
+    <string name="home_remote_lead_android">Sur l’écran de réglages qui va s’ouvrir :</string>
+    <string name="home_remote_lead_settings_philips">Dans le menu « Réglages » du téléviseur qui va s’ouvrir :</string>
+    <string name="home_remote_lead_settings">Dans le menu de réglages du téléviseur qui va s’ouvrir :</string>
+    <string name="home_remote_lead_none_philips">Ouvrez le menu « Réglages » de votre téléviseur, puis :</string>
+    <string name="home_remote_lead_none">Ouvrez les réglages de votre téléviseur, puis :</string>
+    <!-- Les gestes dans l’écran Accessibilité (émulateur) : deux lignes. -->
+    <string name="home_remote_step_down_to">Ouvrez « %1$s »</string>
+    <string name="home_remote_step_enable">Choisissez « Activer », puis « OK »</string>
+    <!-- Le chemin d’un Philips, depuis « Réglages » ou depuis « Paramètres ». -->
+    <string name="home_remote_step_philips_android">Ouvrez « Paramètres Android »</string>
+    <string name="home_remote_step_philips_device">Ouvrez « Préférences relatives à l’appareil »</string>
+    <string name="home_remote_step_android_device">Ouvrez « Préférences relatives à l’appareil »</string>
+    <string name="home_remote_step_philips_accessibility">Ouvrez « Accessibilité », presque en bas (c’est bien là)</string>
+    <string name="home_remote_step_philips_service">Ouvrez « %1$s »</string>
+    <string name="home_remote_step_philips_on">Choisissez « Activer », puis « OK »</string>
+    <!-- Le chemin des réglages d’un autre téléviseur, sans promettre d’autre mot. -->
+    <string name="home_remote_step_look_for">Ouvrez « Accessibilité » (c’est bien là)</string>
+    <string name="home_remote_step_choose">Ouvrez « %1$s »</string>
+    <string name="home_remote_step_turn_on">Activez le réglage, puis choisissez « OK »</string>
+    <!-- Sous les étapes, en petit, quel que soit leur nombre : l’avertissement que le
+         téléviseur affichera de lui-même en activant le réglage. -->
+    <string name="home_remote_warning">Le téléviseur affichera un avertissement. MoonCast ne lit pas l’écran, vous pouvez choisir « OK ».</string>
+    <string name="home_remote_disclosure_title">Utilisation du service d’accessibilité Android</string>
+    <string name="home_remote_disclosure_body">Cette fonction utilise le service d’accessibilité Android. Pendant que l’encadré de musique est affiché, MoonCast connaît les touches de la télécommande sur lesquelles vous appuyez pour le piloter. Le reste du temps, MoonCast connaît seulement quelle application vient de s’ouvrir, pour reconnaître l’écran d’accueil. MoonCast ne lit ni le contenu de l’écran ni le texte saisi. Ces informations restent sur votre téléviseur. Elles ne sont ni conservées ni envoyées. Cette fonction est facultative et la musique fonctionne sans elle.</string>
+    <!-- Au retour des réglages (RemoteTrip) : l’écran s’est refermé ou a refusé de s’ouvrir,
+         à la place de ce que l’on gagne ; le service pas encore activé ; le service activé. -->
+    <string name="home_remote_detour">Votre téléviseur n’ouvre pas cet écran directement : voici les étapes pour y aller.</string>
+    <string name="home_remote_not_yet_title">Le réglage n’est pas encore activé</string>
+    <string name="home_remote_again">Vous pouvez vous en passer : la musique marche quand même. Si vous voulez aller sur l’encadré, suivez les étapes ci-dessous.</string>
+    <string name="home_remote_on_title">Le réglage est activé</string>
+    <string name="home_remote_on_say">Quand une musique joue, descendez tout en bas de l’écran d’accueil pour aller sur l’encadré. OK l’agrandit, Retour le cache.</string>
+    <!-- Le service d’accessibilité qui donne la télécommande à la carte de musique
+         (CardRemoteService) : son nom et ses mots dans les réglages d’Android. -->
+    <string name="card_remote_name">MoonCast : contrôler la musique</string>
+    <string name="card_remote_description">Ce réglage vous permet d’aller avec la télécommande sur l’encadré de la musique en bas de l’écran d’accueil, pour l’agrandir ou le cacher. Quand vous choisissez « Activer », le téléviseur affiche un avertissement qui parle d’observer ce que vous faites et de recueillir le texte que vous tapez ; c’est le même pour toutes les applis de ce menu. MoonCast sait sur quelle touche de la télécommande vous appuyez, mais seulement pendant que l’encadré est affiché. Le reste du temps, il sait quelle appli vient de s’ouvrir, uniquement pour savoir quand l’écran d’accueil est affiché. Il ne peut pas lire ce qui est écrit à l’écran, et il ne retient rien.</string>
+</resources>

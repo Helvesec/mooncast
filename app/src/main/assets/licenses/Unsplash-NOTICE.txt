@@ -1,0 +1,20 @@
+Unsplash License
+https://unsplash.com/license
+As read on 2026-11-25.
+
+The coast and aurora photographs carry this licence.
+It is not a free licence. This is a summary, not the licence text.
+
+The copyright permission is worldwide, irrevocable and nonexclusive. It
+allows downloading, copying, modifying, distributing, performing and using
+images from Unsplash without charge, including commercially. Neither
+permission nor attribution to the photographer or Unsplash is required.
+The licence page forbids selling an image without significant modification
+and compiling images to reproduce a similar or competing service.
+
+For the separate service conditions, see https://unsplash.com/terms,
+particularly sections 5 and 8.
+
+The photographers and source images are named in OtherLandscapes-CREDITS.txt.
+The lake and waterfall are under CC0 1.0, as recorded in
+LakeLandscape-CREDIT.txt and WaterfallLandscape-CREDIT.txt.

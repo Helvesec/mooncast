@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hud_quality">Quality</string>
+    <string name="hud_auto">Auto</string>
+    <string name="hud_numbered_track">Track %1$d</string>
+</resources>

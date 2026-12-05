@@ -1,0 +1,10 @@
+The font used for video titles in MoonCast
+res/font/bebas_neue.ttf
+
+Font: Bebas Neue Regular, version 2.000, by Ryoichi Tsunekawa (Dharma Type).
+Source: https://github.com/dharmatype/Bebas-Neue
+Licence: SIL Open Font License, Version 1.1, whose whole text is BebasNeue-OFL.txt
+beside this file.
+
+The file is unchanged: TrueType, 61,400 bytes.
+SHA-256 08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73.

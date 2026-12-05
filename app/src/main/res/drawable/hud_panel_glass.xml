@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The glass of the side panel of the HUD (values/hud_panel.xml). Its see-through fill
+     gives an outline that casts no shadow: the panel casts the shadow of its elevation
+     through an outline of its own (HudCaptionPanel.GlassOutline). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/hud_panel_corner" />
+    <gradient
+        android:angle="270"
+        android:endColor="@color/hud_panel_bottom"
+        android:startColor="@color/hud_panel_top" />
+    <stroke
+        android:width="@dimen/hud_panel_rim_width"
+        android:color="@color/hud_panel_rim" />
+</shape>
