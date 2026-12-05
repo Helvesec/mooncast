@@ -12,7 +12,7 @@ FENCED_BLOCK = re.compile(r"^(`{3,}|~{3,})([^\n]*)\n(.*?)^\1[ \t]*$",
 BRAND_IMAGES = {
     "docs/img/mooncast-wordmark.svg": r"\bmooncast\b",
 }
-MUSIC_SCREEN = "docs/img/musique-en-1920.webp"
+MUSIC_SCREEN = "docs/img/musique-en-720.gif"
 MUSIC_PHOTO = ("https://commons.wikimedia.org/wiki/"
                "File:Milky_Way_over_Spatter_Cones_(36257762063).jpg")
 

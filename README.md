@@ -45,10 +45,10 @@ MoonCast is a free AirPlay receiver for **Android TV and Google TV**. Send music
 DRM-protected video is unsupported. See the [website](https://mooncast.dev/en/#installer) for the current usage and installation information.
 
 <p align="center">
-  <img src="docs/img/musique-en-1920.webp" width="720" alt="MoonCast full-screen music player on Android TV with album art and playback controls">
+  <img src="docs/img/musique-en-720.gif" width="720" alt="MoonCast full-screen music player on Android TV as the album cover rotates into view">
 </p>
 <p align="center">
-  <sub>Album cover and background use <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_over_Spatter_Cones_(36257762063).jpg">Milky Way over Spatter Cones</a> by NPS / Jacob W. Frank (public domain).</sub>
+  <sub>Album cover: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_over_Spatter_Cones_(36257762063).jpg">Milky Way over Spatter Cones</a> by NPS / Jacob W. Frank (public domain). Opening background: Boathouse on a mountain lake by Luca Bravo (CC0 1.0), bundled with the app.</sub>
 </p>
 
 <a id="get-started"></a>
