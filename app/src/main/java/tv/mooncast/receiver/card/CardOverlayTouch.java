@@ -1,9 +1,11 @@
 package tv.mooncast.receiver.card;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.hardware.input.InputManager;
 import android.os.Build;
 import android.view.WindowManager;
+import tv.mooncast.receiver.R;
 
 /** Input policy for the glass and shadow of a card over another app. */
 final class CardOverlayTouch {
@@ -21,16 +23,18 @@ final class CardOverlayTouch {
         if (Build.VERSION.SDK_INT < 31) {
             return new CardOverlayTouch(CardLayers.SHADE_WINDOW_ALPHA, 1);
         }
-        return forObscuringLimit(context.getSystemService(InputManager.class)
-                .getMaximumObscuringOpacityForTouch());
+        float shadeColorAlpha = Color.alpha(context.getColor(R.color.card_glass_shadow)) / 255f;
+        float limit = context.getSystemService(InputManager.class)
+                .getMaximumObscuringOpacityForTouch();
+        return forObscuringLimit(limit, shadeColorAlpha);
     }
 
-    static CardOverlayTouch forObscuringLimit(float limit) {
-        // Android combines both window alphas as 1 - (1 - glass) * (1 - shadow), even where
-        // the shadow's pixels are transparent. Keep a fixed shadow share across placement
-        // updates so a change to the glass needs no separately ordered shadow transaction.
+    static CardOverlayTouch forObscuringLimit(float limit, float shadeColorAlpha) {
+        // Both passive windows count toward the touch limit, even at transparent pixels.
+        // Reserve enough window alpha to draw the shadow color without clipping its gain.
+        // Keep that share across placements, leaving half the budget for glass at low limits.
         float budget = Math.max(0, limit - 0.001f);
-        float shadow = budget / 3;
+        float shadow = Math.min(shadeColorAlpha, budget / 2);
         return new CardOverlayTouch(shadow, (budget - shadow) / (1 - shadow));
     }
 
