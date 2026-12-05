@@ -43,12 +43,27 @@ public class BubblePlacementWiringTest {
             assertTrue(host, source.contains("new CornerPlace(resources, window, card, changes)"));
             assertTrue(host, source.contains("corner.follow(context)"));
             assertTrue(host, source.contains("corner.stop();"));
+            assertTrue(host, source.contains("corner.shown();"));
+            assertTrue(host, source.contains("corner.leave();"));
         }
         String corner = source("CornerPlace");
         assertTrue(corner.contains("preferred = this::prefer"));
         assertTrue(corner.contains("placement.attach(preferred)"));
         assertTrue(corner.contains("placement.detach(preferred)"));
         assertTrue(corner.contains("if (placement != null) placement.reapply()"));
+        assertTrue(corner.contains("placement.shown(preferred, this::removeNow);"));
+        assertTrue(corner.contains("private void removeNow() { stop(); window.removeNow(); }"));
+        assertTrue(corner.contains("window.leave(() -> hub.gone(preferred));"));
+    }
+
+    @Test public void thePlacementScopeFinishesAnOverlappingDepartureBeforePlacingAnotherCard()
+            throws Exception {
+        String hub = source("BubblePlacementHub");
+        int attach = hub.indexOf("void attach(");
+        int finish = hub.indexOf("finishDeparture();", attach);
+        int place = hub.indexOf("requests.reapply();", attach);
+        assertTrue("The preceding overlay must already be gone at the next placement",
+                attach >= 0 && finish > attach && place > finish);
     }
 
     @Test public void onlyExternalWindowEventsEndTheLauncherPreference() throws Exception {

@@ -77,6 +77,44 @@ public class BubblePlacementHubTest {
         r.hub.detach(replacement); assertNotNull(r.token.death);
     }
 
+    @Test public void aDepartingWindowIsFinishedBeforeItsReplacementGetsThePlacement() {
+        Rig r = new Rig();
+        List<String> events = new ArrayList<>();
+        r.hub.attach(r.view);
+        r.hub.shown(r.view, () -> {
+            events.add("old removed");
+            r.hub.gone(r.view);
+        });
+        r.hub.detach(r.view);
+        assertTrue(events.isEmpty()); // An unopposed departure can still animate.
+        BubblePlacementRequests.Sink replacement = region -> events.add("next placed");
+        r.hub.attach(replacement);
+        assertEquals(List.of("old removed", "next placed"), events);
+    }
+
+    @Test public void aRefusedReplacementRestoresThePreviousWindowAndItsPlacement() {
+        Rig r = new Rig();
+        List<String> events = new ArrayList<>();
+        r.hub.attach(r.view);
+        r.hub.shown(r.view, () -> events.add("previous removed"));
+        r.request(); r.advance(0);
+        BubblePlacementRequests.Sink replacement = region -> events.add("next placed");
+        r.hub.attach(replacement);
+        r.last = null;
+        r.hub.detach(replacement);
+        assertSame(AREA, r.last);
+        assertEquals(List.of("next placed"), events);
+
+        r.hub.attach(replacement);
+        r.hub.shown(replacement, () -> events.add("next removed"));
+        r.hub.detach(r.view);
+        r.hub.gone(r.view);
+        r.hub.detach(replacement);
+        r.hub.attach(r.view);
+        assertEquals(List.of("next placed", "next placed", "previous removed", "next removed"),
+                events);
+    }
+
     @Test public void callerDeathClearsTheWindowAndStopsPolling() {
         Rig r = new Rig(); r.hub.attach(r.view); r.request(); r.advance(0);
         r.token.alive = false; r.token.death.run(); r.advance(1);

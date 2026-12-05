@@ -89,6 +89,15 @@ final class CornerPlace implements ComponentCallbacks {
         app.registerComponentCallbacks(this);
     }
 
+    void shown() {
+        placement.shown(preferred, this::removeNow);
+    }
+
+    private void removeNow() {
+        stop();
+        window.removeNow();
+    }
+
     /** The card is taken away: no more places. */
     void stop() {
         if (followed == null) return;
@@ -96,6 +105,13 @@ final class CornerPlace implements ComponentCallbacks {
         placement = null;
         followed.unregisterComponentCallbacks(this);
         followed = null;
+    }
+
+    void leave() {
+        BubblePlacementHub hub = placement;
+        if (hub == null) return;
+        stop();
+        window.leave(() -> hub.gone(preferred));
     }
 
     @Override public void onConfigurationChanged(Configuration changed) {

@@ -68,6 +68,10 @@ direction. The existing remote playback controls apply to both forms. When a req
 withdrawn or revoked, the overlay returns to the ordinary bubble. Malformed requests
 leave the previous valid request in effect.
 
+Both forms pass touches through to the app underneath while using a launcher placement
+and while returning to the default corner. The ordinary bubble at its default position
+keeps its own touch controls.
+
 Ordinary bubble moves use the existing 250 ms ease-out movement and respect Android's
 animation duration setting. An AirPlay card takes its new position and dimensions in the
 same window update. The glass and its separate shadow follow the same bounds.

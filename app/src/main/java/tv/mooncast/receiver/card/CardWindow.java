@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.SystemClock;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -14,7 +13,6 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
-import java.lang.reflect.Method;
 import tv.mooncast.receiver.LogcatLog;
 import tv.mooncast.receiver.R;
 
@@ -69,6 +67,7 @@ public final class CardWindow {
     private final CardSizeChange sizeChange;
     private final CardPreparedEntry preparedEntry;
     private final BubblePlace bubblePlace;
+    private final CardOverlayTouch overlayTouch;
     private float cornerLeft, cornerBottom;
     private int bubbleHeight;
     private final CardShade shade;
@@ -120,6 +119,7 @@ public final class CardWindow {
         this.motion = new CardMotion(resources);
         bubblePlace = host == CardLayers.Host.OVER_APPS
                 ? new BubblePlace(new BubblePlace.AndroidMotion(), this::bubbleFrame) : null;
+        overlayTouch = bubblePlace == null ? null : CardOverlayTouch.forDevice(context);
         dialog = new CardDialog(context, ownGlass == null
                 ? R.style.CardWindowTheme : R.style.CardWindowBase, activity,
                 () -> { if (back != null) back.run(); });
@@ -142,10 +142,9 @@ public final class CardWindow {
         place.windowAnimations = 0;
         place.alpha = 0;
         place.setTitle(look.title);
-        playNoMoveOfItsOwn(place);
+        CardLayers.playNoMoveOfItsOwn(place);
         window.setAttributes(place);
-        shade.shape(look.corner, look.scale, host == CardLayers.Host.OVER_APPS
-                ? CardLayers.shadeGain(CardLayers.SHADE_WINDOW_ALPHA) : 1);
+        shade.shape(look.corner, look.scale, shadeGain());
         holder.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop,
                 oldRight, oldBottom) -> placed());
         if (host == CardLayers.Host.ACTIVITY) {
@@ -252,8 +251,7 @@ public final class CardWindow {
         int width = Math.round(window.getAttributes().width / holder.scale);
         holder.scale = scale;
         surface.scale(scale);
-        shade.shape(look.corner, scale, host == CardLayers.Host.OVER_APPS
-                ? CardLayers.shadeGain(CardLayers.SHADE_WINDOW_ALPHA) : 1);
+        shade.shape(look.corner, scale, shadeGain());
         setWidth(width);
         holder.requestLayout();
     }
@@ -317,6 +315,9 @@ public final class CardWindow {
         afterRemoval = gone;
         take(life.leave());
     }
+
+    /** Ends a departure before another overlay takes its place. */
+    public void removeNow() { take(CardLife.Step.REMOVE); }
 
     /**
      * Takes the card away without removing its windows, under another card of the app;
@@ -448,8 +449,16 @@ public final class CardWindow {
         down = Math.round(below);
         WindowManager.LayoutParams place = window.getAttributes();
         place.alpha = alpha;
+        if (overlayTouch != null) overlayTouch.apply(place, alpha, bubblePlace.passesTouch());
         place.y = CardLayers.windowY(host, restY, below);
         window.setAttributes(place);
+        if (shadeLaid) {
+            float shadeAlpha = alpha > 0 ? overlayTouch.shadeAlpha : 0;
+            if (shadePlace.alpha != shadeAlpha) {
+                shadePlace.alpha = shadeAlpha;
+                windows.updateViewLayout(shade, shadePlace);
+            }
+        }
         shade.setMove(alpha, below);
         if (alongside != null) alongside.frame(alpha, below);
     }
@@ -569,7 +578,7 @@ public final class CardWindow {
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, CardLayers.shadeFlags(),
                 PixelFormat.TRANSLUCENT);
         shadePlace.gravity = CardLayers.gravity(host);
-        shadePlace.alpha = CardLayers.SHADE_WINDOW_ALPHA;
+        shadePlace.alpha = 0;
         shadePlace.windowAnimations = 0;
         shadePlace.setTitle(look.title + " shadow");
         int[] room = shade.room();
@@ -579,21 +588,12 @@ public final class CardWindow {
         shadePlace.width = width + room[0] + room[2];
         shadePlace.height = glassHeight + room[1] + room[3];
         shade.setBox(room[0], room[1], room[0] + width, room[1] + glassHeight);
-        playNoMoveOfItsOwn(shadePlace);
+        CardLayers.playNoMoveOfItsOwn(shadePlace);
         windows.addView(shade, shadePlace);
         shadeLaid = true;
     }
 
-    /** Uses the app’s own motion on Android versions that expose this control. */
-    private static void playNoMoveOfItsOwn(WindowManager.LayoutParams place) {
-        if (!CardLayers.movedByTheAppAlone(Build.VERSION.SDK_INT)) return;
-        try {
-            Method tell = WindowManager.LayoutParams.class.getMethod("setCanPlayMoveAnimation",
-                    boolean.class);
-            tell.invoke(place, false);
-        } catch (ReflectiveOperationException | RuntimeException absent) {
-            Log.w(LogcatLog.TAG, "Android plays its own move on the windows of the card", absent);
-        }
+    private float shadeGain() {
+        return overlayTouch == null ? 1 : CardLayers.shadeGain(overlayTouch.shadeAlpha);
     }
-
 }

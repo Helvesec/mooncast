@@ -85,6 +85,7 @@ final class SoundCardWindow {
             corner.stop();
             return null;
         }
+        corner.shown();
         String sender = TrackInfo.clean(senderName.get());
         volumes.read(card);
         log.info("The card of the sound is laid over what is in front");
@@ -119,9 +120,8 @@ final class SoundCardWindow {
                 card.setOnClickListener(null);
                 card.setKeepScreenOn(false);
                 volumes.leave(card);
-                corner.stop();
                 changes.close();
-                window.leave(() -> { });
+                corner.leave();
             }
         };
     }

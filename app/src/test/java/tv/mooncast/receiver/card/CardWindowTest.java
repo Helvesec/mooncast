@@ -69,8 +69,19 @@ public class CardWindowTest {
                 + ".TYPE_APPLICATION_OVERLAY);"));
         String shade = body("private void layShade(");
         assertTrue(shade, shade.contains("CardLayers.shadeFlags()"));
-        assertTrue(shade, shade.contains("shadePlace.alpha = CardLayers.SHADE_WINDOW_ALPHA;"));
-        assertTrue(built, built.contains("CardLayers.shadeGain(CardLayers.SHADE_WINDOW_ALPHA)"));
+        assertTrue(shade, shade.contains("shadePlace.alpha = 0;"));
+        assertTrue(body("private void frame(").contains(
+                "float shadeAlpha = alpha > 0 ? overlayTouch.shadeAlpha : 0;"));
+        assertTrue(body("private float shadeGain(").contains(
+                "CardLayers.shadeGain(overlayTouch.shadeAlpha)"));
+    }
+
+    @Test public void aLauncherPlacedCardPublishesItsPassThroughPolicyWithEachFrame()
+            throws Exception {
+        String frame = body("private void frame(");
+        int policy = frame.indexOf("overlayTouch.apply(place, alpha, bubblePlace.passesTouch());");
+        assertTrue("the glass and its shadow must share the touch opacity budget",
+                policy >= 0 && frame.indexOf("window.setAttributes(place);") > policy);
     }
 
     /**
@@ -207,9 +218,9 @@ public class CardWindowTest {
         int shadeTold = laid.indexOf("playNoMoveOfItsOwn(shadePlace);");
         assertTrue(laid, shadeTold > 0
                 && laid.indexOf("windows.addView(shade, shadePlace);") > shadeTold);
-        String tell = body("private static void playNoMoveOfItsOwn(");
+        String tell = CardSource.body("CardLayers", "static void playNoMoveOfItsOwn(");
         assertTrue(tell, tell.contains(
-                "if (!CardLayers.movedByTheAppAlone(Build.VERSION.SDK_INT)) return;"));
+                "if (!movedByTheAppAlone(Build.VERSION.SDK_INT)) return;"));
         assertTrue(tell, tell.contains("WindowManager.LayoutParams.class.getMethod("
                 + "\"setCanPlayMoveAnimation\", boolean.class); tell.invoke(place, false);"));
         assertTrue(tell, tell.contains("catch (ReflectiveOperationException | RuntimeException"));
@@ -280,8 +291,7 @@ public class CardWindowTest {
         assertTrue(CardSource.body("CardWindowSurface", "void scale(")
                 .contains("CardGlass.Form.WINDOW, scale);"));
         assertTrue(scaled, scaled.contains("surface.scale(scale); "
-                + "shade.shape(look.corner, scale, host == CardLayers.Host.OVER_APPS "
-                + "? CardLayers.shadeGain(CardLayers.SHADE_WINDOW_ALPHA) : 1); setWidth(width);"));
+                + "shade.shape(look.corner, scale, shadeGain()); setWidth(width);"));
         assertTrue(scaled, scaled.contains("holder.scale = scale;"));
     }
 

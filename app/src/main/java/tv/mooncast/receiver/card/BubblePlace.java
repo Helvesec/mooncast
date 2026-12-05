@@ -16,7 +16,7 @@ final class BubblePlace {
     private final Motion motion;
     private final Frame frame;
     private BubbleRegion region;
-    private boolean initialized, closed, selected;
+    private boolean initialized, closed, selected, passesTouch;
     private int x, y, targetX, targetY, generation;
     private int offsetX, offsetY;
 
@@ -26,6 +26,8 @@ final class BubblePlace {
     }
 
     void region(BubbleRegion region) { this.region = region; }
+
+    boolean passesTouch() { return passesTouch; }
 
     void place(int screenWidth, int screenHeight, int width, int height,
             int defaultX, int defaultY, boolean animate) {
@@ -73,6 +75,8 @@ final class BubblePlace {
     private void draw(int left, int top) {
         x = left;
         y = top;
+        // Keep the window passive on its way back until it is in the receiver's own corner.
+        passesTouch = selected || (passesTouch && (x != targetX || y != targetY));
         frame.at(left, top);
     }
 

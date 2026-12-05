@@ -1,12 +1,15 @@
 package tv.mooncast.receiver.card;
 
 import android.annotation.SuppressLint;
+import android.os.Build;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.WindowManager;
+import java.lang.reflect.Method;
+import tv.mooncast.receiver.LogcatLog;
 
 /**
- * How the windows of a card are laid, without Android: it takes from Android its constants
- * alone. {@link CardWindow} lays them.
+ * How the windows of a card are laid. {@link CardWindow} lays them.
  *
  * <p>A card is two layers. The glass is a window of its own, just as large as the card, its
  * background the glass in the form of a window ({@link CardGlass.Form#WINDOW}): Android blurs
@@ -23,11 +26,7 @@ public final class CardLayers {
         OVER_APPS
     }
 
-    /**
-     * How opaque the window of the shadow of a card laid over the other apps is: no more than
-     * Android lets a window that lets the touches through be, from Android 12 on; it would
-     * otherwise lower it to that. Its shadow is drawn the more opaque for it.
-     */
+    /** Window opacity of the overlay shadow before Android 12. */
     public static final float SHADE_WINDOW_ALPHA = 0.8f;
 
     /**
@@ -44,9 +43,8 @@ public final class CardLayers {
     /**
      * The flags of the window of the glass. In a screen of the app, a card with buttons takes
      * the keys, and a card without lets them to its screen. Over the other apps the card
-     * never takes the focus, which stays with the app under it, but it takes the touches
-     * that fall on it: from Android 12 on, a window that lets them through is drawn at 80 %
-     * at most, and the glass would let the app under it show through its words.
+     * never takes the focus. {@link CardOverlayTouch} changes whether it receives touch
+     * as the overlay moves between its own corner and a launcher placement.
      *
      * @throws IllegalArgumentException for a card over the other apps that would take the keys
      */
@@ -87,6 +85,18 @@ public final class CardLayers {
         return sdk >= FIRST_SDK_WITHOUT_OWN_MOVES;
     }
 
+    /** Uses the app's own motion on Android versions that expose this control. */
+    static void playNoMoveOfItsOwn(WindowManager.LayoutParams place) {
+        if (!movedByTheAppAlone(Build.VERSION.SDK_INT)) return;
+        try {
+            Method tell = WindowManager.LayoutParams.class.getMethod("setCanPlayMoveAnimation",
+                    boolean.class);
+            tell.invoke(place, false);
+        } catch (ReflectiveOperationException | RuntimeException absent) {
+            Log.w(LogcatLog.TAG, "Android plays its own move on the windows of the card", absent);
+        }
+    }
+
     /** Where the window of the glass stands: in the middle of a screen, or from its bottom left. */
     @SuppressLint("RtlHardcoded") // The overlay is positioned in physical screen coordinates.
     public static int gravity(Host host) {
@@ -98,7 +108,7 @@ public final class CardLayers {
      * so that it shows as dark as it would in a whole one: 1.25 at 0.8.
      */
     public static float shadeGain(float windowAlpha) {
-        return 1 / windowAlpha;
+        return windowAlpha > 0 ? 1 / windowAlpha : 1;
     }
 
     /**

@@ -53,7 +53,7 @@ public class ClipCardWindowTest {
         assertTrue(lift.contains("if (lifted) return; lifted = true;"));
         int disconnected = lift.indexOf("CardRemoteLink.ON_MAIN.lifted(remote);");
         int stopped = lift.indexOf("remote.lifted();");
-        int left = lift.indexOf("window.leave(");
+        int left = lift.indexOf("corner.leave();");
         assertTrue(disconnected > 0 && stopped > disconnected && left > stopped);
         assertTrue(lift.contains("card.setOnClickListener(null);"));
         assertTrue(lift.contains("card.setKeepScreenOn(false);"));

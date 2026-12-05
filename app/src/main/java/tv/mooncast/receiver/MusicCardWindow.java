@@ -85,6 +85,7 @@ final class MusicCardWindow {
             card.stopFollowing();
             return null;
         }
+        corner.shown();
         MusicCardKeys keys = new MusicCardKeys(context, main, music::onViewerKey,
                 music::onViewerCommand, () -> music.barAim().cancelSilence("ok"));
         // A clip heard alone has keys of its own, which pause it: see CardCover.
@@ -107,11 +108,10 @@ final class MusicCardWindow {
                 link.lifted(remote);
                 remote.lifted();
                 keys.close();
-                corner.stop();
                 changes.close();
                 card.stopFollowing();
                 volumes.leave(card);
-                window.leave(() -> { });
+                corner.leave();
             }
         };
     }

@@ -29,10 +29,9 @@ public class CardLayersTest {
     }
 
     /**
-     * Over the other apps the card takes no focus and lets the touches beside it through,
-     * but takes those that fall on it: with FLAG_NOT_TOUCHABLE, Android 12 draws it at 80 %.
+     * At its ordinary corner the overlay takes no focus and only receives touches on itself.
      */
-    @Test public void overTheOtherAppsTheGlassTakesTheTouchesThatFallOnIt() {
+    @Test public void atItsOrdinaryCornerTheGlassTakesTheTouchesThatFallOnIt() {
         int flags = CardLayers.glassFlags(CardLayers.Host.OVER_APPS, false);
         assertEquals(NOT_FOCUSABLE | NOT_TOUCH_MODAL | IN_SCREEN | NO_LIMITS, flags);
         for (CardLayers.Host host : CardLayers.Host.values()) {

@@ -7,12 +7,16 @@ import tv.mooncast.receiver.card.BubbleRegion;
 final class BubblePlacementHub {
     interface Home extends BubblePlacementRequests.Authority { String packageName(); }
     private static final long HOME_CHECK_MS = 500;
+    private record Laid(BubblePlacementRequests.Sink placement, Runnable remove) {}
+
     private final Home home;
     private final String ownPackage;
     private final BubblePlacementRequests.Queue queue;
     private final BubblePlacementRequests requests;
     private final Runnable check = this::checkHome;
     private BubblePlacementRequests.Sink bubble;
+    private Laid laid;
+    private boolean departing;
     private boolean preferred;
 
     BubblePlacementHub(Home home, String ownPackage, BubblePlacementRequests.Queue queue,
@@ -26,14 +30,37 @@ final class BubblePlacementHub {
     BubblePlacementRequests requests() { return requests; }
 
     void attach(BubblePlacementRequests.Sink shown) {
+        finishDeparture();
         bubble = shown;
         requests.reapply();
     }
 
+    /** Called only when Android has accepted the new windows. */
+    void shown(BubblePlacementRequests.Sink shown, Runnable remove) {
+        Laid old = laid;
+        laid = new Laid(shown, remove);
+        departing = false;
+        if (old != null) old.remove.run();
+    }
+
     void detach(BubblePlacementRequests.Sink removed) {
+        if (laid != null && laid.placement == removed) departing = true;
         if (bubble != removed) return;
-        bubble = null;
+        bubble = laid != null && !departing ? laid.placement : null;
         queue.remove(check);
+        if (bubble != null) requests.reapply();
+    }
+
+    void gone(BubblePlacementRequests.Sink removed) {
+        if (laid != null && laid.placement == removed) laid = null;
+    }
+
+    /** The opacity budget reserves room for one layer of glass and one shadow. */
+    private void finishDeparture() {
+        if (laid == null || !departing) return;
+        Laid old = laid;
+        laid = null;
+        old.remove.run();
     }
 
     void reapply() { requests.reapply(); }

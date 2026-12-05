@@ -36,7 +36,7 @@ public class MusicWindowsTest {
             assertTrue(name, window.contains(
                     "new CornerPlace(resources, window, card, changes); corner.place();"));
             assertTrue(name, window.contains("if (!window.show()) {"));
-            assertTrue(name, window.contains("window.leave(() -> { });"));
+            assertTrue(name, window.contains("corner.leave();"));
             assertFalse(name, window.contains("FloatingCard"));
         }
     }
@@ -62,13 +62,13 @@ public class MusicWindowsTest {
             int shown = window.indexOf("if (!window.show()) {");
             int followed = window.indexOf("corner.follow(context);");
             int stopped = window.indexOf("corner.stop();");
-            int left = window.indexOf("window.leave(() -> { });");
+            int left = window.indexOf("corner.leave();");
             assertTrue(name, placed > 0 && followed > placed && shown > followed);
             assertTrue(name, stopped > shown && left > stopped);
             assertTrue(name, window.contains("if (!window.show()) { corner.stop();"));
         }
         assertTrue(source("MusicCardWindow").contains(
-                "keys.close(); corner.stop(); changes.close(); card.stopFollowing();"));
+                "keys.close(); changes.close(); card.stopFollowing(); volumes.leave(card); corner.leave();"));
     }
 
     /**

@@ -64,12 +64,14 @@ public final class BubblePlaceTest {
     @Test public void aNewRequestAndItsWithdrawalStartAtTheCurrentFrame() {
         Rig rig = new Rig();
         rig.place(810, 232, false);
+        assertFalse(rig.place.passesTouch());
         rig.place.region(new BubbleRegion(.2f, .1f, .8f, .8f));
         rig.place(810, 232, true);
         assertEquals(96, rig.x);
         assertEquals(130, rig.y);
         BubblePlace.Frame retired = rig.frame;
         rig.atBottom(200, 400);
+        assertTrue(rig.place.passesTouch());
         rig.place.region(null);
         rig.place(810, 232, true);
         assertEquals(200, rig.fromX);
@@ -77,9 +79,12 @@ public final class BubblePlaceTest {
         retired.at(384, 740);
         assertEquals(200, rig.x);
         assertEquals(400, rig.y);
+        rig.atBottom(160, 350);
+        assertTrue(rig.place.passesTouch());
         rig.frame.at(rig.toX, rig.toY);
         assertEquals(96, rig.x);
         assertEquals(130, rig.y);
+        assertFalse(rig.place.passesTouch());
         rig.place.close();
         rig.frame.at(900, 900);
         assertEquals(96, rig.x);
@@ -110,9 +115,19 @@ public final class BubblePlaceTest {
         rig.place(frame.widthAt(1920), frame.heightAt(1080), true);
         assertEquals(384, rig.x);
         assertEquals(1080 - 702, rig.y);
+        assertTrue(rig.place.passesTouch());
         old.at(96, 720);
         assertEquals(384, rig.x);
         assertEquals(1080 - 702, rig.y);
+    }
+
+    @Test public void aRejectedPlacementKeepsTheDefaultCornerInteractive() {
+        Rig rig = new Rig();
+        rig.place.region(new BubbleRegion(.05f, .1f, .055f, .11f));
+        rig.place(810, 232, false);
+        assertEquals(96, rig.x);
+        assertEquals(130, rig.y);
+        assertFalse(rig.place.passesTouch());
     }
 
     @Test public void resizingAChosenRegionKeepsItsTopWithoutStartingAnotherMove() {
