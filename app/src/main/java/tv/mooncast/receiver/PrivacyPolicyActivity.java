@@ -1,5 +1,6 @@
 package tv.mooncast.receiver;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.net.Uri;
 import android.os.Bundle;
@@ -12,12 +13,14 @@ import android.webkit.WebViewClient;
 public final class PrivacyPolicyActivity extends Activity {
     private WebView page;
 
+    @SuppressLint("SetJavaScriptEnabled") // The policy decodes its contact in JavaScript. No native bridge is exposed.
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         Uri policy = Uri.parse(getString(R.string.privacy_policy_url));
         page = new WebView(this);
         page.getSettings().setAllowContentAccess(false);
         page.getSettings().setAllowFileAccess(false);
+        page.getSettings().setJavaScriptEnabled(true);
         page.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view,
                     WebResourceRequest request) {

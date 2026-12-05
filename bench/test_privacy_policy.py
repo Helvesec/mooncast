@@ -42,6 +42,11 @@ class PrivacyPolicyTest(unittest.TestCase):
                                r'answers\.cardOpened\(\);\s*\}\);',
                          'Returning from the policy should preserve the answers of the home card')
 
+    def test_webview_decodes_the_published_policy_contact(self):
+        policy = (JAVA / 'PrivacyPolicyActivity.java').read_text(encoding='utf-8')
+        self.assertIn('page.getSettings().setJavaScriptEnabled(true);', policy,
+                      'The published policy needs its email decoder in the TV WebView')
+
     def test_policy_uses_the_published_page_in_both_languages(self):
         for values, label, url in (
             ('values', 'Privacy policy', 'https://mooncast.dev/en/privacy/'),
