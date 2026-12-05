@@ -2,20 +2,24 @@ package tv.mooncast.receiver.bubble;
 
 import tv.mooncast.receiver.card.BubbleRegion;
 
-/** The fixed V1 wire fields. No caller-supplied class, Bundle, or Parcelable is decoded. */
+/** Fixed placement wire fields. No caller-supplied class, Bundle, or Parcelable is decoded. */
 public final class BubblePlacementWire {
     public static final String DESCRIPTOR = "tv.mooncast.receiver.bubble.IPlacementV1";
     public static final int VERSION = 1;
+    public static final int VERSION_WITH_SHAPE = 2;
+    public static final int SHAPE_BUBBLE = 0;
+    public static final int SHAPE_CARD = 1;
     public static final int REQUEST = 1;
     public static final int CLEAR = 2;
     public static final int MAX_BYTES = 1024;
     public static final int MAX_PACKAGE_CHARS = 200;
-    public static final int FRACTION_SCALE = 10_000;
+    public static final int FRACTION_SCALE = BubbleRegion.FRACTION_SCALE;
 
     public interface Input {
         int integer();
         String string();
         BubblePlacementRequests.Token token();
+        /** Unread bytes in the message. */
         int remaining();
     }
 
@@ -38,7 +42,8 @@ public final class BubblePlacementWire {
     public static Message read(int code, int bytes, Input input) {
         if (bytes < 0 || bytes > MAX_BYTES || (code != REQUEST && code != CLEAR)) return null;
         try {
-            if (input.integer() != VERSION) return null;
+            int version = input.integer();
+            if (version != VERSION && version != VERSION_WITH_SHAPE) return null;
             String packageName = input.string();
             if (!validPackage(packageName)) return null;
             BubblePlacementRequests.Token token = input.token();
@@ -49,9 +54,17 @@ public final class BubblePlacementWire {
                 int right = input.integer(), bottom = input.integer();
                 if (left < 0 || top < 0 || right > FRACTION_SCALE || bottom > FRACTION_SCALE
                         || left >= right || top >= bottom) return null;
+                BubbleRegion.Shape shape = BubbleRegion.Shape.BUBBLE;
+                if (version == VERSION_WITH_SHAPE) {
+                    // A Parcel can return zero for a missing integer, and zero is a valid shape.
+                    if (input.remaining() != Integer.BYTES) return null;
+                    int requested = input.integer();
+                    if (requested == SHAPE_CARD) shape = BubbleRegion.Shape.CARD;
+                    else if (requested != SHAPE_BUBBLE) return null;
+                }
                 region = new BubbleRegion(left / (float) FRACTION_SCALE,
                         top / (float) FRACTION_SCALE, right / (float) FRACTION_SCALE,
-                        bottom / (float) FRACTION_SCALE);
+                        bottom / (float) FRACTION_SCALE, shape);
             }
             return input.remaining() == 0 ? new Message(packageName, token, region) : null;
         } catch (RuntimeException malformed) {

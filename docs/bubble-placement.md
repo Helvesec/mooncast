@@ -1,8 +1,9 @@
-# Bubble placement contract, version 1
+# Bubble placement contract
 
 The launcher selected as Android's HOME app can suggest where MoonCast places its music
-bubble on the launcher's screen. Without a valid suggestion the bubble stays in its usual
-bottom-left corner. This contract changes placement only, not playback or the card's controls.
+bubble on the launcher's screen. With version 1 the overlay uses the ordinary bubble.
+Version 2 also lets the launcher choose the AirPlay card. Without a valid suggestion the
+ordinary bubble stays in its usual bottom-left corner.
 
 ## Trust and lifetime
 
@@ -49,17 +50,22 @@ layout direction and density. For example, `(500, 1500, 6000, 8500)` is the area
 60% of the screen width and 15% to 85% of its height.
 
 All coordinates must be within `0..10000`, with `left < right` and `top < bottom`. MoonCast
-rounds pixel edges inward. It uses the area's top-left corner only when the whole measured
-glass fits, at its ordinary size and the viewer's font scale. It never shrinks the text or
-card to make it fit. A valid area that is too small restores the default corner; malformed
-requests are ignored and do not replace a previous valid request. Size and screen changes
-recheck the fit. Leave room for the tallest bubble layout at the viewer's font scale; otherwise
-a track change may move the bubble between the requested area and the default corner. The
-ordinary shadow extends around the glass and follows it.
+rounds pixel edges inward. The ordinary bubble uses the area's top-left corner when the
+whole measured glass fits at its ordinary size and the viewer's font scale. Leave room
+for the tallest bubble layout at the viewer's font scale. A track change can move the
+bubble back to its default corner when the area becomes too small.
 
-Position changes use the card's existing 250 ms ease-out movement. The same glass window,
-system blur where available, smoked fallback and shadow move together. Android's animation
-duration setting applies, including disabled animations.
+The AirPlay card fills its requested frame as long as inward rounding leaves at least one
+pixel in each dimension. An empty pixel frame uses the ordinary bubble at its default
+corner. The card uses a note when the stream has no artwork and shows the times when they
+are known. Its header, artwork, playback mark and progress follow the receiver's layout
+direction. The existing remote playback controls apply to both forms. When a request is
+withdrawn or revoked, the overlay returns to the ordinary bubble. Malformed requests
+leave the previous valid request in effect.
+
+Ordinary bubble moves use the existing 250 ms ease-out movement and respect Android's
+animation duration setting. An AirPlay card takes its new position and dimensions in the
+same window update. The glass and its separate shadow follow the same bounds.
 
 ## Binder interface
 
@@ -77,22 +83,27 @@ Applications targeting Android 11 or later should declare package visibility:
 </queries>
 ```
 
-The descriptor is `tv.mooncast.receiver.bubble.IPlacementV1`. Transaction **1** requests an
-area; transaction **2** withdraws it. Both are synchronous Binder transactions (`flags = 0`)
-whose reply means only that the operation was queued, not that a bubble exists or fits.
+Both versions use the descriptor `tv.mooncast.receiver.bubble.IPlacementV1`. Transaction
+**1** requests an area. Transaction **2** withdraws it. Both are synchronous Binder
+transactions (`flags = 0`). Their reply describes the queue state. The receiver determines
+overlay visibility and fit when it processes the request.
 
 | Order | Parcel field | Value |
 |---|---|---|
 | 1 | `writeInterfaceToken` | `tv.mooncast.receiver.bubble.IPlacementV1` |
-| 2 | `writeInt` | Contract version `1` |
+| 2 | `writeInt` | Contract version `1` or `2` |
 | 3 | `writeString` | Calling application's package name, at most 200 characters |
 | 4 | `writeStrongBinder` | Non-null activity-lifetime token |
 | 5–8, request only | `writeInt` | Left, top, right, bottom in `0..10000` |
+| 9, version 2 request only | `writeInt` | `0` ordinary bubble, `1` AirPlay card |
 
 Read the reply with `readException()`, followed by `readInt()`: **1** means queued and **0**
 means ignored. Unknown versions, trailing fields, malformed fields, file descriptors and
-parcels larger than **1024 bytes** are refused. No Bundle or caller-supplied Parcelable is
-decoded. Unknown transaction codes are not handled.
+parcels larger than **1024 bytes** are refused. Other shape values are also refused.
+No Bundle or caller-supplied Parcelable is decoded. Unknown transaction codes are not
+handled. A launcher that supports older MoonCast builds can retry a refused V2 request
+with V1 while its activity is resumed. Withdrawal may use either supported version and
+always carries the activity's same token.
 
 Placement updates are limited to one accepted request every **250 ms**, at most four per
 second. Excess requests are ignored, not buffered for later movement. Only one request can

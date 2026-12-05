@@ -65,6 +65,24 @@ public final class BubbleContentChangeTest {
         assertEquals(1, rig.alpha, 0);
     }
 
+    @Test public void aThumbnailPaintsImmediatelyAndIgnoresThePreviousFrameCallback() {
+        Rig rig = new Rig();
+        rig.change.accept(() -> rig.words = "track change");
+        rig.fade.run();
+        rig.change.fixed(true);
+        assertEquals("track change", rig.words);
+        assertEquals(1, rig.alpha, 0);
+        rig.change.accept(() -> rig.words = "pause");
+        assertEquals("pause", rig.words);
+        rig.change.fixed(false);
+        rig.change.accept(() -> rig.paint("bubble"));
+        rig.commit();
+        assertEquals(0, rig.resizes);
+        rig.fade.run();
+        rig.commit();
+        assertEquals("bubble", rig.words);
+    }
+
     private static final class Rig implements BubbleContentChange.Surface {
         final BubbleContentChange change = new BubbleContentChange(this);
         final Queue<Runnable> draws = new ArrayDeque<>();
@@ -87,6 +105,7 @@ public final class BubbleContentChangeTest {
         }
         @Override public void fadeIn() { entries++; if (!animate) alpha = 1; }
         @Override public void stop() {}
+        @Override public void show() { alpha = 1; }
         void paint(String next) {
             assertEquals("new words cannot appear during the old measured frame", 0, alpha, 0);
             words = next;

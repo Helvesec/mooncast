@@ -201,11 +201,7 @@ public final class CardWindow {
         window.setAttributes(place);
     }
 
-    /**
-     * Lays the card from the bottom left corner of the screen, its glass {@code glassWidth}
-     * wide, {@code leftShare} of the width from the left, {@code bottomShare} of the height
-     * from the bottom.
-     */
+    /** Places ordinary overlay glass relative to the bottom-left corner. */
     public void placeFromCorner(int glassWidth, float leftShare, float bottomShare) {
         cornerLeft = leftShare;
         cornerBottom = bottomShare;
@@ -218,6 +214,18 @@ public final class CardWindow {
         if (bubblePlace == null) throw new IllegalStateException("not an overlay card");
         bubblePlace.region(region);
         placeBubble(window.getAttributes().width, holder.height());
+    }
+
+    /** Submits the new shape’s width and position using its natural (possibly fixed) height. */
+    public void placeOverlay(BubbleRegion region, int width) {
+        bubblePlace.region(region);
+        holder.wantedWidth = width;
+        sizeChange.cancel(true);
+        WindowManager.LayoutParams place = window.getAttributes();
+        place.width = width;
+        place.height = WindowManager.LayoutParams.WRAP_CONTENT;
+        placeBubble(width, holder.desiredHeight());
+        holder.requestLayout();
     }
 
     private void placeBubble(int width, int height) {
@@ -530,10 +538,7 @@ public final class CardWindow {
         shade.setBox(room[0], room[1], room[0] + width, room[1] + height);
     }
 
-    /**
-     * Logs where the window of the glass rests, when CardRestNote says it is to be said; looks
-     * again once a place waiting to be said has held, should nothing draw the window before.
-     */
+    /** Logs settled glass bounds. */
     private void noteRest() {
         View root = window.getDecorView();
         boolean resting = life.state() == CardLife.State.IN
@@ -579,12 +584,7 @@ public final class CardWindow {
         shadeLaid = true;
     }
 
-    /**
-     * Tells Android to play no move of its own on the window laid with {@code place}, where
-     * {@link CardLayers#movedByTheAppAlone} says it can be told. Reached by its name: Android 11
-     * does not have it, and the check of the build (bench/api-level.py) refuses a direct call.
-     * Not found, Android plays its move, as before.
-     */
+    /** Uses the app’s own motion on Android versions that expose this control. */
     private static void playNoMoveOfItsOwn(WindowManager.LayoutParams place) {
         if (!CardLayers.movedByTheAppAlone(Build.VERSION.SDK_INT)) return;
         try {

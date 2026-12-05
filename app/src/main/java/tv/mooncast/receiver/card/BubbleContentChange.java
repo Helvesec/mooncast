@@ -12,12 +12,15 @@ public final class BubbleContentChange implements Consumer<Runnable> {
         void resize(Runnable paint, Runnable done);
         void fadeIn();
         void stop();
+        void show();
     }
 
     private final Surface surface;
     private Runnable pending;
     private boolean changing;
     private boolean closed;
+    private boolean fixed;
+    private int generation;
 
     public BubbleContentChange(View view, CardWindow window) {
         this(new AndroidSurface(view, window));
@@ -27,19 +30,35 @@ public final class BubbleContentChange implements Consumer<Runnable> {
 
     @Override public void accept(Runnable paint) {
         if (closed) return;
+        if (fixed) { paint.run(); return; }
         pending = paint;
         if (changing) return;
         changing = true;
-        surface.fadeOut(() -> surface.afterDraw(this::resize));
+        int cycle = generation;
+        surface.fadeOut(() -> surface.afterDraw(() -> resize(cycle)));
     }
 
-    private void resize() {
-        if (closed) return;
+    /** With fixed bounds the latest words can be drawn immediately. */
+    public void fixed(boolean fixed) {
+        if (this.fixed == fixed || closed) return;
+        this.fixed = fixed;
+        if (!fixed) return;
+        generation++;
+        changing = false;
+        surface.stop();
+        surface.show();
+        Runnable paint = pending;
+        pending = null;
+        if (paint != null) paint.run();
+    }
+
+    private void resize(int cycle) {
+        if (closed || cycle != generation) return;
         Runnable paint = pending;
         pending = null;
         surface.resize(paint, () -> surface.afterDraw(() -> {
-            if (closed) return;
-            if (pending != null) resize();
+            if (closed || cycle != generation) return;
+            if (pending != null) resize(cycle);
             else {
                 changing = false;
                 surface.fadeIn();
@@ -88,5 +107,7 @@ public final class BubbleContentChange implements Consumer<Runnable> {
             stop();
             moving = motion.enter((alpha, below) -> view.setAlpha(alpha), view.getAlpha());
         }
+
+        @Override public void show() { view.setAlpha(1); }
     }
 }

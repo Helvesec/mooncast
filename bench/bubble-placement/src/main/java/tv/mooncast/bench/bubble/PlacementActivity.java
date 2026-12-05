@@ -23,6 +23,7 @@ import java.util.concurrent.Executors;
 public final class PlacementActivity extends Activity {
     private static final String TAG = "BubblePlacementBench";
     private static final int[] PREFERRED = {500, 1500, 6000, 8500};
+    private static final int[] CARD_REGION = {5000, 1500, 8800, 6300};
     private final IBinder activityLifetime = new Binder();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService calls = Executors.newSingleThreadExecutor();
@@ -50,13 +51,14 @@ public final class PlacementActivity extends Activity {
         int padding = dp(28);
         column.setPadding(padding, padding, padding, padding);
         TextView title = new TextView(this);
-        title.setText("Bubble placement V1 — emulator fixture");
+        title.setText("Bubble placement — emulator fixture");
         title.setTextSize(24);
         column.addView(title);
         status = new TextView(this);
         status.setTextSize(18);
         column.addView(status);
         button(column, "Request upper-left area", () -> send("Request", PREFERRED));
+        button(column, "Request AirPlay card (V2)", () -> send("Card", CARD_REGION, false, true));
         button(column, "Withdraw area", () -> send("Clear", null));
         button(column, "Too small: use the default corner",
                 () -> send("Small", new int[] {500, 1500, 600, 1600}));
@@ -66,7 +68,7 @@ public final class PlacementActivity extends Activity {
         button(column, "Open Settings (withdraw on pause)", this::openSettings);
         button(column, "Violate lifecycle: request 3 s after opening Settings", () -> {
             if (delayed != null) main.removeCallbacks(delayed);
-            delayed = () -> send("Deliberate background request", PREFERRED, true);
+            delayed = () -> send("Deliberate background request", PREFERRED, true, false);
             main.postDelayed(delayed, 3000);
             openSettings();
         });
@@ -102,10 +104,10 @@ public final class PlacementActivity extends Activity {
     }
 
     private void send(String action, int[] region) {
-        send(action, region, false);
+        send(action, region, false, false);
     }
 
-    private void send(String action, int[] region, boolean deliberateBackground) {
+    private void send(String action, int[] region, boolean deliberateBackground, boolean card) {
         IBinder binder = service;
         if (binder == null) { say(action + ": not connected"); return; }
         calls.execute(() -> {
@@ -115,7 +117,7 @@ public final class PlacementActivity extends Activity {
             }
             try {
                 boolean queued = PlacementClient.send(binder, getPackageName(),
-                        activityLifetime, region);
+                        activityLifetime, region, card);
                 say(action + (queued ? ": queued (not a promise of placement)" : ": ignored"));
             } catch (Exception failed) {
                 say(action + ": " + failed.getClass().getSimpleName());

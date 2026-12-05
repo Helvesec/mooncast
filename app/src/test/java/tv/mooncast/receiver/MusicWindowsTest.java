@@ -34,7 +34,7 @@ public class MusicWindowsTest {
                     + "card, new CardWindow.Look( glass.corner(), "
                     + "1, false, \"MoonCast card\"), glass);"));
             assertTrue(name, window.contains(
-                    "CornerPlace corner = new CornerPlace(resources, window); corner.place();"));
+                    "new CornerPlace(resources, window, card, changes); corner.place();"));
             assertTrue(name, window.contains("if (!window.show()) {"));
             assertTrue(name, window.contains("window.leave(() -> { });"));
             assertFalse(name, window.contains("FloatingCard"));
@@ -49,7 +49,7 @@ public class MusicWindowsTest {
      */
     @Test public void theCardsOverTheOtherAppsAreLaidAgainWhenTheScreenTurns() throws Exception {
         String corner = source("CornerPlace");
-        assertTrue(corner.contains("window.placeFromCorner(glass, left, "
+        assertTrue(corner.contains("window.placeFromCorner(cornerWidth(), left, "
                 + "resources.getFraction(R.fraction.card_audio_bottom, 1, 1));"));
         assertTrue(corner.contains("int screen = resources.getDisplayMetrics().widthPixels;"));
         assertTrue(corner.contains("app.registerComponentCallbacks(this);"));

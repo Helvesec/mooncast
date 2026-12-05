@@ -16,13 +16,18 @@ class BubblePlacementContractTest(unittest.TestCase):
         client = (JAVA / "PlacementClient.java").read_text()
         wire = (ROOT / "app/src/main/java/tv/mooncast/receiver/bubble/"
                 "BubblePlacementWire.java").read_text()
-        for name in ("DESCRIPTOR", "VERSION", "REQUEST", "CLEAR"):
+        for name in ("DESCRIPTOR", "VERSION", "VERSION_WITH_SHAPE", "SHAPE_CARD",
+                     "REQUEST", "CLEAR"):
             expression = rf"\b{name}\s*=\s*([^;]+);"
-            self.assertEqual(re.search(expression, wire).group(1),
-                             re.search(expression, client).group(1), name)
-        fields = ("writeInterfaceToken(DESCRIPTOR)", "writeInt(VERSION)",
+            wire_value = re.search(expression, wire)
+            client_value = re.search(expression, client)
+            self.assertIsNotNone(wire_value, name)
+            self.assertIsNotNone(client_value, name)
+            self.assertEqual(wire_value.group(1), client_value.group(1), name)
+        fields = ("writeInterfaceToken(DESCRIPTOR)", "writeInt(card ? VERSION_WITH_SHAPE : VERSION)",
                   "writeString(packageName)", "writeStrongBinder(activityLifetime)",
-                  "for (int edge : region) data.writeInt(edge)", "service.transact(",
+                  "for (int edge : region) data.writeInt(edge)",
+                  "if (card) data.writeInt(SHAPE_CARD)", "service.transact(",
                   "reply.readException()", "reply.readInt() == 1")
         positions = [client.index(field) for field in fields]
         self.assertEqual(sorted(positions), positions)
@@ -66,6 +71,7 @@ class BubblePlacementContractTest(unittest.TestCase):
         self.assertIn("newSingleThreadExecutor()", activity)
         self.assertIn("volatile boolean resumed", activity)
         self.assertIn("region != null && !resumed && !deliberateBackground", activity)
+        self.assertIn('send("Card", CARD_REGION, false, true)', activity)
 
     def test_documentation_does_not_promise_hostile_foreground_verification(self):
         contract = (ROOT / "docs/bubble-placement.md").read_text()

@@ -76,7 +76,7 @@ final class MusicCardWindow {
         BubbleContentChange changes = new BubbleContentChange(card, window);
         card.resizeWith(changes);
         card.follow(music, soundArrives, false, DeviceWord.of(drawn));
-        CornerPlace corner = new CornerPlace(resources, window);
+        CornerPlace corner = new CornerPlace(resources, window, card, changes);
         corner.place();
         // Choose the launcher area before show() measures the glass and starts its entry.
         corner.follow(context);
@@ -93,6 +93,7 @@ final class MusicCardWindow {
         LaidCardRemote remote = new LaidCardRemote(card::mark, main::postDelayed,
                 () -> !music.takesPlayPause(), orders, log,
                 ViewConfiguration.getKeyRepeatTimeout(), android.os.SystemClock::uptimeMillis);
+        remote.mirrorBar(card::mirroredThumbnail);
         link.laid(remote);
         log.info("The card of the music is laid over what is in front");
         return new NowPlaying.Screen() {

@@ -99,6 +99,22 @@ public final class BubblePlaceTest {
         assertEquals(1458, rig.toY);
     }
 
+    @Test public void aThumbnailOwnsItsExactFrameEvenDuringAMoveToTheSameCorner() {
+        Rig rig = new Rig();
+        rig.place(810, 232, false);
+        rig.place.region(new BubbleRegion(.20f, .15f, .70f, .65f));
+        rig.place(810, 232, true);
+        BubblePlace.Frame old = rig.frame;
+        BubbleRegion frame = new BubbleRegion(.20f, .15f, .70f, .65f, BubbleRegion.Shape.CARD);
+        rig.place.region(frame);
+        rig.place(frame.widthAt(1920), frame.heightAt(1080), true);
+        assertEquals(384, rig.x);
+        assertEquals(1080 - 702, rig.y);
+        old.at(96, 720);
+        assertEquals(384, rig.x);
+        assertEquals(1080 - 702, rig.y);
+    }
+
     @Test public void resizingAChosenRegionKeepsItsTopWithoutStartingAnotherMove() {
         Rig rig = new Rig();
         rig.place.region(new BubbleRegion(.1f, 0, .8f, .8f));

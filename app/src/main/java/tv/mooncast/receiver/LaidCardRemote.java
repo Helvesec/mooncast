@@ -74,6 +74,7 @@ final class LaidCardRemote implements CardRemoteLink.Card {
     private int heldRepeats;
     private long heldEventMs;
     private final long firstRepeatMs;
+    private BooleanSupplier mirroredBar = () -> false;
 
     /**
      * @param marks where the card draws the mark of the stop that has the remote
@@ -116,6 +117,8 @@ final class LaidCardRemote implements CardRemoteLink.Card {
         return remote.holds();
     }
 
+    void mirrorBar(BooleanSupplier mirroredBar) { this.mirroredBar = mirroredBar; }
+
     @Override public void take() {
         remote.take();
     }
@@ -137,7 +140,8 @@ final class LaidCardRemote implements CardRemoteLink.Card {
             heldRepeats = 0;
             heldEventMs = atMs;
         }
-        CardRemote.Answer answer = remote.key(code, down, repeats, atMs, heardAlone);
+        CardRemote.Answer answer = remote.key(code, down, repeats, atMs, heardAlone,
+                mirroredBar.getAsBoolean());
         carryOut(answer.act, heardAlone, repeats, atMs);
         return answer.kept;
     }

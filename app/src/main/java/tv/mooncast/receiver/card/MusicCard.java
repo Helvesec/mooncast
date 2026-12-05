@@ -5,20 +5,20 @@ import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Outline;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import tv.mooncast.receiver.R;
@@ -37,26 +37,9 @@ import tv.mooncast.receiver.volume.VolumeColumn;
 import tv.mooncast.receiver.volume.VolumeFace;
 import tv.mooncast.receiver.volume.VolumeShown;
 
-/**
- * The card of the music (res/layout/music_card.xml), in the glass of the cards: what
- * {@link MusicFace} says of the track that plays, read from {@link NowPlaying}. The same
- * card is the window the service lays over other apps once the viewer leaves the music
- * screen, and the middle of a sound-by-address screen as a view. The music screen draws
- * its own composition ({@link MusicScreenView}) from the same face and state words.
- *
- * <p>While it follows the music and is in a window, it moves the position of the track on
- * every half second, as the screen of the music always did, and keeps the device awake
- * while sound arrives: a television that sleeps by its own rules while the sender is
- * paused finds the card again when it wakes. Nothing in it takes the focus.
- *
- * <p>Laid over the other apps, it also shows the volume its sender sets, as
- * {@link CardVolume} says, for as long as {@link VolumeFace} is told a level; and, while it
- * holds the remote, the mark of the stop that has it ({@link #mark}): a mark drawn, as the
- * HUD of a video draws its focus, with no view of it taking the focus of Android.
- */
+/** The overlay and sound-by-address card, with playback from {@link NowPlaying}. */
 public final class MusicCard extends LinearLayout implements VolumeFace {
     private static final long TICK_MS = 500;
-    private static final float THE_WHOLE = 1f;
     /** The halo of a mark, lit and still: the card is no tile that breathes. */
     private static final float STILL = HaloPulse.light(0, 0);
 
@@ -101,6 +84,8 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
     private MusicCardGlassDrawable bubbleGlass;
     private MusicBubbleLayout bubbleLayout;
     private MusicCardRows rows;
+    private MusicThumbnail thumbnail;
+    private int thumbnailHeight;
 
     public MusicCard(Context context) {
         this(context, null);
@@ -116,10 +101,7 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
         padding = resources.getDimensionPixelSize(R.dimen.card_audio_padding);
     }
 
-    /**
-     * The width of the view of a card whose glass is {@code cardWidth} wide: its shadow
-     * takes room on both sides.
-     */
+    /** The width of the glass and its shadow margins. */
     public int widthFor(int cardWidth) {
         return cardWidth + shadow.left + shadow.right;
     }
@@ -129,12 +111,7 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
         return new Rect(shadow);
     }
 
-    /**
-     * Dresses the card for a window that is its glass ({@link CardWindow}): the window draws
-     * the glass, and the shadow is drawn under it, so that the card is its padding alone.
-     * Laid as a view, in the screen of a sound, it keeps its own glass and the room of its
-     * shadow.
-     */
+    /** Leaves the glass and shadow to {@link CardWindow}. */
     public void dressForWindow() {
         setBackground(null);
         setPadding(padding, padding, padding, padding);
@@ -181,7 +158,36 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
         progressView.colours(MusicBubbleGlassRecipe.PROGRESS, MusicBubbleGlassRecipe.TRACK,
                 MusicBubbleGlassRecipe.THUMB);
         bubbleGlass = new MusicCardGlassDrawable(getResources());
+        thumbnail = new MusicThumbnail(getResources());
         return bubbleGlass;
+    }
+
+    public void thumbnailHeight(int height) {
+        if (thumbnailHeight == height) return;
+        thumbnailHeight = height;
+        setImportantForAccessibility(height > 0 ? IMPORTANT_FOR_ACCESSIBILITY_YES
+                : IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        requestLayout();
+        invalidate();
+    }
+
+    @Override public void addChildrenForAccessibility(ArrayList<View> children) {
+        if (thumbnailHeight == 0) super.addChildrenForAccessibility(children);
+    }
+
+    @Override public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        if (thumbnailHeight == 0) return;
+        ArrayList<CharSequence> words = new ArrayList<>();
+        for (TextView view : new TextView[] {originView, titleView, artistView, stateView}) {
+            if (view.length() > 0) words.add(view.getText());
+        }
+        info.setContentDescription(TextUtils.join(", ", words));
+    }
+
+    public boolean mirroredThumbnail() {
+        return thumbnailHeight > 0
+                && getResources().getConfiguration().getLayoutDirection() == LAYOUT_DIRECTION_RTL;
     }
 
     private void bubbleTextSize(TextView text, int dimension) {
@@ -232,6 +238,10 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
     }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        if (thumbnailHeight > 0) {
+            setMeasuredDimension(MeasureSpec.getSize(widthSpec), thumbnailHeight);
+            return;
+        }
         if (bubbleLayout == null) { super.onMeasure(widthSpec, heightSpec); return; }
         // Settle the new rows and button margin before calculating their padding.
         setPadding(getPaddingLeft(), 0, getPaddingRight(), 0);
@@ -277,8 +287,8 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
         line.setMarginEnd(-(line.width + line.getMarginStart()));
 
         float coverCorner = resources.getDimension(R.dimen.card_artwork_corner);
-        cover.setBackground(emptyCover(resources, coverCorner));
-        cover.setOutlineProvider(rounded(coverCorner));
+        cover.setBackground(MusicCardArtwork.emptyCover(resources, coverCorner));
+        cover.setOutlineProvider(MusicCardArtwork.rounded(coverCorner));
         cover.setClipToOutline(true);
         round = findViewById(R.id.music_round);
         GradientDrawable roundGround = new GradientDrawable();
@@ -367,6 +377,7 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
             positionView.setText(TrackTime.format(position));
             durationView.setText(TrackTime.format(duration));
         }
+        updateThumbnail(face.sender);
     }
 
     /**
@@ -408,6 +419,13 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
             positionView.setText(face.played);
             durationView.setText(face.length);
         }
+        updateThumbnail(sender);
+    }
+
+    private void updateThumbnail(String sender) {
+        if (thumbnail == null) return;
+        thumbnail.sender(sender);
+        if (thumbnailHeight > 0) invalidate();
     }
 
     /**
@@ -425,6 +443,7 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
     }
 
     private void showCover(Bitmap artwork, boolean unknown, boolean waiting) {
+        if (thumbnail != null) thumbnail.artwork(unknown ? null : artwork);
         if (coverDrawing == null) coverDrawing = new MusicCardArtwork(artworkView, noteView);
         coverDrawing.show(artwork, unknown, waiting);
     }
@@ -457,6 +476,7 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
 
     private void showSign() {
         signView.setImageResource(signOf(CardVolume.sign(musicSign, volume)));
+        if (thumbnailHeight > 0) invalidate();
     }
 
     /**
@@ -483,6 +503,15 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
     }
 
     @Override protected void dispatchDraw(Canvas canvas) {
+        if (thumbnailHeight > 0) {
+            thumbnail.draw(canvas, getWidth(), getHeight(), bubbleGlass.corner(), mirroredThumbnail(),
+                    new MusicThumbnail.Content(titleView.getText().toString(), artistView.getText().toString(),
+                            positionView.getText().toString(), durationView.getText().toString(),
+                            progressView.share(), progressBlock.getVisibility() == VISIBLE,
+                            musicSign, waitView.getVisibility() == VISIBLE,
+                            marked));
+            return;
+        }
         CardMarks.Box mark = marked == null ? null : marks.of(marked,
                 new CardMarks.Box(0, 0, getWidth(), getHeight(), 0),
                 progressBlock.getVisibility() != GONE ? boxOf(progressView) : null,
@@ -565,34 +594,4 @@ public final class MusicCard extends LinearLayout implements VolumeFace {
         view.setVisibility(text.isEmpty() ? GONE : VISIBLE);
     }
 
-    /**
-     * Where there is no cover: dark blue, with a pale gleam whose
-     * middle is 30 % from the left and 25 % from the top, faded to nothing three quarters
-     * of the way from there to the farthest corner.
-     */
-    private static LayerDrawable emptyCover(Resources resources, float corner) {
-        GradientDrawable ground = new GradientDrawable();
-        ground.setColor(resources.getColor(R.color.card_artwork_empty, null));
-        ground.setCornerRadius(corner);
-        float x = resources.getFraction(R.fraction.card_artwork_gleam_x, 1, 1);
-        float y = resources.getFraction(R.fraction.card_artwork_gleam_y, 1, 1);
-        float end = resources.getFraction(R.fraction.card_artwork_gleam_end, 1, 1);
-        float side = resources.getDimension(R.dimen.card_artwork_size);
-        float farthest = (float) Math.hypot(THE_WHOLE - x, THE_WHOLE - y) * side;
-        GradientDrawable gleam = new GradientDrawable();
-        gleam.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        gleam.setColors(new int[] {resources.getColor(R.color.card_artwork_gleam, null), 0});
-        gleam.setGradientCenter(x, y);
-        gleam.setGradientRadius(farthest * end);
-        gleam.setCornerRadius(corner);
-        return new LayerDrawable(new android.graphics.drawable.Drawable[] {ground, gleam});
-    }
-
-    private static ViewOutlineProvider rounded(float corner) {
-        return new ViewOutlineProvider() {
-            @Override public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), corner);
-            }
-        };
-    }
 }

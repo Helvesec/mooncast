@@ -35,6 +35,7 @@ public class ClipCardWindowTest {
         assertTrue(clip().contains("remote = new LaidCardRemote(card::mark, main::postDelayed, "
                 + "() -> true,"));
         assertTrue(clip().contains("ViewConfiguration.getKeyRepeatTimeout(), android.os.SystemClock::uptimeMillis); "
+                + "remote.mirrorBar(card::mirroredThumbnail); "
                 + "CardRemoteLink.ON_MAIN.laid(remote);"));
     }
 

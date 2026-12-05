@@ -1,6 +1,6 @@
 # Bubble placement emulator fixture
 
-A standalone HOME application exercises the [V1 contract](../../docs/bubble-placement.md)
+A standalone HOME application exercises the [placement contract](../../docs/bubble-placement.md)
 without installing another launcher. It has no dependency on the receiver and no release
 variant. Its only integration is the public Binder endpoint. Never install this fixture on
 a real television or change a real television's selected launcher with it.
@@ -38,15 +38,18 @@ the current card fits.
 End a session or remove the bubble while the fixture stays visible, then start another
 session or show a sound card: the next bubble uses the same area without another request.
 
-1. **Request upper-left area:** the whole glass moves into the requested area smoothly.
+1. **Request upper-left area:** V1 moves the ordinary glass into the requested area.
    Its shadow and real blur, or smoked fallback, stay attached to it.
-2. **Withdraw area:** the card returns smoothly to its usual bottom-left corner.
-3. **Too small:** a valid but tiny area restores the default position without shrinking text.
-4. **Out of screen:** the invalid message is ignored; the last valid request remains in force.
-5. **Send twelve requests:** only the rate-eligible request is accepted. Check the log rather
+2. **Request AirPlay card (V2):** the card fills its frame on the right. Send a remote
+   Play/Pause key during playback and check the sign on the disc. Repeat with Arabic and
+   Persian selected in MoonCast and check that the composition and progress mirror.
+3. **Withdraw area:** the ordinary bubble returns to its usual bottom-left corner.
+4. **Too small:** a valid but tiny V1 area restores the default position without shrinking text.
+5. **Out of screen:** the invalid message is ignored; the last valid request remains in force.
+6. **Send twelve requests:** only the rate-eligible request is accepted. Check the log rather
    than just the last status line; further updates need a 250 ms gap.
-6. **Open Settings:** `onPause` withdraws the request. Back to the fixture requests it again.
-7. **Violate lifecycle:** the fixture opens Settings and deliberately sends another request
+7. **Open Settings:** `onPause` withdraws the request. Back to the fixture requests it again.
+8. **Violate lifecycle:** the fixture opens Settings and deliberately sends another request
    three seconds later. Without an independent observation, a trusted selected launcher can
    do this even in the background. This demonstrates the documented trust limitation; it is
    not an example for a cooperative launcher to follow. Accessibility can revoke a request

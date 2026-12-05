@@ -148,6 +148,8 @@ public final class CardRemote {
     private final long firstRepeatMs;
     /** The keys whose press was kept and whose release has not come yet. */
     private final BitSet down = new BitSet();
+    /** A side keeps its original meaning through repeats and release, even if the layout moves. */
+    private final BitSet mirroredSides = new BitSet();
     private boolean holds;
     /** The card was taken away: it never holds the remote again. */
     private boolean stopped;
@@ -218,7 +220,13 @@ public final class CardRemote {
      * @param clip the card shows a clip heard alone, not a music
      */
     public Answer key(int code, boolean down, int repeats, long atMs, boolean clip) {
+        return key(code, down, repeats, atMs, clip, false);
+    }
+
+    public Answer key(int code, boolean down, int repeats, long atMs, boolean clip,
+            boolean mirroredBar) {
         boolean fresh = down && repeats == 0;
+        boolean side = code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT;
         if (fresh) {
             lastPress++;
             backHides = false;
@@ -240,17 +248,15 @@ public final class CardRemote {
             // The release of a press the card did not keep is the app's in front.
             if (!this.down.get(code)) return Answer.PASSES;
             this.down.clear(code);
-            if (!clip && code == KeyEvent.KEYCODE_DPAD_LEFT)
-                return new Answer(Act.BACK_UP, true);
-            if (!clip && code == KeyEvent.KEYCODE_DPAD_RIGHT)
-                return new Answer(Act.ON_UP, true);
+            if (!clip && side) return new Answer(forward(code) ? Act.ON_UP : Act.BACK_UP, true);
             return Answer.KEPT;
         }
         if (fresh) this.down.set(code);
         else if (!this.down.get(code)) return Answer.PASSES;
         if (!fresh) return Answer.KEPT;
         if (ok.ignore(code, repeats, atMs, log)) return Answer.KEPT;
-        if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) {
+        if (side) {
+            mirroredSides.set(code, mirroredBar);
             return side(code);
         }
         return pressed(code, clip);
@@ -259,9 +265,13 @@ public final class CardRemote {
     /** Left or right just pressed: the bar asks to jump, and again while it is held. */
     private Answer side(int code) {
         if (at != Stop.BAR) return Answer.KEPT;
-        Act jump = code == KeyEvent.KEYCODE_DPAD_LEFT ? Act.JUMP_BACK : Act.JUMP_ON;
+        Act jump = forward(code) ? Act.JUMP_ON : Act.JUMP_BACK;
         jumpWhileHeld(code, jump, lastPress, firstRepeatMs);
         return new Answer(jump, true);
+    }
+
+    private boolean forward(int code) {
+        return (code == KeyEvent.KEYCODE_DPAD_RIGHT) != mirroredSides.get(code);
     }
 
     /**

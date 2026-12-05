@@ -6,6 +6,7 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
 import org.junit.Test;
+import tv.mooncast.receiver.card.BubbleRegion;
 
 public class BubblePlacementWireTest {
     private final BubblePlacementRequests.Token token = new BubblePlacementRequestsTest.Token();
@@ -18,16 +19,54 @@ public class BubblePlacementWireTest {
         assertEquals(.02f, message.region.top, 0);
         assertEquals(.8f, message.region.right, 0);
         assertEquals(.5f, message.region.bottom, 0);
+        assertEquals(BubbleRegion.Shape.BUBBLE, message.region.shape);
         assertSame(token, message.token);
     }
 
     @Test public void clearCarriesNoRegionAndCannotHaveTrailingFields() {
         assertNotNull(read(2, 100, 1, "tv.example.launcher", token));
         assertNull(read(2, 100, 1, "tv.example.launcher", token, 0));
+        assertNotNull(read(2, 100, 2, "tv.example.launcher", token));
+        assertNull(read(2, 100, 2, "tv.example.launcher", token, 1));
+    }
+
+    @Test public void versionTwoTakesExactlyOneKnownShapeAfterTheEdges() {
+        for (int shape : new int[] {0, 1}) {
+            BubblePlacementWire.Message message = read(1, 200,
+                    2, "tv.example.launcher", token, 100, 200, 8000, 5000, shape);
+            assertNotNull(message);
+            assertSame(token, message.token);
+            assertEquals(.01f, message.region.left, 0);
+            assertEquals(.5f, message.region.bottom, 0);
+            assertEquals(shape == 0 ? BubbleRegion.Shape.BUBBLE : BubbleRegion.Shape.CARD,
+                    message.region.shape);
+        }
+        assertNull(read(1, 200, 1, "tv.example.launcher", token, 0, 0, 8000, 5000, 1));
+        assertNull(read(1, 200, 2, "tv.example.launcher", token, 0, 0, 8000, 5000));
+        assertNull(read(1, 200, 2, "tv.example.launcher", token, 0, 0, 8000, 5000, -1));
+        assertNull(read(1, 200, 2, "tv.example.launcher", token, 0, 0, 8000, 5000, 2));
+        assertNull(read(1, 200, 2, "tv.example.launcher", token, 0, 0, 8000, 5000, 1, 0));
+    }
+
+    @Test public void aCardFrameProjectsTheExactFixedPointEdgesInward() {
+        BubbleRegion card = read(1, 200, 2, "tv.example.launcher", token,
+                2500, 1500, 5250, 6000, 1).region;
+        assertEquals(528, card.widthAt(1920));
+        assertEquals(324, card.heightAt(720));
+
+        BubbleRegion betweenPixels = read(1, 200, 2, "tv.example.launcher", token,
+                2501, 1501, 5250, 6000, 1).region;
+        assertEquals(527, betweenPixels.widthAt(1920));
+        assertEquals(323, betweenPixels.heightAt(720));
+
+        BubbleRegion subpixel = read(1, 200, 2, "tv.example.launcher", token,
+                2501, 1501, 2502, 1502, 1).region;
+        assertEquals(0, subpixel.widthAt(1920));
+        assertEquals(0, subpixel.heightAt(720));
     }
 
     @Test public void versionsPackagesTypesAndMissingFieldsAreRejected() {
-        assertNull(read(1, 200, 2, "tv.example.launcher", token, 0, 0, 10000, 10000));
+        assertNull(read(1, 200, 3, "tv.example.launcher", token, 0, 0, 10000, 10000, 1));
         assertNull(read(3, 200, 1, "tv.example.launcher", token, 0, 0, 10000, 10000));
         assertNull(read(1, 200, "wrong type"));
         assertNull(read(1, 200, 1, "tv.example.launcher", token, 0, 0, 10000));
@@ -68,7 +107,7 @@ public class BubblePlacementWireTest {
             @Override public BubblePlacementRequests.Token token() {
                 return (BubblePlacementRequests.Token) queue.remove();
             }
-            @Override public int remaining() { return queue.size(); }
+            @Override public int remaining() { return queue.size() * Integer.BYTES; }
         });
     }
 }

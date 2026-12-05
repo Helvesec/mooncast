@@ -77,7 +77,7 @@ final class SoundCardWindow {
                 glass.corner(), 1, false, "MoonCast card"), glass);
         BubbleContentChange changes = new BubbleContentChange(card, window);
         card.resizeWith(changes);
-        CornerPlace corner = new CornerPlace(resources, window);
+        CornerPlace corner = new CornerPlace(resources, window, card, changes);
         corner.place();
         // Choose the launcher area before show() measures the glass and starts its entry.
         corner.follow(context);
@@ -99,6 +99,7 @@ final class SoundCardWindow {
                         new ClipCardOrders(() -> context.startActivity(CardTouch.launch(context)),
                                 clipOrder, hide), log, ViewConfiguration.getKeyRepeatTimeout(),
                         android.os.SystemClock::uptimeMillis);
+                remote.mirrorBar(card::mirroredThumbnail);
                 CardRemoteLink.ON_MAIN.laid(remote);
             }
 

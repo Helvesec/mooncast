@@ -199,11 +199,11 @@ public final class CardFitTest {
     }
 
     /**
-     * Every card asks this one sum for its width, with the margin it keeps from the edges of
+     * Every ordinary card asks this one sum for its width, with the margin it keeps from the edges of
      * the screen: a card that asked it with no margin would touch the edges of a narrow
      * screen, a telephone held upright.
      */
-    @Test public void everyCardHasItsWidthOfThisSum() throws Exception {
+    @Test public void everyOrdinaryCardHasItsWidthOfThisSum() throws Exception {
         String audio = "CardFit.box(resources.getDimensionPixelSize(R.dimen.card_audio_width), ";
         String[][] calls = {
                 {"HomeCardViews", "box = CardFit.box(resources.getDimensionPixelSize( painted.wide ? "
@@ -220,7 +220,8 @@ public final class CardFitTest {
                         + "root.getResources().getFraction(R.fraction.card_audio_left, 1, 1);"},
                 {"CornerPlace", "float left = "
                         + "resources.getFraction(R.fraction.card_audio_left, 1, 1);"},
-                {"CornerPlace", "int glass = " + audio
+                {"CornerPlace", "private int cornerWidth()"},
+                {"CornerPlace", "return " + audio
                         + "screen, CardFit.side(screen, left));"}};
         for (String[] call : calls) {
             String code = new String(Files.readAllBytes(new File(

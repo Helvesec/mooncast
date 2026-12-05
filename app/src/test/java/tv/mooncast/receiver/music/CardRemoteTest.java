@@ -121,6 +121,19 @@ public class CardRemoteTest {
         assertEquals(Stop.BUTTON, remote.at());
     }
 
+    @Test public void aMirroredBarKeepsTheDirectionOfThePressThroughRepeatAndRelease() {
+        heldOn(Stop.BAR);
+        assertEquals(Act.JUMP_ON, remote.key(LEFT, true, 0, now, false, true).act);
+        runTo(now + FIRST_REPEAT_MS);
+        assertEquals(List.of("JUMP_ON at " + now), jumped);
+        assertEquals(Act.ON_UP, remote.key(LEFT, false, 0, now + 1, false, false).act);
+        assertEquals(Act.JUMP_ON, press(RIGHT).act);
+        assertEquals(Act.JUMP_BACK, remote.key(RIGHT, true, 0, now, false, true).act);
+        assertEquals(Act.BACK_UP, remote.key(RIGHT, false, 0, now + 1, false, true).act);
+        assertTrue(press(DOWN).kept);
+        assertEquals(Act.PLAY_PAUSE, press(OK).act);
+    }
+
     @Test public void downOnTheButtonDoesNothing() {
         heldOn(Stop.BUTTON);
         Answer down = press(DOWN);

@@ -122,7 +122,7 @@ CI runs the same checks on pull requests and on `main`.
 - [Bubble placement contract](docs/bubble-placement.md) — integration for Android TV launchers.
 - [Contributor guide](AGENTS.md) — module boundaries, verification and contribution rules.
 
-The selected Android TV launcher can suggest a temporary place for the music panel through the version 1 bubble placement contract. Only the selected launcher can use this interface. It withdraws its request when its screen goes out of view. Placement needs no additional viewer permission. The default position is bottom-left.
+The selected Android TV launcher can suggest a temporary place for the music bubble. Version 2 of the placement contract also lets it display an AirPlay card that fills its frame. Only the selected launcher can use this interface. It withdraws its request when its screen goes out of view. Placement needs no additional viewer permission. The ordinary bubble sits at bottom-left by default.
 
 <a id="license"></a>
 

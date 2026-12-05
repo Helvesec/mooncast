@@ -49,6 +49,8 @@ public final class CardProgress extends View {
         invalidate();
     }
 
+    float share() { return share; }
+
     /** A window may dress its line without changing its geometry or played position. */
     public void colours(int elapsed, int remaining, int marker) {
         played.setColor(elapsed);

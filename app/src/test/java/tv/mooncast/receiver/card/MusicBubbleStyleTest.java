@@ -78,7 +78,7 @@ public final class MusicBubbleStyleTest {
         assertTrue(bubble.contains("noteView.setImageTintList(ColorStateList.valueOf("
                 + "MusicScreenDrawing.TEXT));"));
         String ordinary = CardSource.body("MusicCard", "@Override protected void onFinishInflate(");
-        assertTrue(ordinary.contains("cover.setBackground(emptyCover(resources, coverCorner));"));
+        assertTrue(ordinary.contains("cover.setBackground(MusicCardArtwork.emptyCover("));
         assertFalse(ordinary.contains("noteView.setImageTintList"));
         assertFalse(CardSource.body("MusicCard", "public void dressForWindow(")
                 .contains("cover.setBackground"));

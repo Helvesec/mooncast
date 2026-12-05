@@ -40,12 +40,12 @@ public class BubblePlacementWiringTest {
     @Test public void bothCardHostsFollowAndRemoveTheSamePreferenceScope() throws Exception {
         for (String host : new String[] {"MusicCardWindow", "SoundCardWindow"}) {
             String source = source(host);
-            assertTrue(host, source.contains("CornerPlace corner = new CornerPlace(resources, window)"));
+            assertTrue(host, source.contains("new CornerPlace(resources, window, card, changes)"));
             assertTrue(host, source.contains("corner.follow(context)"));
             assertTrue(host, source.contains("corner.stop();"));
         }
         String corner = source("CornerPlace");
-        assertTrue(corner.contains("preferred = window::preferRegion"));
+        assertTrue(corner.contains("preferred = this::prefer"));
         assertTrue(corner.contains("placement.attach(preferred)"));
         assertTrue(corner.contains("placement.detach(preferred)"));
         assertTrue(corner.contains("if (placement != null) placement.reapply()"));

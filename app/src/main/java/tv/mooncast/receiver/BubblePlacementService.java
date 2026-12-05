@@ -8,7 +8,7 @@ import android.content.Intent;
 import android.os.IBinder;
 import tv.mooncast.receiver.bubble.BubblePlacementBinder;
 
-/** Explicit bound endpoint of the cooperative selected-launcher placement contract, version 1. */
+/** Explicit bound endpoint of the cooperative selected-launcher placement contract. */
 public final class BubblePlacementService extends Service {
     private static final int START_NOTIFICATION_ID = 3;
     private BubblePlacementBinder endpoint;

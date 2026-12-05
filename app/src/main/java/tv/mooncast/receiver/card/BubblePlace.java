@@ -35,6 +35,7 @@ final class BubblePlace {
         if (fits) {
             nextX = region.leftAt(screenWidth);
             nextY = region.topAt(screenHeight);
+            if (region.shape == BubbleRegion.Shape.CARD) animate = false;
         }
         // A default corner remains anchored to the bottom during a content resize. Adjust
         // the current path rather than restarting its move on every measurement frame.
@@ -47,7 +48,8 @@ final class BubblePlace {
             draw(x + dx, y + dy);
             return;
         }
-        if (initialized && targetX == nextX && targetY == nextY) {
+        if (initialized && targetX == nextX && targetY == nextY
+                && (animate || x == nextX && y == nextY)) {
             selected = fits;
             draw(x, y); // Its measured height may have changed; submit it with this top.
             return;

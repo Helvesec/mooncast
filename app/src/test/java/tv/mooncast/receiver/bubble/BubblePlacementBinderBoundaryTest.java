@@ -88,6 +88,34 @@ public class BubblePlacementBinderBoundaryTest {
         assertNull(f.binderType.getField("recipient").get(f.token));
     }
 
+    @Test public void aVersionTwoRequestUsesTheSameAuthorityAndTokenAsVersionOne()
+            throws Exception {
+        Fixture f = new Fixture();
+        Object truncated = f.parcel(BubblePlacementWire.DESCRIPTOR, 2, OWNER, f.token,
+                0, 0, 8000, 5000);
+        Object ignored = f.parcel();
+        assertTrue(f.transact(1, truncated, ignored));
+        assertEquals(0, f.answer(ignored));
+        assertTrue(f.queue.isEmpty());
+
+        Object request = f.parcel(BubblePlacementWire.DESCRIPTOR, 2, OWNER, f.token,
+                0, 0, 8000, 5000, 1);
+        Object queued = f.parcel();
+        assertTrue(f.transact(1, request, queued));
+        assertEquals(1, f.answer(queued));
+        f.deliver();
+        assertNotNull(f.shown);
+        assertEquals(BubbleRegion.Shape.CARD, f.shown.shape);
+        assertTrue(f.queriedUids.stream().allMatch(uid -> uid == 7));
+
+        Object withdrawn = f.parcel();
+        assertTrue(f.transact(2, f.parcel(BubblePlacementWire.DESCRIPTOR, 1, OWNER, f.token),
+                withdrawn));
+        assertEquals(1, f.answer(withdrawn));
+        f.deliver();
+        assertNull(f.shown);
+    }
+
     public interface RemoteToken {
         boolean isBinderAlive();
         void linkToDeath(Death died, int flags) throws RemoteException;
@@ -136,7 +164,7 @@ public class BubblePlacementBinderBoundaryTest {
             return fields.get(cursor++);
         }
         public String readString() { return (String) read(); }
-        public int readInt() { return (Integer) read(); }
+        public int readInt() { return dataAvail() == 0 ? 0 : (Integer) read(); }
         public RemoteToken readStrongBinder() { return (RemoteToken) read(); }
         public int dataAvail() { return (fields.size() - cursor) * 4; }
         public void writeString(String value) { output.add(value); }
