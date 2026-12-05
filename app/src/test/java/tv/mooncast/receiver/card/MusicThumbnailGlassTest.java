@@ -46,4 +46,10 @@ public final class MusicThumbnailGlassTest {
             }
         }
     }
+
+    @Test public void theSenderUsesTheSameWhiteInkAsAirPlayOverTheGlass() throws Exception {
+        String header = CardSource.body("MusicThumbnail", "private void drawHeader(");
+        assertTrue("The sender needs white ink over the bright parts of the glass",
+                header.contains("word(canvas, 5, sender, name, 21 * u, WHITE, false, rtl)"));
+    }
 }

@@ -97,7 +97,7 @@ final class MusicThumbnail {
                 : new Box(split + 8 * u, row.top(), row.right(), row.bottom());
         word(canvas, 0, resources.getString(R.string.music_card_origin_unnamed), brand,
                 31 * u, WHITE, true, rtl);
-        word(canvas, 5, sender, name, 21 * u, SECONDARY, false, rtl);
+        word(canvas, 5, sender, name, 21 * u, WHITE, false, rtl);
     }
 
     private void drawRecord(Canvas canvas, MusicThumbnailLayout at, Content content) {
