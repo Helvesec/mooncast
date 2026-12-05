@@ -55,7 +55,12 @@ whole measured glass fits at its ordinary size and the viewer's font scale. Leav
 for the tallest bubble layout at the viewer's font scale. A track change can move the
 bubble back to its default corner when the area becomes too small.
 
-The AirPlay card fills its requested frame as long as inward rounding leaves at least one
+An AirPlay card request can span up to 80% of the screen width and 80% of its height, with
+a total area of at most half the screen. The service checks these limits on the four
+integers before queueing the request. An oversized card request returns **0** and leaves
+the previous preference in effect. Ordinary bubble requests keep their original fit rules.
+
+The AirPlay card fills an allowed frame as long as inward rounding leaves at least one
 pixel in each dimension. An empty pixel frame uses the ordinary bubble at its default
 corner. The card uses a note when the stream has no artwork and shows the times when they
 are known. Its header, artwork, playback mark and progress follow the receiver's layout

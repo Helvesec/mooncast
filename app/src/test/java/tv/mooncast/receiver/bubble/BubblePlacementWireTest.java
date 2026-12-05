@@ -65,6 +65,26 @@ public class BubblePlacementWireTest {
         assertEquals(0, subpixel.heightAt(720));
     }
 
+    @Test public void aLauncherCannotRequestAFullScreenOrOversizedCard() {
+        int[][] denied = {
+                {0, 0, 10000, 10000}, {0, 4000, 10000, 6000}, {4000, 0, 6000, 10000},
+                {500, 500, 8501, 6000}, {500, 500, 6000, 8501},
+                {500, 500, 8500, 8500}, {500, 500, 8500, 6751}
+        };
+        for (int[] r : denied) {
+            assertNull(Arrays.toString(r), read(1, 200,
+                    2, "tv.example.launcher", token, r[0], r[1], r[2], r[3], 1));
+        }
+    }
+
+    @Test public void boundedCardsAndFullScreenAreasForAnIntrinsicBubbleRemainValid() {
+        assertNotNull(read(1, 200, 2, "tv.example.launcher", token, 500, 500, 8500, 6750, 1));
+        assertNotNull(read(1, 200, 2, "tv.example.launcher", token, 500, 500, 6750, 8500, 1));
+        assertNotNull(read(1, 200, 2, "tv.example.launcher", token, 5800, 1500, 9600, 6300, 1));
+        assertNotNull(read(1, 200, 1, "tv.example.launcher", token, 0, 0, 10000, 10000));
+        assertNotNull(read(1, 200, 2, "tv.example.launcher", token, 0, 0, 10000, 10000, 0));
+    }
+
     @Test public void versionsPackagesTypesAndMissingFieldsAreRejected() {
         assertNull(read(1, 200, 3, "tv.example.launcher", token, 0, 0, 10000, 10000, 1));
         assertNull(read(3, 200, 1, "tv.example.launcher", token, 0, 0, 10000, 10000));

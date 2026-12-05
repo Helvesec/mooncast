@@ -14,6 +14,8 @@ public final class BubblePlacementWire {
     public static final int MAX_BYTES = 1024;
     public static final int MAX_PACKAGE_CHARS = 200;
     public static final int FRACTION_SCALE = BubbleRegion.FRACTION_SCALE;
+    private static final int MAX_CARD_SPAN = FRACTION_SCALE * 4 / 5;
+    private static final int MAX_CARD_AREA = FRACTION_SCALE * FRACTION_SCALE / 2;
 
     public interface Input {
         int integer();
@@ -38,7 +40,7 @@ public final class BubblePlacementWire {
 
     private BubblePlacementWire() {}
 
-    /** Returns null for every malformed, oversized, unknown, or trailing-field message. */
+    /** Returns null for malformed messages and card requests beyond the placement limits. */
     public static Message read(int code, int bytes, Input input) {
         if (bytes < 0 || bytes > MAX_BYTES || (code != REQUEST && code != CLEAR)) return null;
         try {
@@ -59,8 +61,12 @@ public final class BubblePlacementWire {
                     // A Parcel can return zero for a missing integer, and zero is a valid shape.
                     if (input.remaining() != Integer.BYTES) return null;
                     int requested = input.integer();
-                    if (requested == SHAPE_CARD) shape = BubbleRegion.Shape.CARD;
-                    else if (requested != SHAPE_BUBBLE) return null;
+                    if (requested == SHAPE_CARD) {
+                        int width = right - left, height = bottom - top;
+                        if (width > MAX_CARD_SPAN || height > MAX_CARD_SPAN
+                                || width * height > MAX_CARD_AREA) return null;
+                        shape = BubbleRegion.Shape.CARD;
+                    } else if (requested != SHAPE_BUBBLE) return null;
                 }
                 region = new BubbleRegion(left / (float) FRACTION_SCALE,
                         top / (float) FRACTION_SCALE, right / (float) FRACTION_SCALE,
