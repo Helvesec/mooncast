@@ -338,18 +338,20 @@ public class RemoteOfferTest {
         String offer = source("src/main/java/tv/mooncast/receiver/RemoteOffer.java");
         // What the device says, in the order of due: no term turned around. The inverted
         // permission and service passed every test.
-        assertTrue(offer.contains("static boolean dueOn(Context context) { return due("
+        assertTrue(offer.contains("static boolean dueOn(Context context) { return "
+                + "BuildConfig.CARD_REMOTE_AVAILABLE && due( "
                 + "ThisDevice.kind(context) == DeviceKind.TELEVISION, "
                 + "OverlayAccess.allowed(context), serviceOn(context)); }"));
         assertTrue(offer.contains("static boolean serviceOn(Context context) { return "
+                + "BuildConfig.CARD_REMOTE_AVAILABLE && "
                 + "lists(Settings.Secure.getString(context.getContentResolver(), "
                 + "Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), context.getPackageName(), "
-                + "CardRemoteService.class.getName()); }"));
+                + "SERVICE_CLASS); }"));
         for (String kept : new String[] {"java.io.File", "getFilesDir", "getSharedPreferences",
             "openFileOutput"}) {
             assertFalse(kept, offer.contains(kept));
         }
-        String manifest = source("src/main/AndroidManifest.xml");
+        String manifest = source("src/github/AndroidManifest.xml");
         assertTrue(manifest.contains("<intent> <action android:name="
                 + "\"android.settings.ACCESSIBILITY_SETTINGS\" /> </intent>"));
     }

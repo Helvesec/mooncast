@@ -27,7 +27,7 @@ public class CardRemoteServiceTest {
     }
 
     private static String service() throws Exception {
-        return file("src/main/java/tv/mooncast/receiver/CardRemoteService.java")
+        return file("src/github/java/tv/mooncast/receiver/CardRemoteService.java")
                 .replaceAll("\\s+", " ");
     }
 
@@ -38,7 +38,7 @@ public class CardRemoteServiceTest {
 
     /** What the service declares: the window changes at rest, the right to ask for the keys. */
     @Test public void theServiceAsksForNoContentOfTheScreens() throws Exception {
-        String declared = file("src/main/res/xml/card_remote_service.xml");
+        String declared = file("src/github/res/xml/card_remote_service.xml");
         assertTrue(declared.contains("android:accessibilityEventTypes=\"typeWindowStateChanged\""));
         assertTrue(declared.contains("android:canRequestFilterKeyEvents=\"true\""));
         assertTrue(declared.contains("android:description=\"@string/card_remote_description\""));
@@ -195,7 +195,7 @@ public class CardRemoteServiceTest {
      * the launcher.
      */
     @Test public void theManifestDeclaresTheServiceAndAsksForTheLauncher() throws Exception {
-        String manifest = file("src/main/AndroidManifest.xml").replaceAll("\\s+", " ");
+        String manifest = file("src/github/AndroidManifest.xml").replaceAll("\\s+", " ");
         assertTrue(manifest.contains("<service android:name=\".CardRemoteService\" "
                 + "android:exported=\"true\" android:label=\"@string/card_remote_name\" "
                 + "android:permission=\"android.permission.BIND_ACCESSIBILITY_SERVICE\">"));
@@ -203,7 +203,8 @@ public class CardRemoteServiceTest {
                 + "\"android.accessibilityservice.AccessibilityService\" />"));
         assertTrue(manifest.contains("<meta-data android:name=\"android.accessibilityservice\" "
                 + "android:resource=\"@xml/card_remote_service\" />"));
-        assertTrue(manifest.contains("<intent> <action android:name="
+        String common = file("src/main/AndroidManifest.xml").replaceAll("\\s+", " ");
+        assertTrue(common.contains("<intent> <action android:name="
                 + "\"android.intent.action.MAIN\" /> <category android:name="
                 + "\"android.intent.category.HOME\" /> </intent>"));
     }

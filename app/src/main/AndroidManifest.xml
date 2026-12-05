@@ -25,9 +25,7 @@
     <!-- To know whether this device has a screen for "Display over other apps", which the
          home screen then offers to open. -->
     <queries>
-        <!-- To know which app is the launcher, at the bottom of which Down gives the card of
-             the music the remote (CardRemoteService): without it, the settings of Android
-             answered for the launcher. -->
+        <!-- Placement is offered by the selected launcher alone. -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
@@ -50,21 +48,6 @@
         </intent>
         <intent>
             <action android:name="android.settings.DATE_SETTINGS" />
-        </intent>
-        <!-- The screen of Accessibility, which the home card offers to open at each opening
-             of the app while the service that gives the card of the music the remote is off,
-             where the viewer may turn it on (RemoteScreens). Where it is a stub, the link of
-             the televisions to it; then the settings of Android TV, whose screen "Paramètres"
-             is named; then the general settings, from where the viewer finds it. -->
-        <intent>
-            <action android:name="android.settings.ACCESSIBILITY_SETTINGS" />
-        </intent>
-        <intent>
-            <action android:name="android.settings.ACCESSIBILITY_TV_OEM_LINK" />
-        </intent>
-        <package android:name="com.android.tv.settings" />
-        <intent>
-            <action android:name="android.settings.SETTINGS" />
         </intent>
     </queries>
 
@@ -176,21 +159,6 @@
             android:name=".ReceiverService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
-        <!-- The service of accessibility the viewer may turn on in the settings of Android, so
-             that Down at the bottom of the launcher gives the card of the music the remote.
-             Android binds it, and only once the viewer turned it on. -->
-        <service
-            android:name=".CardRemoteService"
-            android:exported="true"
-            android:label="@string/card_remote_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/card_remote_service" />
-        </service>
         <!-- Starts the service when the device has started, and when a new version of the
              app has taken the place of this one: the system stops the app to replace it.
              On a television only: a telephone or a tablet is told the same and starts

@@ -43,6 +43,8 @@ import android.provider.Settings;
  * request, the home screen goes on as it was left.
  */
 final class RemoteOffer {
+    static final String SERVICE_CLASS = "tv.mooncast.receiver.CardRemoteService";
+
     private RemoteOffer() {}
 
     /**
@@ -71,15 +73,17 @@ final class RemoteOffer {
 
     /** Whether the card offers the service now, on this device: see {@link #due}. */
     static boolean dueOn(Context context) {
-        return due(ThisDevice.kind(context) == DeviceKind.TELEVISION,
+        return BuildConfig.CARD_REMOTE_AVAILABLE && due(
+                ThisDevice.kind(context) == DeviceKind.TELEVISION,
                 OverlayAccess.allowed(context), serviceOn(context));
     }
 
     /** Whether the viewer turned the service on, as the settings of Android say. */
     static boolean serviceOn(Context context) {
-        return lists(Settings.Secure.getString(context.getContentResolver(),
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), context.getPackageName(),
-                CardRemoteService.class.getName());
+        return BuildConfig.CARD_REMOTE_AVAILABLE
+                && lists(Settings.Secure.getString(context.getContentResolver(),
+                        Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), context.getPackageName(),
+                        SERVICE_CLASS);
     }
 
     /**

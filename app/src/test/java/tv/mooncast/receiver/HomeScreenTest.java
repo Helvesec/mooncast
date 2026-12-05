@@ -113,7 +113,7 @@ public class HomeScreenTest {
      */
     @Test public void theManifestAsksToSeeTheSettingsOfAndroidTv() throws Exception {
         List<String> packages = new ArrayList<>();
-        NodeList asked = manifest().getElementsByTagName("package");
+        NodeList asked = parse("src/github/AndroidManifest.xml").getElementsByTagName("package");
         for (int i = 0; i < asked.getLength(); i++) {
             Element each = (Element) asked.item(i);
             if ("queries".equals(each.getParentNode().getNodeName())) {
@@ -431,13 +431,16 @@ public class HomeScreenTest {
     /** The screens of other apps the manifest asks to see, "of the app" when for this one. */
     private static List<String> askedByTheManifest() throws Exception {
         List<String> asked = new ArrayList<>();
-        NodeList intents = manifest().getElementsByTagName("intent");
-        for (int i = 0; i < intents.getLength(); i++) {
-            Element intent = (Element) intents.item(i);
-            if (!"queries".equals(intent.getParentNode().getNodeName())) continue;
-            Element action = (Element) intent.getElementsByTagName("action").item(0);
-            boolean ofThisApp = intent.getElementsByTagName("data").getLength() > 0;
-            asked.add(action.getAttributeNS(ANDROID, "name") + (ofThisApp ? " of the app" : ""));
+        for (Document manifest : List.of(manifest(), parse("src/github/AndroidManifest.xml"))) {
+            NodeList intents = manifest.getElementsByTagName("intent");
+            for (int i = 0; i < intents.getLength(); i++) {
+                Element intent = (Element) intents.item(i);
+                if (!"queries".equals(intent.getParentNode().getNodeName())) continue;
+                Element action = (Element) intent.getElementsByTagName("action").item(0);
+                boolean ofThisApp = intent.getElementsByTagName("data").getLength() > 0;
+                asked.add(action.getAttributeNS(ANDROID, "name")
+                        + (ofThisApp ? " of the app" : ""));
+            }
         }
         return asked;
     }

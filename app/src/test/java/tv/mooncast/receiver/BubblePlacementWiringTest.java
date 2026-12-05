@@ -21,7 +21,7 @@ public class BubblePlacementWiringTest {
                 + "android:exported=\"true\" android:foregroundServiceType=\"connectedDevice\" />"));
         assertFalse(manifest.contains("PACKAGE_USAGE_STATS"));
         assertFalse(manifest.contains("QUERY_ALL_PACKAGES"));
-        assertFalse(read("src/main/res/xml/card_remote_service.xml")
+        assertFalse(read("src/github/res/xml/card_remote_service.xml")
                 .contains("canRetrieveWindowContent"));
     }
 

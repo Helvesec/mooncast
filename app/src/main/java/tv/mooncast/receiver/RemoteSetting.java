@@ -163,7 +163,8 @@ final class RemoteSetting {
     }
 
     void restore(Bundle state) {
-        trip.keep(state.getStringArrayList(KEPT));
+        // A saved home screen can come from a build that offered the remote.
+        if (BuildConfig.CARD_REMOTE_AVAILABLE) trip.keep(state.getStringArrayList(KEPT));
     }
 
     /** The home screen stayed in front: the answers hear it first, then the viewer is back. */

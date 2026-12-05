@@ -152,7 +152,7 @@ public class SettingScreensTest {
                 + "manager.getInstalledAccessibilityServiceList()) {"));
         assertTrue(screens.contains("if (service != null && "
                 + "context.getPackageName().equals(service.packageName) && "
-                + "CardRemoteService.class.getName().equals(service.name)) { return each; }"));
+                + "RemoteOffer.SERVICE_CLASS.equals(service.name)) { return each; }"));
         assertEquals(1, count(screens, "return each;"));
         assertFalse(screens.contains("new AccessibilityServiceInfo("));
         assertFalse(screens.contains("setResolveInfo("));

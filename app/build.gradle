@@ -2,13 +2,22 @@ plugins {
     id 'com.android.application'
 }
 
+// Select the distribution without changing the task names used by the benches and CI.
+def distribution = providers.gradleProperty('mooncastDistribution').getOrElse('github')
+if (!(distribution in ['github', 'play'])) {
+    throw new GradleException("mooncastDistribution must be github or play")
+}
+def playBuild = distribution == 'play'
+if (playBuild) {
+    layout.buildDirectory = layout.projectDirectory.dir('build/play')
+}
+
 // The upload key the release build is sent to Google Play with. Its keystore, its alias and
 // their passwords are read from local.properties, which Git does not follow, and from
-// nowhere else: playStoreFile, playStorePassword, playKeyAlias and playKeyPassword. Where
-// one of them is missing, the release build is built unsigned.
+// nowhere else. An explicit mooncastUnsigned build does not load the signing settings.
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
-if (localPropertiesFile.isFile()) {
+if (!providers.gradleProperty('mooncastUnsigned').isPresent() && localPropertiesFile.isFile()) {
     localPropertiesFile.withInputStream { localProperties.load(it) }
 }
 def uploadKey = ['playStoreFile', 'playStorePassword', 'playKeyAlias', 'playKeyPassword']
@@ -25,6 +34,7 @@ android {
         targetSdk 35
         versionCode 3
         versionName '0.3.0'
+        buildConfigField 'boolean', 'CARD_REMOTE_AVAILABLE', "${!playBuild}"
     }
 
     buildFeatures {
@@ -73,6 +83,14 @@ android {
         }
     }
 
+    if (!playBuild) {
+        sourceSets.main.java.srcDir 'src/github/java'
+        sourceSets.main.res.srcDir 'src/github/res'
+        buildTypes.each { type ->
+            sourceSets.getByName(type.name).manifest.srcFile 'src/github/AndroidManifest.xml'
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -100,7 +118,7 @@ android {
 // PublicationLicensesTest lists the root of the project for any licence file beside LICENSE:
 // such a file in its usual spellings is an input too, so that adding one runs the test again.
 // The patterns of Gradle heed case; a spelling of mixed case is caught when the test runs.
-def readByTests = ['src/main', 'src/test/java', 'build.gradle', '../LICENSE',
+def readByTests = ['src/main', 'src/github', 'src/test/java', 'build.gradle', '../LICENSE',
         '../THIRD_PARTY_NOTICES', '../bench/ActivityCreationOrder.java',
         '../bench/emulator/track-choices-ladder.m3u8',
         fileTree('..') { include 'LICEN*', 'Licen*', 'licen*', 'COPYING*', 'Copying*',
@@ -109,6 +127,7 @@ tasks.withType(Test).configureEach {
     inputs.files(readByTests).withPathSensitivity(PathSensitivity.RELATIVE)
             .withPropertyName('readByTests')
     doFirst { tellTestsTheirInputs(it) }
+    systemProperty 'mooncast.distribution', distribution
 }
 
 // Tells the tests the files the task really has as inputs, beside the classes it runs: what
@@ -223,6 +242,32 @@ def checkDebugCompiledResources = tasks.register('checkDebugCompiledResources', 
 }
 tasks.matching { it.name == 'testDebugUnitTest' }.configureEach {
     dependsOn checkDebugCompiledResources
+}
+
+def checkDebugCardRemoteDistribution = tasks.register('checkDebugCardRemoteDistribution', Exec) {
+    dependsOn 'assembleDebug'
+    def script = rootProject.file('bench/card-remote-distribution.py')
+    def apk = layout.buildDirectory.file('outputs/apk/debug/app-debug.apk').get().asFile
+    def report = layout.buildDirectory.file('reports/card-remote-distribution/debug.txt')
+            .get().asFile
+    inputs.files(script, apk)
+    inputs.property('distribution', distribution)
+    outputs.file(report)
+    commandLine 'python3', script.absolutePath, apk.absolutePath, distribution
+    def said = new ByteArrayOutputStream()
+    standardOutput = said
+    errorOutput = said
+    ignoreExitValue = true
+    doLast {
+        report.parentFile.mkdirs()
+        report.text = said.toString()
+        if (executionResult.get().exitValue != 0) {
+            throw new GradleException("The accessibility service packaging is incorrect:\n${said}")
+        }
+    }
+}
+tasks.matching { it.name == 'testDebugUnitTest' }.configureEach {
+    dependsOn checkDebugCardRemoteDistribution
 }
 
 // The APK checks are part of the unit-test gate, so their own regressions must pass there

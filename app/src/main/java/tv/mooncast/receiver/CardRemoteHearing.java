@@ -9,7 +9,7 @@ import tv.mooncast.receiver.music.CardRemote;
 import tv.mooncast.receiver.music.Launchers;
 
 /**
- * What the service of the card's remote ({@link CardRemoteService}) does with what it hears,
+ * What the service of the card's remote ({@code CardRemoteService}) does with what it hears,
  * without Android: the service reads the fields of what Android gives it and hands them on
  * here. A key goes to the card laid, which says whether it keeps it, then to
  * {@link CardReach}, which gives the card the remote at the bottom of the launcher; an event

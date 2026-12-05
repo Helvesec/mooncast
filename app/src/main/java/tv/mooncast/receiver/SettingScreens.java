@@ -69,7 +69,7 @@ final class SettingScreens {
 
     /**
      * The screen "Ouvrir les réglages" of the card that offers the remote of the card opens, where
-     * the viewer finds the service that gives it ({@link CardRemoteService}): chosen by
+     * the viewer finds the service that gives it ({@code CardRemoteService}): chosen by
      * {@link RemoteScreens} from what this device answers and is, the screens
      * {@code passedOver} left.
      */
@@ -91,6 +91,7 @@ final class SettingScreens {
      */
     @SuppressLint("DiscouragedApi") // The identifier belongs to another app's resources.
     static SettingsFlavor flavor(Context context) {
+        if (!BuildConfig.CARD_REMOTE_AVAILABLE) return SettingsFlavor.UNKNOWN;
         if (flavor != null) return flavor;
         long start = System.nanoTime();
         String text = null;
@@ -118,6 +119,7 @@ final class SettingScreens {
      * system lists it no more: it is never opened without it, nor with one made here.
      */
     static Intent of(Context context, RemoteScreens.Choice choice) {
+        if (!BuildConfig.CARD_REMOTE_AVAILABLE) return null;
         if (choice.kind == RemoteScreens.Kind.NONE) return null;
         Intent screen = inItsOwnTask(choice.action).setClassName(choice.packageName,
                 choice.className);
@@ -127,18 +129,19 @@ final class SettingScreens {
     }
 
     /**
-     * The info of the service of the card's remote ({@link CardRemoteService}) taken as it is
+     * The info of the service of the card's remote ({@code CardRemoteService}) taken as it is
      * from the list of the services of accessibility installed, where the page of the setting
      * looks for it; null when it is not there.
      */
     private static AccessibilityServiceInfo serviceInfo(Context context) {
+        if (!BuildConfig.CARD_REMOTE_AVAILABLE) return null;
         AccessibilityManager manager = context.getSystemService(AccessibilityManager.class);
         if (manager == null) return null;
         for (AccessibilityServiceInfo each : manager.getInstalledAccessibilityServiceList()) {
             ResolveInfo resolved = each.getResolveInfo();
             ServiceInfo service = resolved == null ? null : resolved.serviceInfo;
             if (service != null && context.getPackageName().equals(service.packageName)
-                    && CardRemoteService.class.getName().equals(service.name)) {
+                    && RemoteOffer.SERVICE_CLASS.equals(service.name)) {
                 return each;
             }
         }
