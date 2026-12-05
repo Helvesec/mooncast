@@ -15,30 +15,66 @@ public class LauncherLogoRenderingTest {
     private static final int RED = 0xfffa093e;
 
     @Test public void theOfficialInitialsStayWholeAtSmallAndLargeLauncherSizes() throws Exception {
-        for (int[] size : new int[][] {{130, 130}, {512, 512}, {320, 180}, {1280, 720}}) {
-            String name = size[0] == size[1] ? "app_icon" : "tv_banner";
-            Element vector = read(new File("src/main/res/drawable/" + name + ".xml"));
-            AwtMusicPen.Picture picture = render(vector, size[0], size[1], RED);
-            int[] bounds = redBounds(picture);
-            double factor = size[0] / number(vector, "viewportWidth");
-            double expectedWidth = (name.equals("app_icon") ? 99.36 : 280) * factor;
-            double expectedHeight = expectedWidth / (2051.0 / 1005);
-            assertEquals("left safe margin", (size[0] - expectedWidth) / 2, bounds[0], 2);
-            assertEquals("top safe margin", (size[1] - expectedHeight) / 2, bounds[1], 2);
-            assertEquals("right safe margin", (size[0] + expectedWidth) / 2, bounds[2] + 1, 2);
-            assertEquals("bottom safe margin", (size[1] + expectedHeight) / 2, bounds[3] + 1, 2);
-            assertTrue("the hand drawn letters remain visible", bounds[4] > size[0]);
-            if (name.equals("app_icon")) {
-                for (int y = 0; y < size[1]; y++) for (int x = 0; x < size[0]; x++) {
-                    int pixel = picture.pixels()[y * size[0] + x];
-                    if ((pixel >>> 8 & 255) > 128) continue;
-                    assertTrue("the outline keeps a white rim even under a round crop",
-                            Math.hypot(x + .5 - size[0] / 2.0,
-                                    y + .5 - size[1] / 2.0) < size[0] / 2.0 - 1);
-                }
+        Element vector = drawable("app_icon");
+        for (int side : new int[] {130, 512}) {
+            AwtMusicPen.Picture picture = render(vector, side, side, RED);
+            double expectedWidth = 99.36 * side / number(vector, "viewportWidth");
+            assertCentredOutline(picture, expectedWidth, expectedWidth * 1005 / 2051);
+            for (int y = 0; y < side; y++) for (int x = 0; x < side; x++) {
+                int pixel = picture.pixels()[y * side + x];
+                if ((pixel >>> 8 & 255) > 128) continue;
+                assertTrue("the outline keeps a white rim even under a round crop",
+                        Math.hypot(x + .5 - side / 2.0,
+                                y + .5 - side / 2.0) < side / 2.0 - 1);
             }
-            capture(name, picture);
+            capture("app_icon", picture);
         }
+    }
+
+    @Test public void theFullWordmarkStaysWholeAtSmallAndLargeBannerSizes() throws Exception {
+        Element banner = drawable("tv_banner");
+        assertEquals("banner must include the complete MoonCast logo", "layer-list", banner.getTagName());
+        Element ground = (Element) banner.getElementsByTagName("solid").item(0);
+        Element inset = (Element) banner.getElementsByTagName("inset").item(0);
+        assertEquals("@drawable/mooncast_logo", inset.getAttributeNS(ANDROID, "drawable"));
+        Element wordmark = drawable("mooncast_logo");
+        double wordmarkRatio = number(wordmark, "viewportWidth") / number(wordmark, "viewportHeight");
+        for (int[] size : new int[][] {{320, 180}, {1280, 720}}) {
+            int width = size[0], height = size[1];
+            MusicScreenDrawing.Box logoBox = new MusicScreenDrawing.Box(
+                    insetPixels(inset, "insetLeft", width), insetPixels(inset, "insetTop", height),
+                    width - insetPixels(inset, "insetRight", width),
+                    height - insetPixels(inset, "insetBottom", height));
+            AwtMusicPen.Picture picture;
+            try (AwtMusicPen pen = new AwtMusicPen(width, height)) {
+                pen.fill(new MusicScreenDrawing.Box(0, 0, width, height),
+                        colour(ground) | 0xff000000, 0);
+                pen.glyph(wordmark, logoBox, RED);
+                picture = pen.snapshot();
+            }
+            double expectedWidth = 280.0 * width / 320;
+            assertCentredOutline(picture, expectedWidth, expectedWidth / wordmarkRatio);
+            assertEquals("white margin above the wordmark", 0xffffffff, picture.pixels()[width / 2]);
+            assertEquals("white margin below the wordmark", 0xffffffff,
+                    picture.pixels()[(height - 1) * width + width / 2]);
+            capture("tv_banner", picture);
+        }
+    }
+
+    private static void assertCentredOutline(AwtMusicPen.Picture picture,
+            double expectedWidth, double expectedHeight) {
+        int[] bounds = redBounds(picture);
+        assertEquals("left safe margin", (picture.width() - expectedWidth) / 2, bounds[0], 2);
+        assertEquals("top safe margin", (picture.height() - expectedHeight) / 2, bounds[1], 2);
+        assertEquals("right safe margin", (picture.width() + expectedWidth) / 2, bounds[2] + 1, 2);
+        assertEquals("bottom safe margin", (picture.height() + expectedHeight) / 2, bounds[3] + 1, 2);
+        assertTrue("the hand drawn letters remain visible", bounds[4] > picture.width());
+    }
+
+    private static int insetPixels(Element inset, String edge, int fullSize) {
+        String percent = inset.getAttributeNS(ANDROID, edge);
+        assertTrue("the wordmark margins scale with the banner", percent.endsWith("%"));
+        return (int) (fullSize * Double.parseDouble(percent.substring(0, percent.length() - 1)) / 100);
     }
 
     static AwtMusicPen.Picture render(Element vector, int width, int height, int ink)
@@ -133,11 +169,12 @@ public class LauncherLogoRenderingTest {
         }
     }
 
-    private static Element read(File file) throws Exception {
+    private static Element drawable(String name) throws Exception {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setNamespaceAware(true);
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        return factory.newDocumentBuilder().parse(file).getDocumentElement();
+        return factory.newDocumentBuilder().parse(new File("src/main/res/drawable/" + name + ".xml"))
+                .getDocumentElement();
     }
 
     private static double number(Element element, String name) {

@@ -16,7 +16,7 @@ public final class LauncherMonogramTest {
     private static final String ANDROID = "http://schemas.android.com/apk/res/android";
     private record Segment(int type, double[] coordinates) {}
 
-    @Test public void everyLauncherUsesTheOfficialMAndCWithoutRedrawingTheirCurves()
+    @Test public void bothIconsUseTheOfficialMAndCWithoutRedrawingTheirCurves()
             throws Exception {
         List<Segment> word = segments(path(read("mooncast_logo"), 0));
         List<Segment> m = new ArrayList<>(word.subList(0, 738));
@@ -28,7 +28,7 @@ public final class LauncherMonogramTest {
         c.add(endpoint(1, word.get(1802)));
         c.addAll(word.subList(1803, 2170));
         c.add(new Segment(4, new double[0]));
-        for (String name : new String[] {"app_icon", "app_icon_foreground", "tv_banner"}) {
+        for (String name : new String[] {"app_icon", "app_icon_foreground"}) {
             Element icon = read(name);
             assertSegments(m, segments(named(icon, "official_m")));
             assertSegments(c, segments(named(icon, "official_c")));
@@ -51,8 +51,8 @@ public final class LauncherMonogramTest {
         }
     }
 
-    @Test public void whiteGroundAndEmptyMarginsHaveNoShadowOrAdditionalPaint() throws Exception {
-        for (String name : new String[] {"app_icon", "app_icon_background", "tv_banner"}) {
+    @Test public void iconGroundAndEmptyMarginsHaveNoShadowOrAdditionalPaint() throws Exception {
+        for (String name : new String[] {"app_icon", "app_icon_background"}) {
             Element vector = read(name);
             assertEquals("#FFFFFF", path(vector, 0).getAttributeNS(ANDROID, "fillColor"));
             assertEquals("no gradient or shadow", 0,
