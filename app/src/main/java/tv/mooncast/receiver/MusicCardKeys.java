@@ -8,6 +8,7 @@ import android.os.Handler;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.view.KeyEvent;
+import java.util.function.BooleanSupplier;
 import java.util.function.IntConsumer;
 import java.util.function.Consumer;
 import tv.mooncast.receiver.airplay.MusicCommand;
@@ -24,7 +25,8 @@ import tv.mooncast.receiver.music.SilenceKeys;
  * the media keys that the app in front leaves to the session of the app that plays sound,
  * which this service is.
  *
- * <p>The session says it plays and takes play, pause and previous/next track media keys.
+ * <p>The session follows the card's playback state and takes play, pause and previous/next
+ * track media keys, including while paused.
  * An order that comes while Android says the device is not
  * awake is not the viewer's, and turns nothing: the assistant of Google TV orders a pause as
  * the device sleeps. Nor is a transport order with no key that comes just after such an order,
@@ -40,6 +42,7 @@ final class MusicCardKeys {
 
     private final Context context;
     private final Handler main;
+    private final BooleanSupplier soundPlaying;
     private final IntConsumer viewerKey;
     private final Consumer<MusicCommand> viewerCommand;
     private final Runnable viewerOk;
@@ -48,18 +51,15 @@ final class MusicCardKeys {
     private final CardOrders orders = new CardOrders();
     private final OkPress ok = new OkPress();
     private MediaSession session;
+    private int publishedState = PlaybackState.STATE_NONE;
 
     /** Play/pause callbacks use explicit commands; keys and track callbacks use key codes. */
     MusicCardKeys(Context context, Handler main, IntConsumer viewerKey,
-            Consumer<MusicCommand> viewerCommand) {
-        this(context, main, viewerKey, viewerCommand, () -> {});
-    }
-
-    MusicCardKeys(Context context, Handler main, IntConsumer viewerKey,
-            Consumer<MusicCommand> viewerCommand, Runnable viewerOk) {
+            Consumer<MusicCommand> viewerCommand, Runnable viewerOk, BooleanSupplier soundPlaying) {
         this.viewerOk = viewerOk;
         this.context = context.getApplicationContext();
         this.main = main;
+        this.soundPlaying = soundPlaying;
         this.viewerKey = viewerKey;
         this.viewerCommand = viewerCommand;
         this.power = this.context.getSystemService(PowerManager.class);
@@ -97,12 +97,22 @@ final class MusicCardKeys {
             }
             @Override public void onRewind() { order(false, KeyEvent.KEYCODE_MEDIA_REWIND); }
         }, main);
-        session.setPlaybackState(new PlaybackState.Builder()
-                .setActions(ORDERS_TAKEN)
-                .setState(PlaybackState.STATE_PLAYING, PlaybackState.PLAYBACK_POSITION_UNKNOWN,
-                        1f)
-                .build());
+        refreshPlayback();
         session.setActive(true);
+    }
+
+    /** Samples playback for the card and reports changes to Android while the session is active. */
+    boolean refreshPlayback() {
+        boolean playing = soundPlaying.getAsBoolean();
+        int state = playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED;
+        if (session != null && state != publishedState) {
+            session.setPlaybackState(new PlaybackState.Builder()
+                    .setActions(ORDERS_TAKEN)
+                    .setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, playing ? 1f : 0f)
+                    .build());
+            publishedState = state;
+        }
+        return playing;
     }
 
     /**
@@ -126,5 +136,6 @@ final class MusicCardKeys {
         session.setActive(false);
         session.release();
         session = null;
+        publishedState = PlaybackState.STATE_NONE;
     }
 }

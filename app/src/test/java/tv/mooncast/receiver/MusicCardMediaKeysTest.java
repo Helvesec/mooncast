@@ -1,5 +1,7 @@
 package tv.mooncast.receiver;
 
+import static android.media.session.PlaybackState.STATE_PAUSED;
+import static android.media.session.PlaybackState.STATE_PLAYING;
 import static org.junit.Assert.*;
 
 import android.os.Parcel;
@@ -9,6 +11,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.IntConsumer;
 import java.util.function.Consumer;
 import tv.mooncast.receiver.airplay.MusicCommand;
@@ -181,6 +184,36 @@ public final class MusicCardMediaKeysTest {
                 "active:false", "release"), rig.events());
     }
 
+    @Test public void openingOnPausedMusicKeepsTheSessionActiveAndReportsPause() throws Exception {
+        Rig rig = new Rig(() -> {}, false);
+        assertEquals(STATE_PAUSED, rig.stateCode());
+        assertEquals(0f, rig.stateSpeed(), 0f);
+        assertEquals(List.of("construct", "callback", "state", "active:true"), rig.events());
+        rig.callback("onPlay");
+        assertEquals(List.of(MusicCommand.PLAY), rig.commands);
+        assertEquals(STATE_PAUSED, rig.stateCode());
+    }
+
+    @Test public void pauseAndResumeUpdateTheSameSessionOnlyWhenPlaybackChanges() throws Exception {
+        Rig rig = new Rig();
+        assertEquals(STATE_PLAYING, rig.stateCode());
+        assertEquals(1f, rig.stateSpeed(), 0f);
+        rig.refreshPlayback(false);
+        assertEquals(STATE_PAUSED, rig.stateCode());
+        assertEquals(0f, rig.stateSpeed(), 0f);
+        rig.refreshPlayback(false);
+        rig.refreshPlayback(true);
+        assertEquals(STATE_PLAYING, rig.stateCode());
+        assertEquals(1f, rig.stateSpeed(), 0f);
+        assertEquals(List.of("construct", "callback", "state", "active:true", "state", "state"),
+                rig.events());
+        rig.invoke("close");
+        rig.refreshPlayback(false);
+        assertEquals(STATE_PLAYING, rig.stateCode());
+        rig.invoke("open");
+        assertEquals(STATE_PAUSED, rig.stateCode());
+    }
+
     private static final class Rig {
         final List<Integer> orders = new ArrayList<>();
         final List<MusicCommand> commands = new ArrayList<>();
@@ -202,41 +235,37 @@ public final class MusicCardMediaKeysTest {
         final Class<?> type = runtime.loadClass("tv.mooncast.receiver.MusicCardKeys");
         final Class<?> sessionType = runtime.loadClass("android.media.session.MediaSession");
         final Object value;
-        final Object session;
         final Object callback;
         final Object power;
+        boolean playing;
 
-        Rig() throws Exception { this(null); }
-        Rig(Runnable viewerOk) throws Exception {
+        Rig() throws Exception { this(() -> {}); }
+        Rig(Runnable viewerOk) throws Exception { this(viewerOk, true); }
+
+        Rig(Runnable viewerOk, boolean playing) throws Exception {
+            this.playing = playing;
             Class<?> contextType = runtime.loadClass("android.content.Context");
             Class<?> handlerType = runtime.loadClass("android.os.Handler");
             Object context = contextType.getConstructor().newInstance();
             power = contextType.getField("power").get(context);
-            Constructor<?> constructor;
-            boolean observer = false;
-            try {
-                if (viewerOk == null) throw new NoSuchMethodException();
-                constructor = type.getDeclaredConstructor(contextType, handlerType,
-                        IntConsumer.class, Consumer.class, Runnable.class);
-                observer = true;
-            } catch (NoSuchMethodException legacy) {
-                constructor = type.getDeclaredConstructor(contextType, handlerType,
-                        IntConsumer.class, Consumer.class);
-            }
+            Constructor<?> constructor = type.getDeclaredConstructor(contextType, handlerType,
+                    IntConsumer.class, Consumer.class, Runnable.class, BooleanSupplier.class);
             constructor.setAccessible(true);
             Object handler = handlerType.getConstructor().newInstance();
-            value = observer ? constructor.newInstance(context, handler,
-                    (IntConsumer) orders::add, (Consumer<MusicCommand>) commands::add, viewerOk)
-                    : constructor.newInstance(context, handler,
-                    (IntConsumer) orders::add, (Consumer<MusicCommand>) commands::add);
+            value = constructor.newInstance(context, handler, (IntConsumer) orders::add,
+                    (Consumer<MusicCommand>) commands::add, viewerOk,
+                    (BooleanSupplier) () -> this.playing);
             invoke("open");
-            session = sessionType.getField("latest").get(null);
-            callback = sessionType.getField("callback").get(session);
+            callback = sessionType.getField("callback").get(session());
         }
         void invoke(String name) throws Exception {
             Method method = type.getDeclaredMethod(name);
             method.setAccessible(true);
             method.invoke(value);
+        }
+        void refreshPlayback(boolean playing) throws Exception {
+            this.playing = playing;
+            invoke("refreshPlayback");
         }
         void callback(String name) throws Exception {
             runtime.loadClass("android.media.session.MediaSession$Callback")
@@ -265,11 +294,25 @@ public final class MusicCardMediaKeysTest {
                     .getMethod("onMediaButtonEvent", intentType).invoke(callback, intent);
         }
         @SuppressWarnings("unchecked") List<String> events() throws Exception {
-            return (List<String>) sessionType.getField("events").get(session);
+            return (List<String>) sessionType.getField("events").get(session());
         }
         long stateActions() throws Exception {
-            Object state = sessionType.getField("state").get(session);
+            Object state = state();
             return state.getClass().getField("actions").getLong(state);
+        }
+        int stateCode() throws Exception {
+            Object state = state();
+            return state.getClass().getField("code").getInt(state);
+        }
+        float stateSpeed() throws Exception {
+            Object state = state();
+            return state.getClass().getField("speed").getFloat(state);
+        }
+        private Object state() throws Exception {
+            return sessionType.getField("state").get(session());
+        }
+        private Object session() throws Exception {
+            return sessionType.getField("latest").get(null);
         }
     }
 
@@ -336,15 +379,19 @@ public final class MusicCardMediaKeysTest {
         public void onFastForward() {}
         public void onRewind() {}
     }
-    public static class RecordingState { public long actions; }
+    public static class RecordingState {
+        public long actions;
+        public int code;
+        public float speed;
+    }
     public static class RecordingBuilder {
-        private long actions;
-        public RecordingBuilder setActions(long value) { actions = value; return this; }
-        public RecordingBuilder setState(int state, long position, float speed) { return this; }
-        public RecordingState build() {
-            RecordingState state = new RecordingState();
-            state.actions = actions;
-            return state;
+        private final RecordingState state = new RecordingState();
+        public RecordingBuilder setActions(long value) { state.actions = value; return this; }
+        public RecordingBuilder setState(int code, long position, float speed) {
+            state.code = code;
+            state.speed = speed;
+            return this;
         }
+        public RecordingState build() { return state; }
     }
 }

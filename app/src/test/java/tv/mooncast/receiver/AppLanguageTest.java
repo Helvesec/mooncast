@@ -141,7 +141,7 @@ public class AppLanguageTest {
             assertFalse(window, text.contains("this.context = new ContextThemeWrapper("));
         }
         assertTrue(source("MusicCardWindow").contains(
-                "card.follow(music, soundArrives, false, DeviceWord.of(drawn));"));
+                "card.follow(music, keys::refreshPlayback, false, DeviceWord.of(drawn));"));
     }
 
     @Test public void thePlacementStartUsesTheLanguageOfTheApp() throws Exception {

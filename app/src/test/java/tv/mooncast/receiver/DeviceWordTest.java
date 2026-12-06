@@ -215,7 +215,7 @@ public class DeviceWordTest {
         assertTrue(card.contains(
                 "case RESTORED: return resources.getString(R.string.music_card_restored, device);"));
         assertTrue(source("MusicCardWindow").contains(
-                "card.follow(music, soundArrives, false, DeviceWord.of(drawn));"));
+                "card.follow(music, keys::refreshPlayback, false, DeviceWord.of(drawn));"));
         assertTrue(source("MusicActivity").contains(
                 "card.follow(music, service::soundPlaying, DeviceWord.of(this));"));
     }

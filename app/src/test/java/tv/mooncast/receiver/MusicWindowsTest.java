@@ -83,7 +83,8 @@ public class MusicWindowsTest {
         assertTrue(window.contains("@Override public void onTrackChanged() { if"
                 + " (music.takesPlayPause()) keys.open(); else keys.close(); card.refresh(); }"));
         assertTrue(window.contains("music::onViewerKey, music::onViewerCommand, "
-                + "() -> music.barAim().cancelSilence(\"ok\"))"));
+                + "() -> music.barAim().cancelSilence(\"ok\"), soundArrives)"));
+        assertTrue(window.contains("card.follow(music, keys::refreshPlayback, false,"));
     }
 
     /**

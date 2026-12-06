@@ -75,7 +75,9 @@ final class MusicCardWindow {
                 glass.corner(), 1, false, "MoonCast card"), glass);
         BubbleContentChange changes = new BubbleContentChange(card, window);
         card.resizeWith(changes);
-        card.follow(music, soundArrives, false, DeviceWord.of(drawn));
+        MusicCardKeys keys = new MusicCardKeys(context, main, music::onViewerKey,
+                music::onViewerCommand, () -> music.barAim().cancelSilence("ok"), soundArrives);
+        card.follow(music, keys::refreshPlayback, false, DeviceWord.of(drawn));
         CornerPlace corner = new CornerPlace(resources, window, card, changes);
         corner.place();
         // Choose the launcher area before show() measures the glass and starts its entry.
@@ -86,8 +88,6 @@ final class MusicCardWindow {
             return null;
         }
         corner.shown();
-        MusicCardKeys keys = new MusicCardKeys(context, main, music::onViewerKey,
-                music::onViewerCommand, () -> music.barAim().cancelSilence("ok"));
         // A clip heard alone has keys of its own, which pause it: see CardCover.
         if (music.takesPlayPause()) keys.open();
         volumes.read(card);
