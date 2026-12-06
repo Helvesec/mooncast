@@ -10,3 +10,8 @@ newline-separated classpath for Robolectric 4.17 and its runtime dependencies, i
 Set `JAVA_HOME` to the JDK used by the build. The runner downloads nothing, writes only
 under `app/build/hud-framework`, and does not use adb or an emulator. None of these test
 tools are packaged in MoonCast. A missing dependency is a failure, never a passing skip.
+
+Use `--test tv.mooncast.receiver.card.CardWindowDepartureTest` to check overlay departure
+through Android's dialog and window manager. It checks immediate removal for a launcher
+frame and animated removal for MoonCast's frame, including both windows and the completion
+callback.

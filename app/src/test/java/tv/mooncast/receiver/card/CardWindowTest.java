@@ -122,12 +122,6 @@ public class CardWindowTest {
         assertTrue(close, close.contains("windows.removeViewImmediate(shade);"));
     }
 
-    @Test public void launcherFramedContentLeavesWithNoDepartureFrames() throws Exception {
-        String leave = body("public void leave(");
-        assertTrue("launcher-owned frames disappear independently of the overlay",
-                leave.contains("take(launcherFrame ? CardLife.Step.REMOVE : life.leave());"));
-    }
-
     /**
      * Hidden, the window of the glass is no longer visible for Android: it gives the focus
      * away, and its views hear they are unseen. At nothing it was still visible, and kept the
