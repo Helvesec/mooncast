@@ -27,7 +27,6 @@ public final class AndroidSoundFocus implements SoundFocus.Platform,
                         .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                         .build())
-                .setWillPauseWhenDucked(true)
                 .setOnAudioFocusChangeListener(this, main)
                 .build();
     }
@@ -52,13 +51,13 @@ public final class AndroidSoundFocus implements SoundFocus.Platform,
         if (change == AudioManager.AUDIOFOCUS_LOSS) {
             log.info("Another app took the audio focus for good");
             focus.onLost();
-        } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
-                || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
+        } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
             log.info("Another app took the audio focus for a moment");
             focus.onLostForAMoment();
         } else if (change == AudioManager.AUDIOFOCUS_GAIN) {
             log.info("The audio focus came back");
             focus.onRegained();
         }
+        // The mixer handles ducking without interrupting either player.
     }
 }
