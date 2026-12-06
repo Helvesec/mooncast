@@ -47,6 +47,20 @@ public final class MusicThumbnailGlassTest {
         }
     }
 
+    @Test public void theOverlayDelegatesGlassBlurAndShadowTogetherBeforeItPlacesTheCard()
+            throws Exception {
+        String place = CardSource.body("CardWindow", "public void placeOverlay(");
+        int frameChoice = place.indexOf("launcherFrame = region != null && region.launcherFrame");
+        int surface = place.indexOf("surface.drawFrame(!launcherFrame)");
+        assertTrue(place, frameChoice >= 0 && surface > frameChoice
+                && surface < place.indexOf("sizeChange.cancel(true)"));
+        String drawFrame = CardSource.body("CardWindowSurface", "void drawFrame(");
+        assertTrue(drawFrame, drawFrame.contains("music.setAlpha(draw ? 255 : 0)"));
+        assertTrue(drawFrame, drawFrame.contains("musicBlur.drawFrame(draw)"));
+        String frame = CardSource.body("CardWindow", "private void frame(");
+        assertTrue(frame, frame.contains("alpha > 0 && !launcherFrame ? overlayTouch.shadeAlpha : 0"));
+    }
+
     @Test public void theSenderUsesTheSameWhiteInkAsAirPlayOverTheGlass() throws Exception {
         String header = CardSource.body("MusicThumbnail", "private void drawHeader(");
         assertTrue("The sender needs white ink over the bright parts of the glass",

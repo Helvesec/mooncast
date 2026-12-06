@@ -70,6 +70,7 @@ public final class CardWindow {
     private final CardOverlayTouch overlayTouch;
     private float cornerLeft, cornerBottom;
     private int bubbleHeight;
+    private boolean launcherFrame;
     private final CardShade shade;
     private final CardMotion motion;
     private final CardMotion.Moved moved = this::frame;
@@ -98,13 +99,8 @@ public final class CardWindow {
     /** What a card in a screen keeps free above and below it when it must. */
     private int roomAbove;
     private int roomBelow;
-    /** The window of the shadow of a card over the other apps; null otherwise. */
     private WindowManager.LayoutParams shadePlace;
-    /**
-     * Whether that window was added, and is to be removed: Android says it is attached only
-     * once it has drawn, and a card taken away before that left its shadow on screen for
-     * good.
-     */
+    /** A laid shadow must be removed even before Android reports its first attachment. */
     private boolean shadeLaid;
 
     private CardWindow(CardLayers.Host host, Activity activity, Context context, View content,
@@ -217,6 +213,8 @@ public final class CardWindow {
 
     /** Submits the new shape’s width and position using its natural (possibly fixed) height. */
     public void placeOverlay(BubbleRegion region, int width) {
+        launcherFrame = region != null && region.launcherFrame;
+        surface.drawFrame(!launcherFrame);
         bubblePlace.region(region);
         holder.wantedWidth = width;
         sizeChange.cancel(true);
@@ -453,7 +451,7 @@ public final class CardWindow {
         place.y = CardLayers.windowY(host, restY, below);
         window.setAttributes(place);
         if (shadeLaid) {
-            float shadeAlpha = alpha > 0 ? overlayTouch.shadeAlpha : 0;
+            float shadeAlpha = alpha > 0 && !launcherFrame ? overlayTouch.shadeAlpha : 0;
             if (shadePlace.alpha != shadeAlpha) {
                 shadePlace.alpha = shadeAlpha;
                 windows.updateViewLayout(shade, shadePlace);

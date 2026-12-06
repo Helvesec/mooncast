@@ -71,7 +71,7 @@ public class CardWindowTest {
         assertTrue(shade, shade.contains("CardLayers.shadeFlags()"));
         assertTrue(shade, shade.contains("shadePlace.alpha = 0;"));
         assertTrue(body("private void frame(").contains(
-                "float shadeAlpha = alpha > 0 ? overlayTouch.shadeAlpha : 0;"));
+                "float shadeAlpha = alpha > 0 && !launcherFrame ? overlayTouch.shadeAlpha : 0;"));
         assertTrue(body("private float shadeGain(").contains(
                 "CardLayers.shadeGain(overlayTouch.shadeAlpha)"));
     }

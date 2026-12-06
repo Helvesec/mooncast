@@ -76,6 +76,31 @@ public final class MusicWindowBlurTest {
         assertEquals(List.of(true), drawn);
     }
 
+    @Test public void delegatedFramesStayClearAcrossBlurChangesAndRestoreTheLatestCapability()
+            throws Exception {
+        Platform platform = new Platform(true);
+        List<Boolean> drawn = new ArrayList<>();
+        MusicWindowBlur blur = new MusicWindowBlur(platform, drawn::add, 45);
+        var drawFrame = MusicWindowBlur.class.getDeclaredMethod("drawFrame", boolean.class);
+        drawFrame.invoke(blur, false);
+        blur.open();
+        assertEquals(List.of(false), drawn);
+        assertEquals(0, platform.radius);
+        platform.listener.accept(false);
+        platform.listener.accept(true);
+        assertEquals(0, platform.radius);
+        drawFrame.invoke(blur, true);
+        assertEquals(45, platform.radius);
+        assertTrue(drawn.get(drawn.size() - 1));
+        drawFrame.invoke(blur, false);
+        assertEquals(0, platform.radius);
+        platform.listener.accept(false);
+        drawFrame.invoke(blur, true);
+        assertEquals(0, platform.radius);
+        assertFalse(drawn.get(drawn.size() - 1));
+        assertEquals(1, platform.followed);
+    }
+
     @Test public void anUnavailableRadiusOrListenerFallsBackWithoutClosingTheCard() {
         for (boolean listenerFails : new boolean[] {false, true}) {
             Platform platform = new Platform(true);

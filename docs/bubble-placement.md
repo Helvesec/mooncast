@@ -2,7 +2,8 @@
 
 The launcher selected as Android's HOME app can suggest where MoonCast places its music
 bubble on the launcher's screen. With version 1 the overlay uses the ordinary bubble.
-Version 2 also lets the launcher choose the AirPlay card. Without a valid suggestion the
+Version 2 also lets the launcher choose the AirPlay card with MoonCast's glass and shadow.
+Version 3 lets the launcher draw the card's frame itself. Without a valid suggestion the
 ordinary bubble stays in its usual bottom-left corner.
 
 ## Trust and lifetime
@@ -76,6 +77,13 @@ Ordinary bubble moves use the existing 250 ms ease-out movement and respect Andr
 animation duration setting. An AirPlay card takes its new position and dimensions in the
 same window update. The glass and its separate shadow follow the same bounds.
 
+For a launcher-drawn frame, MoonCast draws the same AirPlay card content and leaves the
+frame transparent. The launcher supplies the tint, border, blur and shadow it wants.
+The window keeps passing touches through and its contents keep the same opacity. The
+launcher can restore MoonCast's glass and shadow in the same rectangle with a new card
+request with frame owner `0`, or with a V2 card request. Withdrawing the placement brings
+back the ordinary bubble with its glass and shadow in the default corner.
+
 ## Binder interface
 
 Bind explicitly to:
@@ -92,7 +100,7 @@ Applications targeting Android 11 or later should declare package visibility:
 </queries>
 ```
 
-Both versions use the descriptor `tv.mooncast.receiver.bubble.IPlacementV1`. Transaction
+All versions use the descriptor `tv.mooncast.receiver.bubble.IPlacementV1`. Transaction
 **1** requests an area. Transaction **2** withdraws it. Both are synchronous Binder
 transactions (`flags = 0`). Their reply describes the queue state. The receiver determines
 overlay visibility and fit when it processes the request.
@@ -100,19 +108,22 @@ overlay visibility and fit when it processes the request.
 | Order | Parcel field | Value |
 |---|---|---|
 | 1 | `writeInterfaceToken` | `tv.mooncast.receiver.bubble.IPlacementV1` |
-| 2 | `writeInt` | Contract version `1` or `2` |
+| 2 | `writeInt` | Contract version `1`, `2` or `3` |
 | 3 | `writeString` | Calling application's package name, at most 200 characters |
 | 4 | `writeStrongBinder` | Non-null activity-lifetime token |
 | 5–8, request only | `writeInt` | Left, top, right, bottom in `0..10000` |
-| 9, version 2 request only | `writeInt` | `0` ordinary bubble, `1` AirPlay card |
+| 9, version 2 or 3 request only | `writeInt` | `0` ordinary bubble, `1` AirPlay card |
+| 10, version 3 request only | `writeInt` | `0` MoonCast frame, `1` launcher frame (AirPlay card only) |
 
 Read the reply with `readException()`, followed by `readInt()`: **1** means queued and **0**
 means ignored. Unknown versions, trailing fields, malformed fields, file descriptors and
-parcels larger than **1024 bytes** are refused. Other shape values are also refused.
+parcels larger than **1024 bytes** are refused. Other shape and frame owner values are
+also refused.
 No Bundle or caller-supplied Parcelable is decoded. Unknown transaction codes are not
-handled. A launcher that supports older MoonCast builds can retry a refused V2 request
-with V1 while its activity is resumed. Withdrawal may use either supported version and
-always carries the activity's same token.
+handled. A launcher that supports older MoonCast builds can retry with V2 and then V1
+while its activity is resumed, allowing the same spacing as for other requests. Draw a
+launcher-owned frame only for an accepted V3 card request with frame owner `1`.
+Withdrawal may use any supported version and always carries the activity's same token.
 
 Placement updates are limited to one accepted request every **250 ms**, at most four per
 second. Excess requests are ignored, not buffered for later movement. Only one request can

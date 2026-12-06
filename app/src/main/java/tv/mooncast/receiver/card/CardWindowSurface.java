@@ -55,6 +55,14 @@ final class CardWindowSurface {
         window.setBackgroundDrawable(ownGlass == null ? glass : ownGlass);
     }
 
+    /** Keep the overlay window and its outline when the launcher draws the frame. */
+    void drawFrame(boolean draw) {
+        if (ownGlass instanceof MusicCardGlassDrawable music) {
+            music.setAlpha(draw ? 255 : 0);
+            musicBlur.drawFrame(draw);
+        }
+    }
+
     CardGlass.Fill fill() { return glass.fill(); }
 
     void open() {

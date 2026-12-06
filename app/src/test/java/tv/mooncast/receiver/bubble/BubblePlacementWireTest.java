@@ -65,6 +65,38 @@ public class BubblePlacementWireTest {
         assertEquals(0, subpixel.heightAt(720));
     }
 
+    @Test public void versionThreeLetsTheLauncherSupplyAndWithdrawTheCardFrame() throws Exception {
+        BubbleRegion onLauncherFrame = read(1, 200,
+                3, "tv.example.launcher", token, 2500, 1500, 5250, 6000, 1, 1).region;
+        BubbleRegion ownFrame = read(1, 200,
+                3, "tv.example.launcher", token, 2500, 1500, 5250, 6000, 1, 0).region;
+        BubbleRegion versionTwo = read(1, 200,
+                2, "tv.example.launcher", token, 2500, 1500, 5250, 6000, 1).region;
+        var owner = BubbleRegion.class.getField("launcherFrame");
+        assertTrue(owner.getBoolean(onLauncherFrame));
+        assertFalse(owner.getBoolean(ownFrame));
+        assertFalse(owner.getBoolean(versionTwo));
+        assertEquals(BubbleRegion.Shape.CARD, onLauncherFrame.shape);
+        assertEquals(versionTwo.widthAt(1920), onLauncherFrame.widthAt(1920));
+        assertEquals(versionTwo.heightAt(1080), onLauncherFrame.heightAt(1080));
+        BubblePlacementWire.Message clear = read(2, 100, 3, "tv.example.launcher", token);
+        assertNotNull(clear);
+        assertSame(token, clear.token);
+        assertNull(clear.region);
+    }
+
+    @Test public void versionThreeKeepsTheCardLimitsAndRequiresAnExactFrameOwner() {
+        assertNotNull(read(1, 200, 3, "tv.example.launcher", token, 0, 0, 10000, 10000, 0, 0));
+        assertNotNull(read(1, 200, 3, "tv.example.launcher", token, 500, 500, 8500, 6750, 1, 1));
+        assertNull(read(1, 200, 3, "tv.example.launcher", token, 500, 500, 8500, 6751, 1, 1));
+        assertNull(read(1, 200, 3, "tv.example.launcher", token, 500, 500, 8501, 6000, 1, 1));
+        assertNull(read(1, 200, 3, "tv.example.launcher", token, 0, 0, 5000, 5000, 0, 1));
+        assertNull(read(1, 200, 3, "tv.example.launcher", token, 0, 0, 5000, 5000, 1, 2));
+        assertNull(read(1, 200, 3, "tv.example.launcher", token, 0, 0, 5000, 5000, 1));
+        assertNull(read(1, 200, 3, "tv.example.launcher", token, 0, 0, 5000, 5000, 1, 1, 0));
+        assertNull(read(2, 100, 3, "tv.example.launcher", token, 1));
+    }
+
     @Test public void aLauncherCannotRequestAFullScreenOrOversizedCard() {
         int[][] denied = {
                 {0, 0, 10000, 10000}, {0, 4000, 10000, 6000}, {4000, 0, 6000, 10000},

@@ -17,6 +17,8 @@ public final class MusicWindowBlur {
     private boolean started;
     private boolean closed;
     private boolean listening;
+    private boolean drawFrame = true;
+    private boolean available;
     private final Consumer<Boolean> listener = enabled -> {
         if (listening) changed(enabled);
     };
@@ -49,7 +51,19 @@ public final class MusicWindowBlur {
 
     private void changed(Boolean enabled) {
         if (closed) return;
-        boolean blurred = Boolean.TRUE.equals(enabled) && radius > 0;
+        available = Boolean.TRUE.equals(enabled);
+        apply();
+    }
+
+    /** A delegated frame keeps listening so its own blur can return when requested. */
+    void drawFrame(boolean draw) {
+        if (drawFrame == draw) return;
+        drawFrame = draw;
+        if (started && !closed && platform != null) apply();
+    }
+
+    private void apply() {
+        boolean blurred = drawFrame && available && radius > 0;
         try {
             platform.radius(blurred ? radius : 0);
         } catch (RuntimeException unavailable) {
