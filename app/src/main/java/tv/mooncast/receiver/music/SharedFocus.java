@@ -210,7 +210,7 @@ public final class SharedFocus {
     /** Arrivals can precede their first sound, and outlive a sound closed between tracks. */
     private final List<Part> parts = new ArrayList<>();
     private boolean inFront;
-    /** Android accepted the request, including one whose gain is delayed. */
+    /** The platform owns a request that we can cancel, including one still waiting for a grant. */
     private boolean platformRequested;
     private boolean platformHeld;
     private boolean lostWhileArriving;

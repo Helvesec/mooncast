@@ -34,7 +34,7 @@ public final class SoundFocus implements SharedFocus.Listener {
         /** Whether the original arrival can still retain a waiting presentation. */
         default boolean awaitingArrival() { return false; }
 
-        /** @return true when the request was granted or accepted for a later gain */
+        /** @return true when the request is held or pending and can still be cancelled */
         boolean request();
 
         /** An accepted share may still be waiting for a grant or for the focus to return. */

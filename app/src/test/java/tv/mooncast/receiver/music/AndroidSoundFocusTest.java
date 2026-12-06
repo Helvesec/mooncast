@@ -3,11 +3,14 @@ package tv.mooncast.receiver.music;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.os.Handler;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.Test;
 import tv.mooncast.receiver.AndroidBoundaries;
 import tv.mooncast.receiver.airplay.ReceiverLog;
@@ -17,28 +20,40 @@ import tv.mooncast.receiver.media.HandRunThread;
 public final class AndroidSoundFocusTest {
     private static final class Focus {
         final Object audio;
+        final Object handler;
+        final HandRunThread main = new HandRunThread();
         final SharedFocus shared;
 
         Focus(int answer) throws Exception {
+            String adapterName = AndroidSoundFocus.class.getName();
             AndroidBoundaries platform = new AndroidBoundaries(
-                    AndroidSoundFocus.class.getName()::equals)
+                    name -> name.equals(adapterName) || name.startsWith(adapterName + "$"))
                     .replace("android.media.AudioAttributes$Builder", AttributesBuilder.class)
                     .replace("android.media.AudioFocusRequest$Builder", RequestBuilder.class)
                     .replace("android.media.AudioFocusRequest", Request.class)
-                    .replace("android.media.AudioManager", Manager.class);
+                    .replace("android.media.AudioManager", Manager.class)
+                    .replace("android.os.Handler", Callbacks.class);
             Class<?> manager = platform.loadClass("android.media.AudioManager");
-            Class<?> source = platform.loadClass(AndroidSoundFocus.class.getName());
+            Class<?> handlerType = platform.loadClass(Handler.class.getName());
+            Class<?> source = platform.loadClass(adapterName);
             audio = manager.getConstructor(int.class).newInstance(answer);
+            handler = handlerType.getConstructor(HandRunThread.class).newInstance(main);
             SoundFocus.Platform adapter = (SoundFocus.Platform) source
-                    .getConstructor(manager, Handler.class, ReceiverLog.class)
-                    .newInstance(audio, null, ReceiverLog.NONE);
-            shared = new SharedFocus(adapter, new HandRunThread());
+                    .getConstructor(manager, handlerType, ReceiverLog.class)
+                    .newInstance(audio, handler, ReceiverLog.NONE);
+            shared = new SharedFocus(adapter, main);
             source.getMethod("tell", SharedFocus.class).invoke(adapter, shared);
         }
 
         Object request() throws Exception { return audio.getClass().getField("last").get(audio); }
 
+        Runnable dequeuedRetry() throws Exception {
+            return (Runnable) handler.getClass().getField("lastPosted").get(handler);
+        }
+
         int count(String name) throws Exception { return audio.getClass().getField(name).getInt(audio); }
+
+        void answer(int code) throws Exception { audio.getClass().getField("answer").setInt(audio, code); }
 
         static void deliver(Object request, int change) throws Exception {
             request.getClass().getMethod("deliver", int.class).invoke(request, change);
@@ -120,20 +135,103 @@ public final class AndroidSoundFocusTest {
         assertTrue(music.canPlaySound());
     }
 
-    @Test public void aHardRefusalUnregistersTheAndroidListenerAndKeepsNoShare() throws Exception {
+    @Test public void aHardRefusalUnregistersTheRejectedAndroidListener() throws Exception {
         Focus f = new Focus(AudioManager.AUDIOFOCUS_REQUEST_FAILED);
         SharedFocus.Part music = f.shared.part();
-        assertFalse(music.request());
+        music.request();
         assertEquals(1, f.count("abandons"));
         Focus.deliver(f.request(), AudioManager.AUDIOFOCUS_GAIN);
         assertFalse(music.canPlaySound());
+    }
+
+    @Test public void aHardRefusalIsRetriedForAnOpenStreamWithoutANewPlayRequest() throws Exception {
+        Focus f = new Focus(AudioManager.AUDIOFOCUS_REQUEST_FAILED);
+        SharedFocus.Part part = f.shared.part();
+        List<Boolean> silence = new ArrayList<>();
+        SoundFocus sound = new SoundFocus(part, new SoundFocus.Sound() {
+            @Override public void silence(boolean silenced) { silence.add(silenced); }
+            @Override public void end() { throw new AssertionError("no granted focus was lost"); }
+        });
+        part.tell(sound);
+        sound.onSoundOpened();
+        assertEquals(List.of(true), silence);
+        f.main.pass(10_000);
+        assertTrue(f.count("requests") > 1);
+        assertFalse(sound.canPlaySound());
+        f.answer(AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+        f.main.pass(10_000);
+        assertTrue(sound.canPlaySound());
+        assertEquals(List.of(true, false), silence);
+        assertEquals(0, f.main.pendingTasks());
+    }
+
+    @Test public void aDelayedRequestPromotedWithoutACallbackCanBeConfirmedWithItsSameIdentity()
+            throws Exception {
+        Focus f = new Focus(AudioManager.AUDIOFOCUS_REQUEST_DELAYED);
+        SharedFocus.Part part = f.shared.part();
+        assertTrue(part.request());
+        Object delayed = f.request();
+        Focus.deliver(delayed, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK);
+        assertFalse(part.canPlaySound());
+        f.answer(AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+        f.main.pass(10_000);
+        assertTrue("the retry received a synchronous grant", part.canPlaySound());
+        assertSame(delayed, f.request());
+        assertEquals(0, f.count("abandons"));
+
+        int before = f.count("requests");
+        Focus.deliver(delayed, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT);
+        f.main.pass(10_000);
+        assertFalse("a real interruption still has to wait for gain", part.canPlaySound());
+        assertEquals(before, f.count("requests"));
+        Focus.deliver(delayed, AudioManager.AUDIOFOCUS_GAIN);
+        assertTrue(part.canPlaySound());
+    }
+
+    @Test public void theLastWaitingPartCancelsItsRetryEvenIfTheCallbackWasDequeued()
+            throws Exception {
+        Focus f = new Focus(AudioManager.AUDIOFOCUS_REQUEST_FAILED);
+        SharedFocus.Part first = f.shared.part();
+        SharedFocus.Part second = f.shared.part();
+        first.request();
+        Runnable old = f.dequeuedRetry();
+        assertTrue(old != null);
+        second.request();
+        first.abandon();
+        assertEquals(1, f.main.pendingTasks());
+        second.abandon();
+        assertEquals(0, f.main.pendingTasks());
+
+        first.request();
+        int before = f.count("requests");
+        old.run();
+        assertEquals(before, f.count("requests"));
+        f.answer(AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+        f.main.pass(10_000);
+        assertTrue(first.canPlaySound());
+        assertFalse(second.canPlaySound());
+    }
+
+    public static final class Callbacks {
+        private final HandRunThread main;
+        public Runnable lastPosted;
+
+        public Callbacks(HandRunThread main) { this.main = main; }
+
+        public boolean postDelayed(Runnable task, long delay) {
+            lastPosted = task;
+            main.postDelayed(task, delay);
+            return true;
+        }
+
+        public void removeCallbacks(Runnable task) { main.removeCallbacks(task); }
     }
 
     public static final class Manager {
         public Request last;
         public int requests;
         public int abandons;
-        private final int answer;
+        public int answer;
 
         public Manager(int answer) { this.answer = answer; }
 
