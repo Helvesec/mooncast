@@ -1727,12 +1727,13 @@ public class SessionDeskTest {
         thread.pass(0);
         shared.onLost();
         assertFalse(asked.stream().anyMatch(s -> s.startsWith("end on ")));
+        assertEquals(List.of(true), silenced);
         thread.pass(1_000);
         assertTrue(asked.contains("music"));
         assertEquals(1, asked.stream().filter("request"::equals).count());
         shared.screenInFront(true);
         assertEquals(2, asked.stream().filter("request"::equals).count());
-        assertFalse(silenced.contains(true));
+        assertEquals(List.of(true, false), silenced);
         shared.onLost();
         assertTrue("an app taking focus after arrival ends the session",
                 asked.stream().anyMatch(s -> s.startsWith("end on ")));

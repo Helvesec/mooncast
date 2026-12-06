@@ -21,6 +21,8 @@ public final class AudioRenderer {
     private float gain = 1f;
     /** Silenced by this device, whatever volume the sender sets. */
     private boolean silenced;
+    /** Every session waits for its own decision on the main thread. */
+    private boolean focusAudible;
     /** A screen stream belongs to this session even before its first codec configuration. */
     private boolean pictures;
     /** A state received before the stream opens applies to that first output. */
@@ -54,6 +56,8 @@ public final class AudioRenderer {
         seekGain.clear();
         clock = senderClock;
         gain = 1f;
+        focusAudible = false;
+        if (player != null) player.setGain(0);
         pictures = false;
         pendingPause = false;
         covered = false;
@@ -63,6 +67,7 @@ public final class AudioRenderer {
 
     public synchronized void onFormat(AudioFormat format) {
         boolean initiallyPaused = player == null && pendingPause;
+        focusAudible = false;
         closePlayer();
         if (clock == null) return;
         SoundResume.HeldOver over = heldOver;
@@ -160,11 +165,19 @@ public final class AudioRenderer {
         if (player != null) player.setGain(heardGain());
     }
 
+    /** A decision for the previous sender must never unmute a new session. */
+    public synchronized void setFocusAudible(SenderClock target, boolean audible) {
+        if (target != clock) return;
+        focusAudible = audible;
+        if (player != null) player.setGain(heardGain());
+    }
+
     private float heardGain() {
-        return VolumeGain.heard(gain, silenced);
+        return VolumeGain.heard(gain, silenced || !focusAudible);
     }
 
     public synchronized void onClosed() {
+        focusAudible = false;
         closePlayer();
     }
 
@@ -173,6 +186,7 @@ public final class AudioRenderer {
         AudioPlayer current = player;
         player = null;
         if (current != null) {
+            current.setGain(0);
             current.close();
             heldOver = current.heldOver();
             delay.left(PlaybackDelay.Medium.SOUND);

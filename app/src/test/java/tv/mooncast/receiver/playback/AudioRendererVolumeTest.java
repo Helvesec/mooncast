@@ -21,6 +21,7 @@ public class AudioRendererVolumeTest {
     @Rule public final Timeout limit = Timeout.seconds(20);
 
     private final LinkedBlockingQueue<Float> gains = new LinkedBlockingQueue<>();
+    private final SenderClock clock = readyClock();
     private final AudioRenderer renderer = new AudioRenderer(new PlaybackDelay(),
             new PlaybackStats(false), ReceiverLog.NONE, new AudioPlayer.Devices() {
                 @Override public AudioDecoder decoder(AudioFormat format) { return new Decoder(); }
@@ -30,16 +31,55 @@ public class AudioRendererVolumeTest {
             });
 
     @Before public void openASession() {
+        renderer.onSessionOpened(clock);
+    }
+
+    private static SenderClock readyClock() {
         SenderClock clock = new SenderClock();
         clock.onExchange(0, 0, 0, 0);
-        renderer.onSessionOpened(clock);
+        return clock;
     }
 
     @After public void close() { renderer.onClosed(); }
 
+    @Test public void aStreamOpeningBeforeTheFocusDecisionStartsSilent() throws Exception {
+        renderer.onFormat(FORMAT);
+        assertEquals(0f, next(), 0f);
+        renderer.setFocusAudible(clock, true);
+        assertEquals(1f, next(), 0f);
+        renderer.setFocusAudible(clock, false);
+        assertEquals(0f, next(), 0f);
+        renderer.onVolume(-10);
+        renderer.setSilenced(false);
+        renderer.setFocusAudible(clock, true);
+        assertEquals(0.31623f, next(), 1e-5f);
+    }
+
+    @Test public void aLateGrantFromTheLastSessionCannotUnmuteItsReplacement() throws Exception {
+        renderer.setFocusAudible(clock, true);
+        renderer.onSessionOpened(readyClock());
+        renderer.setFocusAudible(clock, true);
+        renderer.onFormat(FORMAT);
+        assertEquals(0f, next(), 0f);
+    }
+
+    @Test public void aReopenedStreamWithinTheSessionWaitsForItsFocusDecision() throws Exception {
+        renderer.onFormat(FORMAT);
+        assertEquals(0f, next(), 0f);
+        renderer.setFocusAudible(clock, true);
+        assertEquals(1f, next(), 0f);
+        renderer.onClosed();
+        assertEquals(0f, next(), 0f);
+        renderer.setFocusAudible(clock, true);
+        renderer.onFormat(FORMAT);
+        assertEquals(0f, next(), 0f);
+    }
+
     @Test public void theLowestStepOfTheVolumeKeysIsNotHeard() throws Exception {
         renderer.onVolume(-28.125);
         renderer.onFormat(FORMAT);
+        assertEquals(0f, next(), 0f);
+        renderer.setFocusAudible(clock, true);
         assertEquals(0.03924f, next(), 1e-5f);
         renderer.onVolume(-30);
         assertEquals(0f, next(), 0f);
@@ -53,6 +93,9 @@ public class AudioRendererVolumeTest {
         renderer.onVolume(-30);
         renderer.onFormat(FORMAT);
         assertEquals(0f, next(), 0f);
+        renderer.setFocusAudible(clock, true);
+        renderer.onVolume(-10);
+        assertEquals(0.31623f, next(), 1e-5f);
     }
 
     /** The gain the output is given next, other than the one it has. */

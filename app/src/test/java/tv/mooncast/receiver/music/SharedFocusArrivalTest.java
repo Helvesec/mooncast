@@ -248,7 +248,7 @@ public class SharedFocusArrivalTest implements SoundFocus.Platform {
                 "session regained", "video regained"), events);
     }
 
-    @Test public void aRefusedReclaimKeepsPlaybackAndReleasesItsMomentarySilence() {
+    @Test public void aRefusedReclaimDoesNotReportAFalseGain() {
         session.beginArrival();
         session.request();
         shared.onLostForAMoment();
@@ -257,8 +257,7 @@ public class SharedFocusArrivalTest implements SoundFocus.Platform {
         session.arrived();
         shared.screenInFront(true);
         session.abandon();
-        assertEquals(List.of("request", "session moment", "request", "session regained",
-                "session refused"), events);
+        assertEquals(List.of("request", "session moment", "request", "session refused"), events);
     }
 
     @Test public void aNewPartRetriesAfterARefusedReclaimAndSharesOnlyAGrantedFocus() {

@@ -60,7 +60,6 @@ final class AudioOutputFeed {
     private boolean silenceLast;
     /** The underruns the output had counted at the last write. */
     private int underrunsAtWrite;
-    private float appliedGain = Float.NaN;
     private double speed = AudioSyncPolicy.NORMAL_SPEED;
     private boolean speedAdjustable = true;
     private long writtenFrames;
@@ -170,13 +169,6 @@ final class AudioOutputFeed {
     }
 
     void seekGain(SeekOutputGain gain) { seekGain = gain.output(sampleRate, channels); }
-
-    void setGain(float wanted) {
-        if (wanted != appliedGain) {
-            output.setGain(wanted);
-            appliedGain = wanted;
-        }
-    }
 
     /** Frames the output has taken out of its buffer so far. */
     long consumed() {

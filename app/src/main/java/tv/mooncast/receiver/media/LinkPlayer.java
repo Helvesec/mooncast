@@ -257,6 +257,7 @@ final class LinkPlayer implements PlatformPlayer.Reports, PlayerRelay.Player {
     void heard(PlayerSound.Change change) {
         if (released) return;
         String said = change.on(sound);
+        if (player == null) return;
         float volume = sound.gain();
         try {
             player.setVolume(volume);
@@ -305,7 +306,6 @@ final class LinkPlayer implements PlatformPlayer.Reports, PlayerRelay.Player {
         if (!released) apply();
     }
 
-    /** The audio focus went away for a moment or came back: {@link PlayerProgress#focusLost}. */
     void focus(boolean lost) {
         if (released) return;
         if (lost) progress.focusLost(); else progress.focusBack();

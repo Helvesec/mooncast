@@ -521,15 +521,20 @@ public class ResumeCasesTest {
     @Test public void theFocusAndTheMuteHoldOverTheMusicPlayedAgain() throws Exception {
         PausedMusicRig rig = rig(true);
         rig.sink.onVolume(-12);
+        rig.renderer.setFocusAudible(rig.session.clock, true);
+        assertEquals(VolumeGain.fromDecibels(-12), rig.outputs.get(0).gain, 0f);
         pause(rig);
         rig.run(500);
         rig.renderer.setSilenced(true);
+        rig.renderer.setFocusAudible(rig.session.clock, false);
         rig.run(500);
         play(rig);
         rig.run(1_000);
         assertEquals(0f, rig.outputs.get(0).gain, 0f);
         rig.renderer.setSilenced(false);
         rig.run(100);
+        assertEquals("unmuting cannot restore the focus", 0f, rig.outputs.get(0).gain, 0f);
+        rig.renderer.setFocusAudible(rig.session.clock, true);
         assertEquals(VolumeGain.fromDecibels(-12), rig.outputs.get(0).gain, 0f);
     }
 

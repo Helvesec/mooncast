@@ -22,8 +22,7 @@ import tv.mooncast.receiver.music.SoundFocus;
  *
  * <p>The focus is asked for when the video is asked for, so that another app that plays
  * goes quiet, and given back when the presence ends, after any retained clip gap.
- * A video plays even when the focus is
- * refused, as the sound of a session does. A temporary loss pauses the video
+ * A refused request leaves playback silent. A temporary loss pauses the video
  * until the focus comes back, unless its viewer or sender paused it meanwhile. A
  * permanent loss yields the media and its sender session to the app taking the sound. The focus is the receiver's one
  * share of it ({@link SharedFocus}), held together with the sound of a session.
@@ -51,7 +50,7 @@ final class Presence implements SharedFocus.Listener {
 
             @Override public void close() {}
         }, new SoundFocus.Platform() {
-            @Override public boolean request() { return false; }
+            @Override public boolean request() { return true; }
 
             @Override public void abandon() {}
         }, ReceiverLog.NONE, () -> {}, () -> {});
@@ -98,7 +97,7 @@ final class Presence implements SharedFocus.Listener {
         saidAtMs = main.nowMs();
         session.open(said);
         log.info("Media session opened");
-        focusHeld = focus.request();
+        ask();
     }
 
     /** Keep the session and focus while no clip plays; a permanent loss still yields. */
@@ -121,6 +120,7 @@ final class Presence implements SharedFocus.Listener {
         player = opened;
         said = opened.facts();
         saidAtMs = main.nowMs();
+        audible(focusHeld && focus.canPlaySound());
         if (momentaryLoss) opened.focus(true);
     }
 
@@ -141,7 +141,7 @@ final class Presence implements SharedFocus.Listener {
         // A refused request may be tried again when playback starts.
         if (now.status == PlaybackStatus.PLAYING && !focusHeld
                 && (said == null || said.status != PlaybackStatus.PLAYING)) {
-            focusHeld = focus.request();
+            ask();
         }
         said = now;
         saidAtMs = nowMs;
@@ -162,8 +162,26 @@ final class Presence implements SharedFocus.Listener {
         focus.cancelArrival();
     }
 
-    /** Playback continues after a refused arrival; its next play request may ask again. */
-    @Override public void onRequestRefused() { focusHeld = false; }
+    private void ask() {
+        focusHeld = focus.request();
+        audible(focusHeld && focus.canPlaySound());
+    }
+
+    private void audible(boolean value) {
+        if (player != null) player.heard(PlayerSound.focus(value));
+    }
+
+    /** A refused reclaim ends a transient pause with the output still silent. */
+    @Override public void onRequestRefused() {
+        audible(false);
+        if (momentaryLoss && player != null) player.focus(false);
+        momentaryLoss = false;
+        focusHeld = false;
+    }
+
+    @Override public void onWaitingForFocus() { audible(false); }
+
+    @Override public void onFocusReclaimed() { audible(true); }
 
     /** Closing cleared the player already, but its sender session may still have to yield. */
     @Override public void onAbandonedWithLoss() {
@@ -174,12 +192,14 @@ final class Presence implements SharedFocus.Listener {
     @Override public void onLost() {
         focusHeld = false;
         if (!active) return;
+        audible(false);
         log.info("The audio focus is gone for good: the media and its session end");
         yieldPlayback.run();
     }
 
     @Override public void onLostForAMoment() {
         momentaryLoss = active;
+        audible(false);
         if (player == null) return;
         log.info("The video pauses until the audio focus is back");
         player.focus(true);
@@ -187,6 +207,7 @@ final class Presence implements SharedFocus.Listener {
 
     @Override public void onRegained() {
         momentaryLoss = false;
+        audible(true);
         if (player != null) player.focus(false);
     }
 }

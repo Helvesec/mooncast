@@ -46,8 +46,17 @@ public final class SharedFocus {
 
         void onRegained();
 
-        /** An arrival could not take focus back: playback continues without a held share. */
+        /** A protected arrival lost focus and must wait silently for another grant. */
+        default void onWaitingForFocus() {}
+
+        /** The protected arrival renewed its focus without a transient pause. */
+        default void onFocusReclaimed() {}
+
+        /** An arrival could not take focus back and lost its share. */
         default void onRequestRefused() {}
+
+        /** First presentation after the initial focus request was refused. */
+        default void onArrivedAfterRefusal() {}
 
         /** The original arrival ended, after any retained permanent loss was delivered. */
         default void onArrivalEnded() {}
@@ -62,6 +71,7 @@ public final class SharedFocus {
         private boolean arrivesWithWindow;
         /** A card can play now, but a temporary focus pause may still prevent its arrival. */
         private boolean playbackReady;
+        private boolean refusedOnArrival;
         /** The deadline once the first sound or address play request has started it. */
         private long arrivalUntilMs;
         /** Rejects a dequeued callback belonging to an earlier arrival. */
@@ -116,6 +126,7 @@ public final class SharedFocus {
             arrivalDeadline = null;
             arriving = false;
             playbackReady = false;
+            refusedOnArrival = false;
             return arrivalVersion;
         }
 
@@ -135,9 +146,17 @@ public final class SharedFocus {
 
         @Override public void arrived() {
             if (expireIfDue() || !arriving) return;
+            boolean retry = refusedOnArrival;
             long ended = clearArrival();
             if (holding.contains(this)) reclaim();
-            tellArrivalEnded(ended);
+            tellArrived(ended, retry);
+        }
+
+        private void tellArrived(long version, boolean retry) {
+            if (retry && version == arrivalVersion && listener != null) {
+                listener.onArrivedAfterRefusal();
+            }
+            tellArrivalEnded(version);
         }
 
         @Override public void cancelArrival() {
@@ -152,10 +171,18 @@ public final class SharedFocus {
             if (holding.contains(this)) return true;
             if (holding.isEmpty()) {
                 platformHeld = platform.request();
-                if (!platformHeld) return false;
+                if (!platformHeld) {
+                    refusedOnArrival = protectsArrival();
+                    return false;
+                }
             }
+            refusedOnArrival = false;
             holding.add(this);
             return true;
+        }
+
+        @Override public boolean canPlaySound() {
+            return platformHeld && !momentaryLoss && holding.contains(this);
         }
 
         @Override public void abandon() {
@@ -211,9 +238,11 @@ public final class SharedFocus {
         List<Runnable> arrived = new ArrayList<>();
         for (Part part : parts) {
             if (!part.arriving || !part.arrivesWithWindow) continue;
-            presented |= part.protectsArrival() && holding.contains(part);
+            boolean timely = part.protectsArrival();
+            boolean retry = timely && part.refusedOnArrival;
+            presented |= timely && holding.contains(part);
             long version = part.clearArrival();
-            arrived.add(() -> part.tellArrivalEnded(version));
+            arrived.add(() -> part.tellArrived(version, retry));
         }
         if (presented) reclaim();
         else settleLoss();
@@ -224,7 +253,13 @@ public final class SharedFocus {
     public void onLost() {
         platformHeld = false;
         if (awaitingPresentation()) {
+            boolean newlyLost = !lostWhileArriving;
             lostWhileArriving = true;
+            if (newlyLost) {
+                for (Part part : new ArrayList<>(holding)) {
+                    if (part.listener != null) part.listener.onWaitingForFocus();
+                }
+            }
             for (Part part : holding) {
                 if (part.protectsArrival() && part.playbackReady) {
                     reclaim();
@@ -263,14 +298,15 @@ public final class SharedFocus {
         if (!lostWhileArriving || holding.isEmpty()) return;
         lostWhileArriving = false;
         platformHeld = platform.request();
-        // A temporary loss may have paused a video or silenced the session before the
-        // permanent one. The sender's arrival ends that wait, even if focus is refused.
-        if (momentaryLoss) resume();
-        if (!platformHeld) {
+        if (platformHeld) {
+            if (momentaryLoss) resume();
+            else for (Part part : new ArrayList<>(holding)) {
+                if (part.listener != null) part.listener.onFocusReclaimed();
+            }
+        } else {
+            momentaryLoss = false;
             List<Part> refused = new ArrayList<>(holding);
             holding.clear();
-            // Resume a temporary pause before reporting the refusal: that resumption must
-            // not itself ask again. A later sender or viewer request may try anew.
             for (Part part : refused) {
                 part.playbackReady = false;
                 if (part.listener != null) part.listener.onRequestRefused();

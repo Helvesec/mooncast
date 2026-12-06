@@ -685,6 +685,7 @@ public class AudioPauseTest {
             try (Rig rig = new Rig()) {
                 rig.sink.onVolume(-15);
                 rig.renderer.setSilenced(silenced);
+                rig.renderer.setFocusAudible(rig.session.clock, true);
                 float expected = silenced ? 0 : VolumeGain.fromDecibels(-15);
                 assertTrue(expected < 1);
                 rig.sink.onTrackPlaybackState(TrackPlaybackState.PLAYING);

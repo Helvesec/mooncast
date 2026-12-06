@@ -66,6 +66,8 @@ final class SessionDesk implements PlaybackSink.Host, VideoRenderer.Host, Screen
          */
         void soundSilenced(boolean silenced);
 
+        default void soundFocusChanged(SessionInfo target, boolean audible) {}
+
         /** Another app took playback: end the session and any address media as well. */
         default void onPlaybackTaken(SessionInfo target) { endSession(target); }
 
@@ -406,6 +408,7 @@ final class SessionDesk implements PlaybackSink.Host, VideoRenderer.Host, Screen
             music.onSoundOpened();
             media.giveKeptScreenBack("the sound of its session is back");
             focus.onSoundOpened();
+            publishSoundFocus();
             awaited.onSoundOpened();
             if (keptUnlent) music.onScreenReturned();
         });
@@ -414,6 +417,7 @@ final class SessionDesk implements PlaybackSink.Host, VideoRenderer.Host, Screen
     @Override public void onSoundClosed() {
         main.post(() -> {
             if (ended) return;
+            if (session != null) host.soundFocusChanged(session, false);
             awaited.onSoundClosed();
             music.onSoundClosed();
             focus.onSoundClosed(music.keepsPresentation(), music.awaitsPresentation());
@@ -535,6 +539,11 @@ final class SessionDesk implements PlaybackSink.Host, VideoRenderer.Host, Screen
     /** Another app holds the audio focus for a moment, or gave it back. */
     @Override public void silence(boolean silenced) {
         host.soundSilenced(silence.set(SessionSilence.Reason.FOCUS, silenced));
+        publishSoundFocus();
+    }
+
+    private void publishSoundFocus() {
+        if (session != null) host.soundFocusChanged(session, focus.canPlaySound());
     }
 
     /** Another app took the audio focus for good: it is heard instead of the sender. */

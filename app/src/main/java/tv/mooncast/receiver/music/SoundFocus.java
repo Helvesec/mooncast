@@ -37,6 +37,9 @@ public final class SoundFocus implements SharedFocus.Listener {
         /** @return true when the focus was granted */
         boolean request();
 
+        /** A granted share may be waiting for the platform's focus to return. */
+        default boolean canPlaySound() { return true; }
+
         void abandon();
     }
 
@@ -62,15 +65,17 @@ public final class SoundFocus implements SharedFocus.Listener {
         this.sound = sound;
     }
 
-    /** The sound of a session opens. It plays even when the focus is refused. */
+    /** The sound is heard only after the session's focus is granted. */
     public void onSoundOpened() {
         playing = true;
         yielded = false;
         pending = false;
-        if (!held) {
-            held = platform.request();
-            silence(false);
-        }
+        if (!held) ask();
+    }
+
+    private void ask() {
+        held = platform.request();
+        silence(!held || !platform.canPlaySound());
     }
 
     /** Playback yielded before the core closes its stream: give back focus, but stay silent. */
@@ -117,8 +122,7 @@ public final class SoundFocus implements SharedFocus.Listener {
         if (appeared && !playing && !held && !yielded) {
             platform.cancelArrival();
             if (yielded) return;
-            held = platform.request();
-            if (held) silence(false);
+            ask();
         }
         settle();
     }
@@ -129,8 +133,12 @@ public final class SoundFocus implements SharedFocus.Listener {
         settle();
     }
 
+    @Override public void onArrivedAfterRefusal() {
+        if (playing && !held && !yielded) ask();
+    }
+
     private void settle() {
-        if (playing || held && (presented || pending)) return;
+        if (playing || presented || pending) return;
         boolean abandon = held;
         held = false;
         if (abandon) platform.abandon();
@@ -142,9 +150,12 @@ public final class SoundFocus implements SharedFocus.Listener {
         if (!yielded && (playing || presented || pending)) silence(true);
     }
 
+    @Override public void onWaitingForFocus() { onLostForAMoment(); }
+    @Override public void onFocusReclaimed() { onRegained(); }
+
     /** The focus came back. */
     @Override public void onRegained() {
-        if (!yielded && (playing || presented || pending)) silence(false);
+        if (!yielded && held && (playing || presented || pending)) silence(false);
     }
 
     /** Another app took the focus for good: it is heard now, and the session ends. */
@@ -172,10 +183,17 @@ public final class SoundFocus implements SharedFocus.Listener {
         sound.end();
     }
 
-    /** A refused arrival leaves the sound playing, with no focus to give back. */
-    @Override public void onRequestRefused() { held = false; pending = false; }
+    /** A refused arrival leaves the sound silent, with no focus to give back. */
+    @Override public void onRequestRefused() {
+        held = false;
+        pending = false;
+        silence(true);
+    }
 
     public boolean held() { return held; }
+    public boolean canPlaySound() {
+        return playing && held && !silenced && platform.canPlaySound();
+    }
 
     private void silence(boolean value) {
         if (silenced == value) return;

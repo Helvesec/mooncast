@@ -18,7 +18,7 @@ final class AudioTrackOutput implements PcmOutput {
     private final ReceiverLog log;
     private final AudioTimestamp stamp = new AudioTimestamp();
     private AudioTrack track;
-    private float gain = 1f;
+    private float gain;
     /** How long the last write waited for room. */
     private long lastWriteWaitNs;
 
@@ -66,9 +66,18 @@ final class AudioTrackOutput implements PcmOutput {
     }
 
     @Override public void reopen() throws AudioOutputException {
-        track.release();
+        AudioTrack retired;
+        synchronized (this) {
+            retired = track;
+            track = null;
+        }
+        retired.release();
         try {
-            track = open();
+            AudioTrack replacement = open();
+            synchronized (this) {
+                track = replacement;
+                track.setVolume(gain);
+            }
         } catch (UnsupportedAudioException impossible) {
             throw new AudioOutputException("The audio output could not be reopened", impossible);
         }
@@ -99,9 +108,9 @@ final class AudioTrackOutput implements PcmOutput {
         }
     }
 
-    @Override public void setGain(float value) {
+    @Override public synchronized void setGain(float value) {
         gain = value;
-        track.setVolume(value);
+        if (track != null) track.setVolume(value);
     }
 
     @Override public void discard() {
@@ -115,6 +124,7 @@ final class AudioTrackOutput implements PcmOutput {
     }
 
     @Override public void release() {
+        if (track == null) return;
         try {
             track.pause();
             track.flush();
@@ -149,7 +159,7 @@ final class AudioTrackOutput implements PcmOutput {
                     .setBufferSizeInBytes(askedBytes)
                     .setTransferMode(AudioTrack.MODE_STREAM)
                     .build();
-            opened.setVolume(gain);
+            opened.setVolume(0f);
             opened.play();
             log.info(AudioOutputOpening.describe(askedBytes, minimumBytes,
                     opened.getBufferSizeInFrames(), modeName(opened.getPerformanceMode()),

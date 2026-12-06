@@ -24,6 +24,7 @@ public final class PlayerSound {
 
     private final float volume;
     private boolean muted;
+    private boolean hasFocus = true;
     /** The gain of the volume its sender set on its session; 1 until it sets one. */
     private float session = 1;
 
@@ -43,7 +44,14 @@ public final class PlayerSound {
     public void session(double decibels) { session = VolumeGain.fromDecibels(decibels); }
 
     /** The gain to give the player now, from 0 (silent) to 1 (full). */
-    public float gain() { return muted ? 0 : volume * session; }
+    public float gain() { return muted || !hasFocus ? 0 : volume * session; }
+
+    static Change focus(boolean granted) {
+        return sound -> {
+            sound.hasFocus = granted;
+            return granted ? "audio focus granted" : "audio focus unavailable";
+        };
+    }
 
     /** The sender silences the video, or gives it its sound back. */
     static Change silence(boolean silent) {

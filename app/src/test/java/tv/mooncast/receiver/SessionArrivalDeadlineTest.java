@@ -152,7 +152,7 @@ public class SessionArrivalDeadlineTest {
                 f.shared.onLost();
                 f.until(firstSound + 2_999);
                 assertTrue(f.endedAt.isEmpty());
-                assertFalse(f.silenced);
+                assertTrue("the session waits silently for its window", f.silenced);
                 f.until(firstSound + 3_000);
                 assertEquals(List.of(firstSound + 3_000), f.endedAt);
                 assertTrue(f.silenced);

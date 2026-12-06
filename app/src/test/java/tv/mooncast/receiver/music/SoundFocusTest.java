@@ -40,13 +40,14 @@ public final class SoundFocusTest implements SoundFocus.Platform, SoundFocus.Sou
         assertEquals(List.of("request"), events);
     }
 
-    @Test public void theSoundPlaysWhenTheFocusIsRefusedAndNothingIsGivenBack() {
+    @Test public void aRefusedRequestSilencesTheOpenStreamAndGivesNothingBack() {
         granted = false;
 
         focus.onSoundOpened();
+        assertEquals(List.of("request", "silent"), events);
         focus.onSoundClosed();
 
-        assertEquals(List.of("request"), events);
+        assertFalse(events.contains("abandon"));
     }
 
     @Test public void aFocusRefusedIsAskedForAgainByTheNextSound() {
@@ -90,7 +91,7 @@ public final class SoundFocusTest implements SoundFocus.Platform, SoundFocus.Sou
         assertEquals(List.of("request", "silent", "abandon", "heard", "request"), events);
     }
 
-    @Test public void aRefusedArrivalLeavesSoundPlayingWithoutHoldingItsShare() {
+    @Test public void aRefusedArrivalKeepsSoundSilentWithoutHoldingItsShare() {
         for (boolean temporaryFirst : new boolean[] {false, true}) {
             events.clear();
             granted = true;
@@ -105,9 +106,7 @@ public final class SoundFocusTest implements SoundFocus.Platform, SoundFocus.Sou
             granted = false;
             part.arrived();
             assertFalse(sound.held());
-            List<String> after = temporaryFirst
-                    ? List.of("request", "silent", "request", "heard")
-                    : List.of("request", "request");
+            List<String> after = List.of("request", "silent", "request");
             assertEquals("refusal neither ends sound nor retries immediately", after, events);
             shared.onLostForAMoment();
             shared.onLost();
@@ -115,8 +114,7 @@ public final class SoundFocusTest implements SoundFocus.Platform, SoundFocus.Sou
             granted = true;
             sound.onSoundOpened();
             assertTrue(sound.held());
-            assertEquals("request", events.get(events.size() - 1));
-            assertEquals(after.size() + 1, events.size());
+            assertEquals(List.of("request", "heard"), events.subList(after.size(), events.size()));
             sound.onSoundClosed();
             assertEquals("abandon", events.get(events.size() - 1));
         }
@@ -186,12 +184,44 @@ public final class SoundFocusTest implements SoundFocus.Platform, SoundFocus.Sou
         focus.keepPresentation(true);
         focus.keepPresentation(true);
         assertFalse(focus.held());
-        assertEquals(List.of("request", "abandon", "request"), events);
+        assertEquals(List.of("request", "abandon", "request", "silent"), events);
         focus.keepPresentation(false);
         granted = true;
         focus.keepPresentation(true);
         assertTrue(focus.held());
-        assertEquals(List.of("request", "abandon", "request", "request"), events);
+        assertEquals(List.of("request", "abandon", "request", "silent", "heard",
+                "request"), events);
+    }
+
+    @Test public void anInitialDenialRemainsSilentUntilPresentationGrantsFocus() {
+        SharedFocus shared = new SharedFocus(this, new HandRunThread());
+        SharedFocus.Part part = shared.part();
+        SoundFocus sound = new SoundFocus(part, this);
+        part.tell(sound);
+        part.beginArrival();
+        granted = false;
+        sound.onSoundOpened();
+        shared.onRegained();
+        assertFalse(sound.held());
+        assertEquals(List.of("request", "silent"), events);
+
+        granted = true;
+        shared.screenInFront(true);
+        assertTrue(sound.held());
+        assertEquals(List.of("request", "silent", "request", "heard"), events);
+    }
+
+    @Test public void aNewStreamSharingAnInterruptedFocusWaitsForTheActualGain() {
+        SharedFocus shared = new SharedFocus(this, new HandRunThread());
+        SharedFocus.Part part = shared.part();
+        SoundFocus sound = new SoundFocus(part, this);
+        part.tell(sound);
+        assertTrue(shared.part().request());
+        shared.onLostForAMoment();
+        sound.onSoundOpened();
+        assertEquals(List.of("request", "silent"), events);
+        shared.onRegained();
+        assertEquals(List.of("request", "silent", "heard"), events);
     }
 
     @Test public void everyEndOfArrivalRetiresAClosedStreamWithOnlyAPendingScreen() {
@@ -257,16 +287,16 @@ public final class SoundFocusTest implements SoundFocus.Platform, SoundFocus.Sou
         granted = false;
         part.arrived();
         assertFalse(sound.held());
-        assertEquals(List.of("request", "request"), events);
+        assertEquals(List.of("request", "silent", "request"), events);
         sound.onSoundClosed(true);
         sound.keepPresentation(true);
         sound.keepPresentation(true);
-        assertEquals(List.of("request", "request"), events);
+        assertEquals(List.of("request", "silent", "request"), events);
         sound.keepPresentation(false);
         granted = true;
         sound.keepPresentation(true);
         assertTrue(sound.held());
-        assertEquals(List.of("request", "request", "request"), events);
+        assertEquals(List.of("request", "silent", "request", "heard", "request"), events);
     }
 
     @Test public void endingAnOldArrivalMayYieldBeforeAReturningPauseCanRequestFocus() {

@@ -289,10 +289,6 @@ final class AudioPlayback {
     void observePosition() { feed.observePosition(); }
     void seekGain(SeekOutputGain gain) { feed.seekGain(gain); }
 
-    void setGain(float wanted) {
-        feed.setGain(wanted);
-    }
-
     /**
      * Writes what can be written, in the order of the frames. The oldest frame not written
      * yet comes first: silence if it is a silent one, else the samples the decoder gave for

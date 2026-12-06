@@ -470,15 +470,15 @@ public final class ReceiverService extends Service
         @Override public void lookAtLifetime() {
             lifetime.look();
         }
-
         @Override public void picturesHidden(boolean hidden) {
             video.setCovered(hidden);
         }
-
         @Override public void soundSilenced(boolean silenced) {
             audio.setSilenced(silenced);
         }
-
+        @Override public void soundFocusChanged(SessionInfo target, boolean audible) {
+            audio.setFocusAudible(target.clock, audible);
+        }
         @Override public void onPlaybackTaken(SessionInfo target) { media.yieldPlayback(); }
 
         @Override public void endSession(SessionInfo target) {

@@ -2,7 +2,8 @@ package tv.mooncast.receiver.playback;
 
 /**
  * The sound output one audio stream is written to, as {@link AudioPlayback} needs it: samples
- * go in, and the output tells how far it got with them. Used from one thread.
+ * go in, and the output tells how far it got with them. Except for gain changes, used from
+ * the player thread.
  *
  * <p>Frames are counted from the opening of the output, or from the last time it was emptied
  * or replaced.
@@ -52,6 +53,7 @@ interface PcmOutput {
      */
     boolean setSpeed(double factor);
 
+    /** Applies gain to the queued audio as well. May run concurrently with playback or reopening. */
     void setGain(float gain);
 
     /** Drops what is waiting to be played. */

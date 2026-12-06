@@ -27,10 +27,12 @@ public class SessionYieldSilenceTest {
     private static final class Fixture implements AutoCloseable {
         final HandRunThread main = new HandRunThread();
         final List<Boolean> soundChanges = new ArrayList<>();
+        final List<Boolean> focusAtAbandon = new ArrayList<>();
         final SharedFocus shared = new SharedFocus(new SoundFocus.Platform() {
             @Override public boolean request() { requests++; return true; }
             @Override public void abandon() {
                 abandoned++;
+                focusAtAbandon.add(focusAudible);
                 // A platform callback during abandonment must not reach the departing share.
                 shared.onRegained();
             }
@@ -42,6 +44,7 @@ public class SessionYieldSilenceTest {
         int yielded;
         int closedScreens;
         boolean silenced;
+        boolean focusAudible;
         boolean outputOpen;
 
         Fixture(boolean pictures, boolean covered) {
@@ -65,6 +68,9 @@ public class SessionYieldSilenceTest {
                     silenced = value;
                     // This is the service binding to AudioRenderer.setSilenced.
                     if (outputOpen) soundChanges.add(value);
+                }
+                @Override public void soundFocusChanged(SessionInfo target, boolean audible) {
+                    focusAudible = audible;
                 }
                 @Override public void endSession(SessionInfo target) {
                     fail("playback must yield through its host");
@@ -172,6 +178,18 @@ public class SessionYieldSilenceTest {
 
     @Test public void decoderReclamationKeepsMusicAndMirrorSilentUntilTheirCoreCloses() {
         exercise(Cause.RECLAIMED_DECODER);
+    }
+
+    @Test public void closingADeskStreamMutesBeforeReturningFocusEvenWithAQueuedReopen() {
+        try (Fixture f = new Fixture(true, false)) {
+            assertTrue(f.focusAudible);
+            f.desk.onSoundClosed();
+            f.desk.onSoundOpened();
+            f.main.pass(0);
+            assertEquals(List.of(false), f.focusAtAbandon);
+            assertEquals(2, f.requests);
+            assertTrue(f.focusAudible);
+        }
     }
 
     private static void exercise(Cause cause) {

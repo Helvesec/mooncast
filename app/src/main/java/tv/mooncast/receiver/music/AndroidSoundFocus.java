@@ -27,6 +27,7 @@ public final class AndroidSoundFocus implements SoundFocus.Platform,
                         .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                         .build())
+                .setWillPauseWhenDucked(true)
                 .setOnAudioFocusChangeListener(this, main)
                 .build();
     }
@@ -37,8 +38,7 @@ public final class AndroidSoundFocus implements SoundFocus.Platform,
     @Override public boolean request() {
         int result = audio.requestAudioFocus(request);
         boolean granted = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
-        log.info(granted ? "Audio focus taken"
-                : "Audio focus refused (code " + result + "): the sound plays all the same");
+        log.info(granted ? "Audio focus taken" : "Audio focus refused (code " + result + ")");
         return granted;
     }
 
@@ -52,13 +52,13 @@ public final class AndroidSoundFocus implements SoundFocus.Platform,
         if (change == AudioManager.AUDIOFOCUS_LOSS) {
             log.info("Another app took the audio focus for good");
             focus.onLost();
-        } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+        } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+                || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
             log.info("Another app took the audio focus for a moment");
             focus.onLostForAMoment();
         } else if (change == AudioManager.AUDIOFOCUS_GAIN) {
             log.info("The audio focus came back");
             focus.onRegained();
         }
-        // A loss that only asks for a lower volume is served by the system itself.
     }
 }

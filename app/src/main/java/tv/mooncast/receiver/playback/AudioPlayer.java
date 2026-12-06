@@ -66,6 +66,7 @@ final class AudioPlayer {
     private final SoundResume resume;
 
     private final Object queueLock = new Object();
+    private final Object gainLock = new Object();
     private final AudioQueue<Arrival> queue;
     private boolean flushRequested;
     private volatile boolean paused;
@@ -77,7 +78,7 @@ final class AudioPlayer {
     /** When the sender last said "playing", or the stream opened. */
     private volatile long playingSinceNs;
     private volatile boolean closed;
-    private volatile float gain;
+    private float gain;
     private volatile AudioPosition position;
     private AudioDecoder decoder;
     private PcmOutput output;
@@ -171,7 +172,13 @@ final class AudioPlayer {
         }
     }
 
-    void setGain(float value) { gain = value; }
+    void setGain(float value) {
+        synchronized (gainLock) {
+            if (gain == value) return;
+            gain = value;
+            if (output != null) output.setGain(value);
+        }
+    }
 
     boolean paused() { return paused; }
 
@@ -234,7 +241,12 @@ final class AudioPlayer {
                 if (playback != null) playback.closeDiagnostic();
             } finally {
                 try {
-                    if (output != null) output.release();
+                    PcmOutput retired;
+                    synchronized (gainLock) {
+                        retired = output;
+                        output = null;
+                    }
+                    if (retired != null) retired.release();
                 } finally {
                     try {
                         if (decoder != null) decoder.release();
@@ -250,7 +262,11 @@ final class AudioPlayer {
     private void open() throws UnsupportedAudioException, AudioDecoderException,
             AudioOutputException {
         decoder = devices.decoder(format);
-        output = devices.output(format, log);
+        PcmOutput opened = devices.output(format, log);
+        synchronized (gainLock) {
+            output = opened;
+            output.setGain(gain);
+        }
         playback = new AudioPlayback(format, clock, delay, stats, log, decoder, output, nanoTime,
                 this::interrupted);
         if (seekGain != null) playback.seekGain(seekGain);
@@ -302,7 +318,6 @@ final class AudioPlayer {
             playback.discard();
         }
         if (cut != null) resume.paused(playback, cut, !asked, crossedPlay);
-        playback.setGain(gain);
         if (resume.holding()) {
             if (next != null) resume.take(next, paused);
             if (resume.look(playback, paused, playingSinceNs)) holdsNoMore();

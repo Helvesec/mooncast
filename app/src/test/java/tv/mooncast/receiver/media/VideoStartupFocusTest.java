@@ -192,10 +192,12 @@ public class VideoStartupFocusTest implements SoundFocus.Platform {
             NotingPlayer player = ask();
             if (temporaryFirst) shared.onLostForAMoment();
             shared.onLost();
+            assertEquals("the retained loss immediately silences the video", 0f, player.volume, 0f);
             granted = false;
             attachAndLoad(player);
             shared.screenInFront(true);
             assertTrue("refusal does not pause the sender's video", player.running);
+            assertEquals("the sender's video stays silent after refusal", 0f, player.volume, 0f);
             thread.pass(250);
             assertEquals("ending a transient pause must not retry the refused request",
                     before + 2, requests);
@@ -210,6 +212,7 @@ public class VideoStartupFocusTest implements SoundFocus.Platform {
             thread.pass(0);
             assertTrue(player.running);
             assertEquals("the same video's explicit resume asks again", before + 3, requests);
+            assertEquals("a granted retry restores sound", 1f, player.volume, 0f);
             presenter.onStop();
             thread.pass(0);
         }
