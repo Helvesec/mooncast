@@ -307,11 +307,11 @@ public final class CardWindow {
     /** The code slows near transparency before its window disappears. */
     public void softenDeparture() { softDeparture = true; }
 
-    /** Takes the card away: it goes, then its windows are removed, then {@code gone} runs. */
+    /** Removes the card before {@code gone} runs, without a fade over a launcher-owned frame. */
     public void leave(Runnable gone) {
         preparedEntry.cancel();
         afterRemoval = gone;
-        take(life.leave());
+        take(launcherFrame ? CardLife.Step.REMOVE : life.leave());
     }
 
     /** Ends a departure before another overlay takes its place. */

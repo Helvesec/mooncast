@@ -107,7 +107,8 @@ public class CardWindowTest {
     /** A card that leaves is removed before what follows runs. */
     @Test public void theWindowsAreRemovedBeforeWhatFollows() throws Exception {
         String leave = body("public void leave(");
-        assertTrue(leave, leave.contains("afterRemoval = gone; take(life.leave());"));
+        assertTrue(leave, leave.indexOf("afterRemoval = gone;") > 0
+                && leave.indexOf("afterRemoval = gone;") < leave.indexOf("take("));
         String remove = step("REMOVE");
         int removed = remove.indexOf("close();");
         assertTrue(remove, removed > 0 && remove.indexOf("gone.run();") > removed);
@@ -119,6 +120,12 @@ public class CardWindowTest {
         assertTrue(close, close.contains("if (!life.close()) return;"));
         assertTrue(close, close.contains("dialog.dismiss();"));
         assertTrue(close, close.contains("windows.removeViewImmediate(shade);"));
+    }
+
+    @Test public void launcherFramedContentLeavesWithNoDepartureFrames() throws Exception {
+        String leave = body("public void leave(");
+        assertTrue("launcher-owned frames disappear independently of the overlay",
+                leave.contains("take(launcherFrame ? CardLife.Step.REMOVE : life.leave());"));
     }
 
     /**
