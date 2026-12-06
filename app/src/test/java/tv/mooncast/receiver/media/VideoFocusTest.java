@@ -244,11 +244,15 @@ public class VideoFocusTest implements SoundFocus.Platform {
         assertEquals(Arrays.asList(PlaybackStatus.PAUSED), told);
     }
 
-    /** As the sound of a session does: the sender asked for it, and it is heard. */
-    @Test public void aVideoPlaysWhenTheFocusIsRefusedAndAsksAgainWhenItNextGoesOn() {
+    @Test public void anInitiallyRefusedVideoStartsSilentAndCanRetryOnResume() {
         granted = false;
-        NotingPlayer player = playing();
+        NotingPlayer player = ask("http://192.0.2.1/clip.mp4", 1);
+        assertEquals("the player loads at zero gain", 0f, player.volume, 0f);
+        assertTrue(presenter.attach(screen));
+        presenter.setDisplay(surface);
+        player.reports.onLoaded(45_000, 1280, 720);
         assertTrue(player.running);
+        assertEquals(0f, player.volume, 0f);
         // Asked with the request, and once more as the video started to play.
         assertEquals(Arrays.asList("request", "request"), focus);
         thread.pass(30_000);
@@ -258,6 +262,7 @@ public class VideoFocusTest implements SoundFocus.Platform {
         presenter.onViewer(ViewerCommand.PAUSE);
         presenter.onViewer(ViewerCommand.PLAY);
         assertEquals(Arrays.asList("request", "request", "request"), focus);
+        assertEquals(1f, player.volume, 0f);
         player.reports.onEnd();
         assertEquals(Arrays.asList("request", "request", "request", "abandon"), focus);
     }
