@@ -68,7 +68,7 @@ public class MusicWindowsTest {
             assertTrue(name, window.contains("if (!window.show()) { corner.stop();"));
         }
         assertTrue(source("MusicCardWindow").contains(
-                "keys.close(); changes.close(); card.stopFollowing(); volumes.leave(card); corner.leave();"));
+                "changes.close(); card.stopFollowing(); volumes.leave(card); corner.leave();"));
     }
 
     /**

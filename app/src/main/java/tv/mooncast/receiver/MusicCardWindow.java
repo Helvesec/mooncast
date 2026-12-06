@@ -107,11 +107,11 @@ final class MusicCardWindow {
                 log.info("The card of the music is taken away");
                 link.lifted(remote);
                 remote.lifted();
-                keys.close();
                 changes.close();
                 card.stopFollowing();
                 volumes.leave(card);
                 corner.leave();
+                keys.close();
             }
         };
     }

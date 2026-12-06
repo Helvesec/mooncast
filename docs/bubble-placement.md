@@ -84,6 +84,34 @@ launcher can restore MoonCast's glass and shadow in the same rectangle with a ne
 request with frame owner `0`, or with a V2 card request. Withdrawing the placement brings
 back the ordinary bubble with its glass and shadow in the default corner.
 
+## Frame lifetime for streamed AirPlay music
+
+An accepted placement reserves an area across successive music sessions. For the card of
+streamed AirPlay music, a launcher drawing the frame must also follow the active Android
+media session for package `tv.mooncast.receiver`, tag `MoonCast music`, using its
+existing authorized `MediaSessionManager` access. The placement endpoint grants no access
+to media sessions.
+
+Show the frame while that card's media session is active and the launcher is resumed.
+Subscribe to `addOnActiveSessionsChangedListener` while resumed and examine the current
+list immediately. Attach a controller callback to each matching session, including a
+new session that appears while HOME stays in front.
+Keep it while playback is `STATE_PAUSED`, including a closed audio stream with a retained
+paused track. A pause keeps the card and its media session available for Play. Empty or
+changed metadata, missing artwork and the end of an individual audio stream do not signal
+that the card has gone.
+
+When the session disappears from the active-session list or its controller reports
+`onSessionDestroyed()`, remove the frame. MoonCast removes its V3 overlay windows before
+releasing that media session in the same main-thread task. Callbacks arrive
+asynchronously in the launcher process. Register the controller callback and recheck the
+active-session list when resuming or reconnecting, so a missed callback cannot leave a
+stale frame. The session used by media played from an address is a separate session.
+
+Removing the visual frame at music end leaves the placement preference in force. A
+launcher that remains resumed can keep the same Binder request for the next card. Its
+ordinary `onPause` and `onDestroy` withdrawals still apply.
+
 ## Binder interface
 
 Bind explicitly to:

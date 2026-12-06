@@ -372,7 +372,7 @@ public class LaidCardRemoteTest {
         int made = window.indexOf("LaidCardRemote remote = new LaidCardRemote(card::mark,");
         int laid = window.indexOf("link.laid(remote);");
         int ended = window.indexOf("@Override public void onMusicEnded() {");
-        int lifted = window.indexOf("link.lifted(remote); remote.lifted(); keys.close();");
+        int lifted = window.indexOf("link.lifted(remote); remote.lifted();");
         assertTrue(shown > 0 && made > shown && laid > made);
         assertTrue(ended > laid && lifted > ended);
         assertTrue(window.contains("() -> !music.takesPlayPause()"));
