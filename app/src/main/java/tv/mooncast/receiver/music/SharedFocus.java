@@ -169,12 +169,9 @@ public final class SharedFocus {
         @Override public boolean request() {
             if (arriving && arrivesWithWindow && arrivalDeadline == null) startArrivalDeadline();
             if (holding.contains(this)) return true;
-            if (holding.isEmpty()) {
-                platformHeld = platform.request();
-                if (!platformHeld) {
-                    refusedOnArrival = protectsArrival();
-                    return false;
-                }
+            if (holding.isEmpty() && !askPlatform()) {
+                refusedOnArrival = protectsArrival();
+                return false;
             }
             refusedOnArrival = false;
             holding.add(this);
@@ -190,10 +187,12 @@ public final class SharedFocus {
             if (!holding.remove(this)) return;
             if (holding.isEmpty()) {
                 boolean lost = lostWhileArriving;
-                if (platformHeld) platform.abandon();
+                boolean requested = platformRequested;
+                platformRequested = false;
                 platformHeld = false;
                 lostWhileArriving = false;
                 momentaryLoss = false;
+                if (requested) platform.abandon();
                 if (lost) {
                     clearArrival();
                     if (listener != null) listener.onAbandonedWithLoss();
@@ -206,11 +205,13 @@ public final class SharedFocus {
 
     private final SoundFocus.Platform platform;
     private final MainThread main;
-    /** The parts that asked for the focus, were granted it and have not given it back. */
+    /** The parts whose request was accepted and that have not given it back. */
     private final List<Part> holding = new ArrayList<>();
     /** Arrivals can precede their first sound, and outlive a sound closed between tracks. */
     private final List<Part> parts = new ArrayList<>();
     private boolean inFront;
+    /** Android accepted the request, including one whose gain is delayed. */
+    private boolean platformRequested;
     private boolean platformHeld;
     private boolean lostWhileArriving;
     private boolean momentaryLoss;
@@ -228,6 +229,12 @@ public final class SharedFocus {
         Part part = new Part();
         parts.add(part);
         return part;
+    }
+
+    private boolean askPlatform() {
+        platformRequested = platform.request();
+        platformHeld = platformRequested && platform.canPlaySound();
+        return platformRequested;
     }
 
     /** A playback window gained or lost focus. Leaving never begins another arrival. */
@@ -251,6 +258,7 @@ public final class SharedFocus {
 
     /** The device says that another app took the focus for good. */
     public void onLost() {
+        platformRequested = false;
         platformHeld = false;
         if (awaitingPresentation()) {
             boolean newlyLost = !lostWhileArriving;
@@ -297,11 +305,12 @@ public final class SharedFocus {
     private void reclaim() {
         if (!lostWhileArriving || holding.isEmpty()) return;
         lostWhileArriving = false;
-        platformHeld = platform.request();
-        if (platformHeld) {
-            if (momentaryLoss) resume();
-            else for (Part part : new ArrayList<>(holding)) {
-                if (part.listener != null) part.listener.onFocusReclaimed();
+        if (askPlatform()) {
+            if (platformHeld) {
+                if (momentaryLoss) resume();
+                else for (Part part : new ArrayList<>(holding)) {
+                    if (part.listener != null) part.listener.onFocusReclaimed();
+                }
             }
         } else {
             momentaryLoss = false;
@@ -327,6 +336,7 @@ public final class SharedFocus {
         settleLoss();
         lostWhileArriving = false;
         platformHeld = !holding.isEmpty();
+        platformRequested = platformHeld;
         resume();
     }
 

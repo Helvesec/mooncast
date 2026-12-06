@@ -30,6 +30,7 @@ public class VideoStartupFocusTest implements SoundFocus.Platform {
     private int yielded;
     private boolean cards;
     private boolean granted = true;
+    private boolean delayed;
     private final MediaPresenter presenter = new MediaPresenter(thread, reports -> {
         NotingPlayer player = new NotingPlayer(reports);
         players.add(player);
@@ -59,6 +60,7 @@ public class VideoStartupFocusTest implements SoundFocus.Platform {
     };
 
     @Override public boolean request() { requests++; return granted; }
+    @Override public boolean canPlaySound() { return !delayed; }
     @Override public void abandon() { abandons++; }
 
     @Before public void connectTheSharedFocus() {
@@ -86,6 +88,21 @@ public class VideoStartupFocusTest implements SoundFocus.Platform {
         assertTrue(presenter.attach(screen));
         presenter.setDisplay(surface);
         player.reports.onLoaded(45_000, 1280, 720);
+    }
+
+    @Test public void aDelayedInitialFocusLeavesTheVideoSilentUntilAndroidGrantsIt() {
+        delayed = true;
+        NotingPlayer player = ask();
+        assertEquals(0f, player.volume, 0f);
+        attachAndLoad(player);
+        assertTrue(player.running);
+        assertEquals(0f, player.volume, 0f);
+        assertEquals(1, requests);
+        delayed = false;
+        shared.onRegained();
+        assertTrue(player.running);
+        assertEquals(1f, player.volume, 0f);
+        assertEquals(1, requests);
     }
 
     @Test public void senderPlaySurvivesFocusTakenBeforeItsWindowAndPreparedScreen() {
