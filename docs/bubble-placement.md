@@ -92,19 +92,14 @@ media session for package `tv.mooncast.receiver`, tag `MoonCast music`, using it
 existing authorized `MediaSessionManager` access. The placement endpoint grants no access
 to media sessions.
 
-Show the frame only while the launcher is resumed, that card's media session is active
-and a V3 area with frame owner `1` is confirmed applied. Keep the frame hidden while the
-request is queued. Remove it if that area is withdrawn, revoked, or rounds to an empty
-rectangle, even while the media session is active. If the launcher cannot confirm the
-applied area, use MoonCast's frame (owner `0` or V2). V3 reports queueing and provides no
-notification of application or revocation.
+Show the frame while that card's media session is active and the launcher is resumed.
 Subscribe to `addOnActiveSessionsChangedListener` while resumed and examine the current
 list immediately. Attach a controller callback to each matching session, including a
 new session that appears while HOME stays in front.
-Keep the frame through `STATE_PAUSED` while the area remains applied, including a closed
-audio stream with a retained paused track. A pause keeps the card and its media session
-available for Play. Empty or changed metadata, missing artwork and the end of an individual
-audio stream do not signal that the card has gone.
+Keep it while playback is `STATE_PAUSED`, including a closed audio stream with a retained
+paused track. A pause keeps the card and its media session available for Play. Empty or
+changed metadata, missing artwork and the end of an individual audio stream do not signal
+that the card has gone.
 
 When the session disappears from the active-session list or its controller reports
 `onSessionDestroyed()`, remove the frame. MoonCast removes its V3 overlay windows before
@@ -154,8 +149,8 @@ parcels larger than **1024 bytes** are refused. Other shape and frame owner valu
 also refused.
 No Bundle or caller-supplied Parcelable is decoded. Unknown transaction codes are not
 handled. A launcher that supports older MoonCast builds can retry with V2 and then V1
-while its activity is resumed, allowing the same spacing as for other requests. Follow
-the [frame lifetime rules](#frame-lifetime-for-streamed-airplay-music) when drawing the frame.
+while its activity is resumed, allowing the same spacing as for other requests. Draw a
+launcher-owned frame only for an accepted V3 card request with frame owner `1`.
 Withdrawal may use any supported version and always carries the activity's same token.
 
 Placement updates are limited to one accepted request every **250 ms**, at most four per
