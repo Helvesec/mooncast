@@ -93,6 +93,19 @@ class BubblePlacementContractTest(unittest.TestCase):
                            r"file\('bench/bubble-placement'\)", settings).group(1)
         self.assertIn(f"{module}-debug.apk", guide)
 
+    def test_the_launcher_frame_depends_on_the_applied_area_during_playback(self):
+        contract = (ROOT / "docs/bubble-placement.md").read_text()
+        lifetime = contract.split("## Frame lifetime for streamed AirPlay music", 1)[1]
+        lifetime = " ".join(lifetime.split("## Binder interface", 1)[0].split())
+        for condition in (
+            "V3 area with frame owner `1` is confirmed applied",
+            "Keep the frame hidden while the request is queued",
+            "withdrawn, revoked, or rounds to an empty rectangle",
+            "even while the media session is active",
+            "use MoonCast's frame",
+        ):
+            self.assertIn(condition, lifetime)
+
 
 if __name__ == "__main__":
     unittest.main()
